@@ -58,3 +58,6 @@
 
 ## v7.3 (2026-12-20)
 - No glue at shell joints or front seams (D38e); panels serviceable by unbolting a joint. Open: check front seams stay tight on the first print.
+
+## v8 (2026-12-20) - CURRENT
+- Display units go in from the front, locked from the back/below (D39e). Files in cad/v8 + cad/matrix_clock_v8_cad.zip. Open: test-fit one unit; check the front stays flat at the bottom edge.

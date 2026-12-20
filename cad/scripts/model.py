@@ -95,18 +95,16 @@ def shell(i):
     x0, x1 = SEGX[i]
     seg = box(x0, x1, -1, D + 1, -1, H + 1)
     s = ENV.intersect(seg)
-    s = s.cut(inner_env(LIP, D + 1))                       # hollow, back open
-    s = s.cut(inner_env(-1, LIP + 0.01, grow=-LIP))        # front opening inside the 1 mm lip
+    s = s.cut(inner_env(-1, D + 1))                        # hollow, front AND back open (v8: display units go in from the front)
     cuts = []
-    # joint ribs: run down to the bed; bolt M3 + nut through both ribs, NO glue (v7.3: serviceable)
+    # joint ribs: stand on the bed, glue faces + alignment. Shells are GLUED (v8): the display units come out
+    # through the front, so the shells never need to come apart.
     for jx in JOINTS:
         side = (jx - 4, jx) if jx == x1 else ((jx, jx + 4) if jx == x0 else None)
         if side:
             a, b = side
-            for z0, z1, zc in ((H - PL - 12, H - PL, H - PL - 6), (PL, PL + 12, PL + 6)):
+            for z0, z1 in ((H - PL - 12, H - PL), (PL, PL + 12)):
                 s = s.fuse(box(a, b, 30, D, z0, z1))
-                for y in (45, 85):
-                    cuts.append(cyl(M3_CLEAR, 10, (a - 3, y, zc), (1, 0, 0)))
     # back-cover insert blocks: stand on the bed (y = D), cover screws go in from the back
     def block(cx, z0, z1, zc):
         nonlocal s
@@ -120,9 +118,8 @@ def shell(i):
         s = s.fuse(box(sx - 6, sx + 6, Y_BP_END, Y_BP_END + 10, BP_SCREW_Z - 6, H - PL + 0.1))
         s = s.fuse(gusset_y(sx - 6, sx + 6, Y_BP_END + 10 - 0.01, BP_SCREW_Z - 6, H - PL + 0.1, H - PL + 0.1))
         cuts.append(cyl(M3_CLEAR, 14, (sx, Y_BP_END - 1, BP_SCREW_Z), (0, 1, 0)))
-    rx0, rx1 = x0 + (END if i == 0 else 0), x1 - (END if i == 2 else 0)
-    s = s.fuse(box(rx0, rx1, Y_BP_END + 0.1, Y_BP_END + 3, PL - 0.1, PL + 6))
-    s = s.fuse(gusset_y(rx0, rx1, Y_BP_END + 3 - 0.01, PL - 0.1, PL + 6, PL - 0.1))
+    for fx in foot_x(i):     # v8: 2 screws from underneath into the backplate feet (M3x10, inserts in the feet)
+        cuts.append(cyl(M3_CLEAR, 10, (fx, FOOT_YC, -1), (0, 0, 1)))
     # top features
     zt = H
     if i in (0, 2):
@@ -214,10 +211,22 @@ def front(i):
             s = s.fuse(box(o0, o1, Y_FACE + SKIN, yb + 1.0, RADAR_Z - 7, RADAR_Z + 7))
             s = s.fuse(box(i0, i1, Y_FACE + SKIN, yf, RADAR_Z - 7, RADAR_Z + 7))      # front ledge
             s = s.fuse(box(l0, l1, yb + 0.1, yb + 1.0, RADAR_Z + 2, RADAR_Z + 7))     # snap lip, placed clear of back-side parts
+    # v8: 2 bosses in the strip, M3 inserts from the back; the backplate screws onto them (display unit)
+    for ux in unit_screw_x(i):
+        s = s.fuse(cyl(4.0, Y_BP - (Y_FACE + SKIN) - 0.05, (ux, Y_FACE + SKIN - 0.01, UNIT_SCREW_Z), (0, 1, 0)))
+        s = s.cut(cyl(INSERT_D / 2, 7.0, (ux, Y_BP + 0.1, UNIT_SCREW_Z), (0, -1, 0)))
     return s.intersect(inner_env(0, D, grow=-0.2))         # rounded to fit the shell (0.2 mm gap)
 
 BP_Z0, BP_Z1 = Z_IN0 + 0.3, Z_IN1 - 0.5          # backplate runs from the bottom wall up behind the radar strip
 BP_SCREW_Z = 181.0
+FOOT_H, FOOT_YC = 12.0, Y_BP_END + 5.0      # v8 backplate feet (bottom lock) and their screw line
+UNIT_SCREW_Z = Z_LED1 + 11.0                # v8 backplate -> white front screws, in the radar strip
+def foot_x(i):
+    c = X_LED0 + i * PANEL + PANEL / 2
+    return (c - 38, c + 38)
+def unit_screw_x(i):
+    c = X_LED0 + i * PANEL + PANEL / 2
+    return (c - 27, c + 27)
 def bp_screw_x(i):
     c = X_LED0 + i * PANEL + PANEL / 2
     return (c - 50, c + 50)
@@ -232,6 +241,8 @@ def backplate(i):
         cuts.append(cyl(M3_CLEAR, 5, (sx, Y_BP - 1, BP_SCREW_Z), (0, 1, 0)))
         hexp = cq.Workplane("XZ", origin=(sx, Y_BP + 1.3, BP_SCREW_Z)).polygon(6, 6.4).extrude(1.4).val()   # M3 nut pocket, 1.3 deep
         cuts.append(hexp)
+    for ux in unit_screw_x(i):      # v8: M3x8 from the back into the inserts of the white front
+        cuts.append(cyl(M3_CLEAR, 6, (ux, Y_BP - 1, UNIT_SCREW_Z), (0, 1, 0)))
     # open frame: big windows so the back of the LED panels can shed heat (Tamás, v6)
     xm = x0 + PANEL / 2
     zb0, zb1 = (114.0, 146.0) if i == 1 else (Z_LED0 + 74.0, Z_LED0 + 86.0)   # horizontal bar (wide band on plate 2 for ESP + shifter)
@@ -255,6 +266,9 @@ def backplate(i):
         fx0, fz0, fl, fw = SHIFT_X0 - 0.3, SHIFT_Z0 - 0.3, SHIFT[0] + 0.6, SHIFT[1] + 0.6
         for z0, z1 in ((fz0 - 1.6, fz0), (fz0 + fw, fz0 + fw + 1.6)):
             s = s.fuse(box(fx0 + 4, fx0 + fl - 4, y0 - 0.1, y0 + 2.0, z0, z1))
+    for fx in foot_x(i):   # v8: feet behind the bottom edge, screwed from under the shell (insert from below)
+        s = s.fuse(box(fx - 6, fx + 6, Y_BP_END - 0.1, Y_BP_END + 10, BP_Z0, BP_Z0 + FOOT_H))
+        s = s.cut(cyl(INSERT_D / 2, INSERT_DEPTH, (fx, FOOT_YC, BP_Z0 - 0.1), (0, 0, 1)))
     return s.intersect(inner_env(0, D, grow=-0.3))
 
 def cover(i):

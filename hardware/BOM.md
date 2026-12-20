@@ -28,25 +28,26 @@ Status: **DECIDED** = chosen, **CANDIDATE** = proposed, not final, **OPEN** = no
 | -B4 | SHT40-M temperature + humidity, I2C 0x44 | Hestore 100.480.37 | 1 | 1,123 Ft | DECIDED sensor / CANDIDATE module |
 | -S1, -S2 | EC11B-RTM rotary encoder module with push button | Hestore 100.489.80 | 2 | 1,580 Ft | DECIDED |
 
-## Mechanical hardware (enclosure v7)
+## Mechanical hardware (enclosure v8)
 
-Quantities match the v7 assembly guide and [BOM.xlsx](BOM.xlsx).
+Quantities counted from the v8 assembly guide (each of the 3 display units: 2x M3x8 into front inserts, 2x M3x16 + nuts at the top, 2x M3x10 into inserts in the backplate feet; shells glued at the joint ribs). **The spreadsheet [BOM.xlsx](BOM.xlsx) still has the v7 counts and no M3x10 row until it is updated.**
 
-| Part | Shop / code | Qty (v7) | Use | Status |
+| Part | Shop / code | Qty (v8) | Use | Status |
 |---|---|---|---|---|
-| M3 heat-set inserts (M3 x 4.6 OD x 6 mm in the CAD) | owned | 11 | back covers; set the CAD insert hole to your inserts | DECIDED |
-| M3x8 socket cap screw (HBKNY) | Hestore 100.351.71 | 11 | back covers | CANDIDATE |
-| M3x12 socket cap screw (HBKNY) | Hestore 100.351.41 | 10 | shell joint ribs (8), IEC inlet (2) | CANDIDATE |
-| M3x16 socket cap screw (HBKNY) | Hestore 100.351.42 | 6 | backplates | CANDIDATE |
-| M3 hex nut, galvanized (HTL) | Hestore 100.231.19 | 16 | ribs (8), backplates (6), IEC inlet (2) | CANDIDATE |
+| M3 heat-set inserts (M3 x 4.6 OD x 6 mm in the CAD) | owned | 23 | back covers (11), front top strips (6), backplate feet (6) | DECIDED |
+| M3x8 socket cap screw (HBKNY) | Hestore 100.351.71 | 17 | back covers (11), backplate to front (6) | CANDIDATE |
+| M3x10 socket cap screw | - | 6 | backplate feet, from below | CANDIDATE, not priced |
+| M3x12 socket cap screw (HBKNY) | Hestore 100.351.41 | 2 | IEC inlet | CANDIDATE |
+| M3x16 socket cap screw (HBKNY) | Hestore 100.351.42 | 6 | display units, top, from the back | CANDIDATE |
+| M3 hex nut, galvanized (HTL) | Hestore 100.231.19 | 8 | display units top (6, glued in), IEC inlet (2) | CANDIDATE |
 | Cable ties | - | 2 | hold the PSU on its pads | CANDIDATE |
 | Self-adhesive feet, at least 3 mm high | - | 4 | bottom corners, off the vent slots | CANDIDATE |
 | Alternative: M2-M5 socket cap screw kit (Allegro 1500 pcs, or NINDEJIN 1060 pcs on AliExpress 4000039275203) | - | 1 | instead of loose Hestore screws | not chosen |
 | Double-sided foam tape ~1 mm | - | 1 | optional Pixel Shifter mount | CANDIDATE |
-| CA glue | - | 1 | M3 nuts in backplate pockets, sensor mounts, SHT40 pocket seal (no glue at shell joints or front seams since v7.3) | CANDIDATE |
+| CA glue | - | 1 | shell joint ribs (v8), M3 nuts in backplate pockets, sensor mounts, SHT40 pocket seal | CANDIDATE |
 | PETG filament: black (shell), white (front), orange (knob caps) | owned | - | printed parts | DECIDED |
 | 5 V fuse, wire, earth lug, connectors | - | - | - | OPEN |
 
 Add 2-4 spare screws and nuts of each size. The PSU needs no screws: it sits on pads, held by 2 cable ties; the optional clip-on cover P11 goes over its 230 V terminals.
 
-**Total: about 42,340 Ft + shipping** (sum of the "To buy" rows in [BOM.xlsx](BOM.xlsx), loose Hestore screws instead of a kit). TavIR + Hestore; no DigiKey order while the level shifter is left out.
+**Total: about 42,340 Ft + shipping** (sum of the "To buy" rows in [BOM.xlsx](BOM.xlsx), v7 screw counts; the v8 screw changes move it by less than 500 Ft). TavIR + Hestore; no DigiKey order while the level shifter is left out.

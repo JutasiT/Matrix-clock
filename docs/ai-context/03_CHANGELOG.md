@@ -1,5 +1,11 @@
 # 03 Changelog
 
+## 2026-12-20 (22)
+- GitHub PR 5 extended with CAD v8 (repo cad/ = current version only, v7 in git history; assembly STEP zipped; 18-page guide; site updated). Repo BOM.md mechanical table recounted for v8 from the guide (inserts 23, M3x8 17, M3x10 6 new, M3x12 2, M3x16 6, nuts 8); BOM.xlsx/T02 still at v7 counts (X: needs update).
+
+## 2026-12-20 (26)
+- CAD v8 hardware in BOM md + xlsx: 23 inserts (owned), 17x M3x8, 10x M3x10 (need 6, 10 cheaper), 2x M3x12, 6x M3x16, 8 nuts; shell joint bolts gone (glued). No electrical change.
+
 ## 2026-12-20 (21)
 - GitHub PR 5: CAD v7.1 (buzzer holder on P01), buzzer DECIDED in firmware config/README, schematic rev K (approved) re-rendered, BOM total ~42,340 Ft.
 
@@ -196,3 +202,8 @@
 
 ## 2026-12-20 (15) - enclosure v7.3 (no glue at joints)
 - Shells and fronts no longer glued at the joints so LED panels can be removed (D38e). Guide step 4, drawing p1 + p5 text, zip. STEP/STL unchanged.
+- Status page: Hestore 'Download cart file' button (cart import TXT generated from BOM).
+
+## 2026-12-20 (16) - enclosure v8 (display units from the front)
+- D39e. New cad/v8: shell lip removed, front bosses + inserts, backplate feet + 2 clearance holes, floor holes for M3x10, shell joint bolts removed (glued), old bottom rib removed. Hardware: 23 inserts, 17x M3x8, 6x M3x10, 2x M3x12 + 2 nuts (IEC), 6x M3x16 + 6 nuts. Guide 17 steps (new 4 unit, 5 push in, 6 lock), drawing page 5 redone, renders. Overhang count same as v7, clash clean.
+- CAD v8 screw counts in pending Hestore cart edits (17/10/2/6 + 8 nuts).

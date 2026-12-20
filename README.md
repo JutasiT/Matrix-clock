@@ -30,7 +30,7 @@ A home clock built from three 16x16 WS2812B LED matrices (48x16 pixels) and an E
 |---|---|
 | [firmware/](firmware/) | Arduino firmware (`matrix_clock/`), PC screen renderer (`preview_sim/`), preview images, [firmware README](firmware/README.md) |
 | [hardware/](hardware/) | [BOM](hardware/BOM.md) + [spreadsheet](hardware/BOM.xlsx), schematic MC-EL-001 rev K (PDF, PNG, HTML, generator), old wiring concept |
-| [cad/](cad/) | Enclosure v7: STL, STEP, 3D view (GLB), 6-page assembly drawing, 17-page picture assembly guide, renders, CadQuery scripts |
+| [cad/](cad/) | Enclosure v8: STL, STEP, 3D view (GLB), 6-page assembly drawing, 18-page picture assembly guide, renders, CadQuery scripts |
 | [site/](site/) | Project website (GitHub Pages), built by `.github/workflows/pages.yml` on every push to main |
 | [docs/datasheets/](docs/datasheets/README.md) | Index of datasheets and documentation for every part, with download links |
 | [docs/ai-context/](docs/ai-context/) | Project notes: decisions, assumptions, cross-check findings, changelog, session log, task files |
@@ -77,7 +77,7 @@ This design has a **230 V mains supply inside a plastic housing**. Mains wiring 
 ## Build and flash
 
 ### Print
-See [cad/README.md](cad/README.md) and the picture [assembly guide](cad/guide/matrix_clock_v7_assembly_guide.pdf). PETG on a 220 mm bed printer (made for a Creality K1C): shell in black, front in white, knob caps in orange. Measure your real parts against the CAD first.
+See [cad/README.md](cad/README.md) and the picture [assembly guide](cad/guide/matrix_clock_v8_assembly_guide.pdf). PETG on a 220 mm bed printer (made for a Creality K1C): shell in black, front in white, knob caps in orange. Measure your real parts against the CAD first.
 
 ### Compile
 Arduino IDE 2 or arduino-cli with **esp32 by Espressif 3.3.x**.

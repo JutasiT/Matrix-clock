@@ -1,9 +1,9 @@
-"""Picture-first, step-by-step assembly guide (IKEA/LEGO style) rendered from the v7 model."""
+"""Picture-first, step-by-step assembly guide (IKEA/LEGO style) rendered from the v8 model."""
 import vtk, numpy as np, os, glob, math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from vtk.util.numpy_support import vtk_to_numpy
 import model as M
-STL = "/mnt/project-files/cad/v7/stl"; BOUGHT = "/tmp/bought"; OUT = "/mnt/project-files/cad/v7/guide"
+STL = "/mnt/project-files/cad/v8/stl"; BOUGHT = "/tmp/bought"; OUT = "/mnt/project-files/cad/v8/guide"
 os.makedirs(OUT, exist_ok=True)
 F = "/usr/share/fonts/truetype/dejavu/"
 font = lambda s, b=False: ImageFont.truetype(F + ("DejaVuSans-Bold.ttf" if b else "DejaVuSans.ttf"), s)
@@ -161,7 +161,7 @@ def page(num, total):
     sh = Image.new("RGB", (PW, PH), "white"); d = ImageDraw.Draw(sh)
     if num is not None:
         d.text((60, 40), str(num), font=font(110, True), fill="black")
-        d.text((PW - 60, PH - 40), f"Matrix clock v7 · {num}/{total}", font=font(24), fill=(90, 90, 90), anchor="rb")
+        d.text((PW - 60, PH - 40), f"Matrix clock v8 · {num}/{total}", font=font(24), fill=(90, 90, 90), anchor="rb")
     return sh, d
 
 def warn(d, x, y, s=90, text=None):
@@ -210,7 +210,7 @@ def s_shell(sh, d, n, t):
     Q = place(sh, im, P, (600, 150, 1820, 1450))
     move_arrows(d, Q, SH, off, (1.0, 0.2))
     parts_box(sh, d, [('part', SH[0], 1, "1"), ('part', SH[1], 1, "2"), ('part', SH[2], 1, "3"),
-                      ('hw', g_screw, (12, "8x M3x12")), ('hw', g_nut, ("8x M3",)), ('hw', g_glue, ("CA",))])
+                      ('hw', g_glue, ("CA on the joint ribs",))])
 
 def s_front(sh, d, n, t):
     off = {FR[0]: (-50, 0, 0), FR[2]: (50, 0, 0)}
@@ -392,7 +392,7 @@ def s_flash(sh, d, n, t):
 
 def cover(sh, d):
     d.text((80, 70), "Matrix clock", font=font(110, True), fill="black")
-    d.text((84, 210), "assembly guide · v7", font=font(48), fill=(70, 70, 70))
+    d.text((84, 210), "assembly guide · v8", font=font(48), fill=(70, 70, 70))
     allp = SH + FR + KN + ["P12_light_window"]
     im, P = render(allp, view=FRONT)
     place(sh, im, P, (300, 330, 1880, 900))
@@ -404,38 +404,40 @@ def cover(sh, d):
         d.text((290, 1310 + k * 56), t, font=font(34, k < 2), fill="black")
     d.text((PW - 60, PH - 40), "tools: soldering iron (inserts), 2.5 mm hex key, pliers, crimp tool, CA glue", font=font(26), fill=(90, 90, 90), anchor="rb")
 
-def s_slide(sh, d, n, t):
-    """Each shell piece gets its front, LED panel and backplate slid in SIDEWAYS through its open joint side
-    (the channel behind the 1 mm lip is clear; screw blocks and ribs sit further back)."""
-    new = [FR[1], "LD2410C", LED[1], BP[1]]
-    off = {FR[1]: (190, 0, 0), "LD2410C": (190, 0, 0), LED[1]: (280, 0, 0), BP[1]: (370, 0, 0)}
-    im, P = render(new, [SH[1]], view=(0.75, 1.0, 0.55), off=off)
-    Q = place(sh, im, P, (600, 150, 1820, 1300))
-    for nme in (FR[1], LED[1], BP[1]):
-        c = centre(nme); o = off[nme]
-        arrow(d, Q(c[0] + o[0] - 85, c[1], c[2] - 60), Q(c[0] + o[0] - 150, c[1], c[2] - 60), col=ACC, w=7, head=30)
-    parts_box(sh, d, [('part', FR[0], 3, "4 5 6"), ('part', LED[0], 3, "LED"), ('part', BP[0], 3, "7"), ('hw', g_nut, ("6x M3 (glue in 7)",))])
-    d.text((640, 1520), "x3:  middle piece from either side,  left piece from its right side,  right piece from its left side.", font=font(32, True), fill="black")
-    d.text((640, 1570), "Order inside each shell: white front, LED panel, backplate. Slide in, don't push in from the back.", font=font(30), fill="black")
-
-def s_join(sh, d, n, t):
-    off = {SH[0]: (-60, 0, 0), SH[2]: (60, 0, 0), FR[0]: (-60, 0, 0), FR[2]: (60, 0, 0), BP[0]: (-60, 0, 0), BP[2]: (60, 0, 0)}
-    new = SH
-    im, P = render(new, FR + BP, view=BACK, off=off)
+def s_unit(sh, d, n, t):
+    """front (with radar) + LED panel + backplate -> one display unit, 2x M3x8 from the back"""
+    off = {LED[1]: (0, 45, 0), BP[1]: (0, 90, 0)}
+    im, P = render([LED[1], BP[1]], [FR[1], "LD2410C"], view=BACK, off=off)
     Q = place(sh, im, P, (600, 150, 1820, 1450))
-    move_arrows(d, Q, [SH[0], SH[2]], off, (1.0, 0.2))
-    parts_box(sh, d, [('hw', g_screw, (12, "8x M3x12")), ('hw', g_nut, ("8x M3",)), ('hw', g_text, ("no glue at the joints: unbolt to service",))])
+    for ux in M.unit_screw_x(1):
+        arrow(d, Q(ux, M.Y_BP_END + 150, M.UNIT_SCREW_Z), Q(ux, M.Y_BP_END + 95, M.UNIT_SCREW_Z), w=5, head=22)
+    move_arrows(d, Q, [LED[1], BP[1]], off, (0.9, 0.15))
+    parts_box(sh, d, [('part', LED[0], 1, "LED"), ('part', BP[0], 1, "7"), ('hw', g_insert, ("2x in the front (top strip)",)),
+                      ('hw', g_insert, ("2x in the feet (from below)",)), ('hw', g_nut, ("2x M3 (glue in, top)",)), ('hw', g_screw, (8, "2x M3x8"))])
+    d.text((640, 1580), "x3  ·  LED: DIN on the left, seen from the back", font=font(32, True), fill="black")
 
-def s_bpscrews(sh, d, n, t):
-    im, P = render([], SH + BP, view=BACK)
+def s_unit_in(sh, d, n, t):
+    off = {p: (0, -150, 0) for p in (FR[1], LED[1], BP[1], "LD2410C")}
+    im, P = render([FR[1], LED[1], BP[1], "LD2410C"], SH + FR[::2] + LED[::2] + BP[::2], view=FRONT, off=off)
     Q = place(sh, im, P, (600, 150, 1820, 1450))
+    move_arrows(d, Q, [FR[1]], off, (0.95, 0.2))
+    d.text((640, 1580), "x3  ·  push in from the FRONT until it stops", font=font(32, True), fill="black")
+
+def s_lock(sh, d, n, t):
+    im, P = render([], SH + BP, view=(0.25, 1.0, 0.08))
+    Q = place(sh, im, P, (600, 140, 1220, 760))
     for i in range(3):
         for sx in M.bp_screw_x(i):
-            arrow(d, Q(sx, M.Y_BP_END + 70, M.BP_SCREW_Z), Q(sx, M.Y_BP_END + 12, M.BP_SCREW_Z), w=5, head=22)
-    parts_box(sh, d, [('hw', g_screw, (16, "6x M3x16"))])
-    d.text((640, 1570), "snug, don't crush the LED panels", font=font(30), fill="black")
+            arrow(d, Q(sx, M.Y_BP_END + 90, M.BP_SCREW_Z), Q(sx, M.Y_BP_END + 12, M.BP_SCREW_Z), w=5, head=22)
+    im2, P2 = render([], SH, view=(0.3, 0.45, -1.0))
+    Q2 = place(sh, im2, P2, (600, 920, 1220, 620))
+    for i in range(3):
+        for fx in M.foot_x(i):
+            arrow(d, Q2(fx, M.FOOT_YC, -45), Q2(fx, M.FOOT_YC, -2), col=ACC, w=5, head=22)
+    parts_box(sh, d, [('hw', g_screw, (16, "6x M3x16 (top, from the back)")), ('hw', g_screw, (10, "6x M3x10 (bottom, from below)"))])
+    d.text((640, 1580), "snug, don't crush the LED panels", font=font(30), fill="black")
 
-STEPS[:] = [s_inserts, s_radar, s_slide, s_join, s_bpscrews] + [f for f in STEPS if f.__name__ not in ("s_inserts",)]
+STEPS[:] = [s_inserts, s_shell, s_radar, s_unit, s_unit_in, s_lock] + [f for f in STEPS if f.__name__ not in ("s_inserts", "s_shell", "s_radar", "s_slide", "s_join", "s_bpscrews", "s_unit", "s_unit_in", "s_lock")]
 
 if __name__ == "__main__":
     pages = []
@@ -444,5 +446,5 @@ if __name__ == "__main__":
     for k, fn in enumerate(STEPS, 1):
         sh, d = page(k, total); fn(sh, d, k, total); pages.append(sh); print("step", k, fn.__name__)
     for k, p in enumerate(pages): p.save(f"{OUT}/guide_{k:02d}.png")
-    pages[0].save(f"{OUT}/../matrix_clock_v7_assembly_guide.pdf", save_all=True, append_images=pages[1:], resolution=150)
+    pages[0].save(f"{OUT}/../matrix_clock_v8_assembly_guide.pdf", save_all=True, append_images=pages[1:], resolution=150)
     print("pages", len(pages))

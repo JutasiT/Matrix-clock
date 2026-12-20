@@ -167,3 +167,11 @@
 
 ## 2026-12-20 - Serviceable panels (enclosure thread)
 - Tamás wants to be able to take panels out: dropped all glue at the joints, documented the service route.
+- 2026-12-20 21:08: Tamás asked for buttons that load parts into the shop carts. Found Hestore's cart import (basket.php, "Lista betöltése fájlból"): TXT lines "code<TAB>qty<TAB>name" CRLF (verified by export + import in a test guest session, all 17 current Hestore BOM lines imported). Status page now generates that file live from the BOM xlsx (downloads capability) + links the Hestore cart page. TavIR: button opens the product (add 3 by hand; shop not reachable from cloud to build an add-to-cart link). No AliExpress order.
+
+## 2026-12-20 - v8 display units (enclosure thread)
+- Tried wedge clips for bolted-free shell joints, dropped for Tamás's front-insert idea. Built v8, checked push-in path, printability, clashes. Sent to repo + BOM threads.
+- CAD v8 hardware synced into BOM; cart thread told.
+
+## 2026-12-20 - CAD v8 to GitHub (GitHub thread)
+- Added v8 to PR 5 (kept repo layout: cad/ holds only the current version). Found that BOM.xlsx/T02 still have v7 screw counts and no M3x10: flagged to coordinator.
