@@ -2,6 +2,8 @@
 
 A home clock built from three 16x16 WS2812B LED matrices (48x16 pixels) and an ESP32-S3, inside a 3D printed housing. It shows the time, weather, indoor climate and more, with crisp square pixels behind a printed grid and diffuser. It stands under the TV and knows when to stay calm (movie mode) and when to be noticed.
 
+**Project site:** https://jutasit.github.io/Matrix-clock/ (3D model viewer, schematic, BOM, drawings, firmware, datasheets).
+
 ![Render of the clock under a TV](cad/renders/render_front.jpg)
 
 > **Status: work in progress.** The firmware compiles but has not run on hardware yet, the schematic is not released for build, and no parts are bought. Treat everything here as a design to check, not a proven kit.
@@ -28,6 +30,7 @@ A home clock built from three 16x16 WS2812B LED matrices (48x16 pixels) and an E
 | [firmware/](firmware/) | Arduino firmware (`matrix_clock/`), PC screen renderer (`preview_sim/`), preview images, [firmware README](firmware/README.md) |
 | [hardware/](hardware/) | [BOM](hardware/BOM.md) + [spreadsheet](hardware/BOM.xlsx), schematic MC-EL-001 rev H (PDF, PNG, HTML, generator), old wiring concept |
 | [cad/](cad/) | Enclosure v6: STL, STEP, 3D view (GLB), 6-page assembly drawing, renders, CadQuery scripts |
+| [site/](site/) | Project website (GitHub Pages), built by `.github/workflows/pages.yml` on every push to main |
 | [docs/datasheets/](docs/datasheets/README.md) | Index of datasheets and documentation for every part, with download links |
 | [docs/ai-context/](docs/ai-context/) | Project notes: decisions, assumptions, cross-check findings, changelog, session log, task files |
 

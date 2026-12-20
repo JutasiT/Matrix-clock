@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matrix clock: project site</title>
+<meta name="description" content="DIY LED matrix clock: 3x 16x16 WS2812B, ESP32-S3, 3D printed housing. BOM, schematic, 3D model, drawings, firmware and datasheets.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="vendor/model-viewer.min.js"></script>
+<script src="vendor/marked.umd.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dot"></span>Matrix clock</div>
+  <nav id="nav">
+    <a href="#overview">Overview</a>
+    <a href="#model">3D model</a>
+    <a href="#schematic">Schematic</a>
+    <a href="#bom">BOM</a>
+    <a href="#drawings">Drawings</a>
+    <a href="#firmware">Firmware</a>
+    <a href="#datasheets">Datasheets</a>
+    <a href="https://github.com/JutasiT/Matrix-clock" class="ext">GitHub ↗</a>
+  </nav>
+</header>
+
+<main>
+<section id="overview" class="page">
+  <div class="hero">
+    <div>
+      <h1>Matrix clock</h1>
+      <p class="lead">A home clock from three 16x16 WS2812B LED panels (48x16 pixels) and an ESP32-S3, in a 3D printed PETG housing. It shows the time, weather and indoor climate, dims itself for movies, and switches off when nobody is home.</p>
+      <p class="status">Work in progress: firmware compiles but has not run on hardware, schematic not released for build, no parts bought yet.</p>
+      <div class="buttons">
+        <a class="btn" href="#model">View in 3D</a>
+        <a class="btn ghost" href="#bom">Parts list</a>
+        <a class="btn ghost" href="#schematic">Schematic</a>
+      </div>
+    </div>
+    <img src="files/cad/renders/render_front.jpg" alt="Render of the clock on a shelf under a TV">
+  </div>
+
+  <div class="cards">
+    <a class="card" href="#model"><h3>3D model</h3><p>Rotate the full assembly (enclosure v6). STEP and STL downloads.</p></a>
+    <a class="card" href="#schematic"><h3>Schematic</h3><p>MC-EL-001 rev H, 4 sheets: power, controller, sensors, GPIO map.</p></a>
+    <a class="card" href="#bom"><h3>Bill of materials</h3><p>Every part with shop codes and Hungarian prices, plus the spreadsheet.</p></a>
+    <a class="card" href="#drawings"><h3>Assembly drawings</h3><p>6 pages showing where each part mounts.</p></a>
+    <a class="card" href="#firmware"><h3>Firmware</h3><p>Apps, knobs, modes, web control panel, OTA updates.</p></a>
+    <a class="card" href="#datasheets"><h3>Datasheets</h3><p>Links to the documentation of every component.</p></a>
+  </div>
+
+  <h2>Key facts</h2>
+  <table class="facts">
+    <tr><th>Display</th><td>3x 16x16 WS2812B, 10 mm pitch, printed grid + white diffuser front</td></tr>
+    <tr><th>Controller</th><td>Waveshare ESP32-S3-Zero</td></tr>
+    <tr><th>Sensors</th><td>LD2410C radar (presence), BH1750 (light), SHT40 (temp/humidity), INMP441 (microphone)</td></tr>
+    <tr><th>Controls</th><td>2 rotary knobs on top, LAN web page, HTTP API</td></tr>
+    <tr><th>Power</th><td>Mean Well LRS-50-5 (5 V 10 A) in a closed, vented mains box</td></tr>
+    <tr><th>Housing</th><td>about 492 x 120 x 190 mm, PETG, printed in 3 segments on a 220 mm bed</td></tr>
+  </table>
+
+  <div class="warn"><b>Mains safety:</b> this design puts a 230 V supply inside a plastic housing. Build the mains part only if you are competent to do so, keep the earth connection, the fused inlet and the closed compartment. Never plug USB into the ESP32 while the 5 V supply is on.</div>
+
+  <img class="wide" src="files/cad/renders/render_top.jpg" alt="Render of the clock seen from above">
+</section>
+
+<section id="model" class="page">
+  <h1>3D model</h1>
+  <p class="lead">Enclosure v6 with the bought parts. Drag to rotate, scroll or pinch to zoom.</p>
+  <model-viewer src="files/cad/ASSEMBLY_matrix_clock_v6.glb" alt="3D model of the matrix clock enclosure"
+    camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="1500" rotation-per-second="12deg"
+    shadow-intensity="0.6" exposure="1.05" environment-image="neutral" camera-orbit="25deg 75deg auto">
+    <div class="mv-progress" slot="progress-bar"></div>
+  </model-viewer>
+  <div class="buttons">
+    <a class="btn" href="files/cad/ASSEMBLY_matrix_clock_v6.glb" download>Download GLB</a>
+    <a class="btn ghost" href="https://github.com/JutasiT/Matrix-clock/tree/main/cad/stl">STL files (print)</a>
+    <a class="btn ghost" href="https://github.com/JutasiT/Matrix-clock/tree/main/cad/step">STEP files (edit)</a>
+    <a class="btn ghost" href="https://github.com/JutasiT/Matrix-clock/blob/main/cad/README.md">Print notes</a>
+  </div>
+</section>
+
+<section id="schematic" class="page">
+  <h1>Schematic</h1>
+  <p class="lead">MC-EL-001 rev H. Status: candidate, not released for build. Click a sheet to open it full size.</p>
+  <div class="buttons">
+    <a class="btn" href="files/schematic/schematic_MC-EL-001_revH.pdf">PDF (4 sheets)</a>
+    <a class="btn ghost" href="files/schematic/schematic.html">Interactive page</a>
+  </div>
+  <div class="sheets" id="sheets"></div>
+</section>
+
+<section id="bom" class="page">
+  <div class="buttons right">
+    <a class="btn" href="files/bom/BOM.xlsx" download>Download spreadsheet (xlsx)</a>
+  </div>
+  <article class="md" data-src="files/bom/BOM.md" data-repo="hardware/BOM.md"></article>
+</section>
+
+<section id="drawings" class="page">
+  <h1>Assembly drawings</h1>
+  <p class="lead">Enclosure v6, 6 pages: overview, back view, middle section, top and ends, backplate mounting, bottom and cooling.</p>
+  <div class="buttons"><a class="btn" href="files/cad/drawings/assembly_drawing_v6.pdf">PDF (6 pages)</a></div>
+  <div class="sheets" id="drawpages"></div>
+</section>
+
+<section id="firmware" class="page">
+  <div class="gallery">
+    <figure><img src="files/firmware/images/screens_preview_v0.2.png" alt="Clock screens rendered from the firmware code"><figcaption>Screens rendered from the real drawing code</figcaption></figure>
+    <figure><img src="files/firmware/images/screen_detail_face.png" alt="Detail clock face"><figcaption>Detail face</figcaption></figure>
+    <figure><img src="files/firmware/images/event_animations.png" alt="Event animations, 8 frames each"><figcaption>Event animations</figcaption></figure>
+  </div>
+  <article class="md" data-src="files/firmware/README.md" data-repo="firmware/README.md"></article>
+</section>
+
+<section id="datasheets" class="page">
+  <article class="md" data-src="files/datasheets/README.md" data-repo="docs/datasheets/README.md"></article>
+</section>
+</main>
+
+<footer>
+  <p>Firmware: MIT. Hardware and docs: CC BY-SA 4.0. Project notes: <a href="https://github.com/JutasiT/Matrix-clock/tree/main/docs/ai-context">docs/ai-context</a>. Built from the <a href="https://github.com/JutasiT/Matrix-clock">GitHub repo</a> on every push.</p>
+</footer>
+
+<div id="lightbox" hidden><img alt=""></div>
+<script src="app.js"></script>
+</body>
+</html>

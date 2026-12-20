@@ -25,3 +25,4 @@ venv/
 *.swp
 .DS_Store
 Thumbs.db
+_site/
