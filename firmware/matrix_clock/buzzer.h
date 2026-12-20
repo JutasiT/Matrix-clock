@@ -1,4 +1,4 @@
-// Optional passive piezo (SFN-1207PA5.0 per schematic rev K, CANDIDATE) driven by LEDC through a BC337
+// Optional passive piezo (SFN-1207PA5.0 per schematic rev K, DECIDED 2026-12-20) driven by LEDC through a BC337
 // low-side switch on PIN_BUZZER (active high). Loudest near 4 kHz, so tones sit at 2.6-4.2 kHz.
 // Everything here is non-blocking: buzzerLoop() steps through the notes.
 #pragma once

@@ -3,7 +3,7 @@ import vtk, numpy as np, glob, os, json
 from PIL import Image, ImageDraw, ImageFont
 from vtk.util.numpy_support import vtk_to_numpy
 import model as M
-STL = "/mnt/project-files/cad/v7/stl"; BOUGHT = "/tmp/bought"
+STL = "/mnt/project-files/cad/v8/stl"; BOUGHT = "/tmp/bought"
 F = "/usr/share/fonts/truetype/dejavu/"
 font = lambda s, b=False: ImageFont.truetype(F + ("DejaVuSans-Bold.ttf" if b else "DejaVuSans.ttf"), s)
 PCOL = {'shell': (0.55, 0.55, 0.58), 'front': (0.96, 0.96, 0.94), 'backplate': (0.36, 0.36, 0.40), 'backcover': (0.4, 0.4, 0.43),
@@ -118,7 +118,7 @@ def page(title, sub):
     d.rectangle([20, 20, 2780, 1960], outline="black", width=4)
     d.text((50, 40), title, font=font(36, True), fill="black")
     d.text((50, 92), sub, font=font(24), fill=(60, 60, 60))
-    d.text((2760, 1930), "Matrix clock v7 - assembly drawing - 2026-12-20 - concept, measure real parts first", font=font(20), fill="black", anchor="rb")
+    d.text((2760, 1930), "Matrix clock v8 - assembly drawing - 2026-12-20 - concept, measure real parts first", font=font(20), fill="black", anchor="rb")
     return sh, d
 
 def crop_white(im, pad=10):
@@ -148,6 +148,7 @@ items = [("ESP32-S3-Zero on 2 rails,\nend lip + corner hooks, USB-C faces left,\
          ("Encoder L (pages)\nnut on top wall, cap on top", (60, 60, 175)),
          ("Encoder R (brightness)\nnut on top wall, cap on top", (432, 60, 175)),
          ("SHT40-M\nslides into the sealed vent pocket\nin the left end wall", (6, 90, 28)),
+         ("Piezo buzzer (12.5 mm)\nslides between rails, sound holes\nin the left end wall", (8, 60, 150)),
          ("LRS-50-5 PSU, open, on 2.5 mm pads\nbetween end rails, 2 cable ties", (381, 69, 20)),
          ("IEC inlet (fuse + switch) in the BACK\nwall, 2x M3x12 + nuts through its flange", (463, 110, 24)),
          ("Backplate screws\n2 per plate, M3x16 into nut\non the plate's front face", (136, B + 10, 181))]
@@ -155,7 +156,7 @@ callouts(sh, d, (0, 0), P2, items, X0 - 40, X0 + c.width + 40, top=200, bottom=1
 pages.append(sh)
 # ---- page 3: section through the middle ----
 sh, d = page("3  SECTION THROUGH THE MIDDLE (cut at x = 246, front on the left)",
-             "Layer stack from the front: 1 mm black lip, 0.8 mm white skin, 10 mm grid, LED panel, 3 mm backplate. Backplate is fixed to the shell, nothing presses from the back.")
+             "Layer stack from the front: 0.8 mm white skin, 10 mm grid, LED panel, 3 mm backplate = one display unit, pushed in from the FRONT and locked from the back.")
 im, P = sect2d(246.0, ["shell_middle", "front_middle", "backplate_2", "backcover_middle"], ["LED_panel_2", "LD2410C", "ESP32", "Shifter", "INMP441", "BH1750"])
 P3, c, X0, Y0 = place(sh, im, P, (900, 170), (1000, 1720))
 items = [("White front skin 0.8 mm\nsmooth outside, print face down", (246, 1.4, 90)),
@@ -188,37 +189,45 @@ d.text((X0, Y0 + c.height + 20), "Top view, front edge at the bottom. All featur
 im, P = scene(["shell_left"], bought=True, bfilter=["SHT40"], clip=((0, 0, 30), (0, 0, -1)), cam=((60, 60, 30), (60, 60, 3000), (0, 1, 0), 1.6), W=1200, H=1000)
 _, c, _, _ = place(sh, im, P, (120, 920), (1000, 680))
 d.text((120, 860), "LEFT END, cut at z = 30 (from above)", font=font(26, True), fill="black")
-d.text((120, 1615), "SHT40-M in a pocket sealed from the warm inside.\n5 slots to room air in the end wall. Back cover\ncloses the pocket. Seal the wire hole with glue.", font=font(22), fill="black")
+d.text((120, 1615), "SHT40-M slides into a pocket sealed from the warm inside,\nwires already soldered: they run in a slot open to the back.\n5 slots to room air in the end wall. Back cover closes it.\nSeal the wire slot with a dab of hot glue.", font=font(22), fill="black")
 im, P = scene(["shell_right"], bought=True, bfilter=["PSU", "IEC"], clip=((0, 0, 38), (0, 0, -1)), cam=((410, 60, 30), (410, 60, 3000), (0, 1, 0), 1.6), W=1200, H=1000)
 _, c, _, _ = place(sh, im, P, (1300, 920), (1300, 680))
 d.text((1300, 860), "RIGHT END, PSU area cut at z = 38 (from above)", font=font(26, True), fill="black")
 d.text((1300, 1615), "LRS-50-5 open (v7): 4 pads (air underneath), end rails, 2 cable ties through\nthe anchors beside it. Floor slots under it, back-cover slots above.\nIEC inlet in a 3 mm panel of the right shell at the back, 2x M3x12 + nuts\nthrough its flange. OPTIONAL red cover (11) clips over the 230 V terminals.\nASSUMPTION: terminal end of the PSU faces the inlet; measure first.", font=font(22), fill="black")
 pages.append(sh)
-# ---- page 5: backplate mounting detail ----
-sh, d = page("5  BACKPLATE MOUNTING (replaces the old back-cover columns)",
-             "Each backplate hangs on 2 screws at the top and sits in front of a rib at the bottom. The front stack is clamped between the shell lip and the backplate.")
+# ---- page 5: display unit mounting detail ----
+sh, d = page("5  DISPLAY UNIT: IN FROM THE FRONT, LOCKED FROM THE BACK",
+             "White front + LED panel + backplate are screwed into one unit. It slides in through the open front until the backplate touches the shell blocks, then 4 screws lock it. No screws visible from the front.")
 sx = M.bp_screw_x(1)[0]
-im, P = sect2d(sx, ["shell_middle", "front_middle", "backplate_2"], ["LED_panel_2"], s=30, crop=(-2, 34, 148, 192))
-PD, c, X0, Y0 = place(sh, im, P, (420, 260), (900, 1600))
-items = [("Shell top wall", (sx, 30, 188.5)), ("Screw block on the shell\nM3x16 goes in from the back", (sx, 22, 178)),
-         ("M3 nut in a hex pocket on the\nbackplate's front face (glue it in)", (sx, 14.5, 178)),
+im, P = sect2d(sx, ["shell_middle", "front_middle", "backplate_2"], ["LED_panel_2"], s=22, crop=(-2, 34, 148, 192))
+PD, c, X0, Y0 = place(sh, im, P, (420, 230), (800, 900))
+items = [("Shell top wall", (sx, 30, 188.5)), ("Screw block on the shell\nM3x16 from the back (top lock)", (sx, 22, 178)),
+         ("M3 nut, glued into the\nbackplate's front face", (sx, 14.5, 178)),
          ("White strip (radar zone)", (sx, 5, 176)), ("Backplate 3 mm", (sx, 15.3, 155)), ("LED panel", (sx, 12.8, 160)), ("Grid + skin", (sx, 6, 165)),
-         ("1 mm shell lip", (sx, 0.5, 188))]
-callouts(sh, d, (0, 0), PD, items, X0 - 30, X0 + c.width + 30, top=280, bottom=1850, fs=21)
-d.text((1900, 400), "Order", font=font(28, True), fill="black")
-steps = ["1  Glue the M3 nuts into the hex pockets of each backplate.", "2  Glue the 3 white front pieces into one face,", "    slide it into the glued shell against the lip.",
-         "3  Lay the LED panels on the back of the front.", "4  Put each backplate in: bottom edge in front of the rib,", "    top against the two screw blocks.",
-         "5  M3x16 from the back through each block into the nut.", "    Snug, don't crush the panel.", "", "Why the columns were there:",
-         "In v4 the back covers had 4 long posts that pushed the", "backplates forward to clamp the display. They were", "100 mm long and would wobble when printed, and you had",
-         "to fit the cover to hold the display. Now the shell", "holds the backplates directly, and the covers", "are plain plates on the back edge."]
-for k, t in enumerate(steps): d.text((1900, 460 + k * 38), t, font=font(23, t.startswith("Why")), fill="black")
+         ("Open front, no lip:\nunit goes in here", (sx, 0.5, 186))]
+callouts(sh, d, (0, 0), PD, items, X0 - 30, X0 + c.width + 30, top=250, bottom=1100, fs=20)
+ux = M.unit_screw_x(1)[0]
+im, P = sect2d(ux, ["front_middle", "backplate_2"], ["LED_panel_2"], s=22, crop=(-2, 34, 158, 192))
+PD2, c2, X2, Y2 = place(sh, im, P, (420, 1130), (800, 380))
+callouts(sh, d, (0, 0), PD2, [("Boss + M3 insert in the white front", (ux, 7, 176)), ("M3x8 from the back:\nbackplate to front", (ux, 15.3, 176))], X2 - 30, X2 + c2.width + 30, top=1150, bottom=1500, fs=20)
+fx = M.foot_x(1)[0]
+im, P = sect2d(fx, ["shell_middle", "front_middle", "backplate_2"], ["LED_panel_2"], s=22, crop=(-2, 34, -2, 24))
+PD3, c3, X3, Y3 = place(sh, im, P, (420, 1540), (800, 360))
+callouts(sh, d, (0, 0), PD3, [("Foot on the backplate,\nM3 insert from below", (fx, 22, 10)), ("M3x10 from UNDER the shell\n(bottom lock)", (fx, 22, 1.5)), ("Shell bottom wall", (fx, 40, 1.5))], X3 - 30, X3 + c3.width + 30, top=1540, bottom=1880, fs=20)
+d.text((1900, 300), "Order", font=font(28, True), fill="black")
+steps = ["1  Glue the shells 1-2-3 together (CA on the ribs).", "2  Inserts: 2 in the top strip of each white front,", "    2 in the feet of each backplate. Nuts into the", "    hex pockets at the top of each backplate.",
+         "3  Radar into the middle front. LED panel behind", "    the front, backplate on top: 2x M3x8 = one unit.", "4  Push the unit in from the FRONT until the", "    backplate touches the shell blocks.",
+         "5  Top: 2x M3x16 from the back. Bottom: 2x M3x10", "    from under the shell. Snug, don't crush the panel.", "",
+         "To take a panel out:", "Back cover off, unplug the panel, remove the 4 screws,", "push the unit out through the front.", "",
+         "Checked in CAD: nothing in any shell touches a unit", "on its way in or out."]
+for k, t in enumerate(steps): d.text((1900, 360 + k * 38), t, font=font(23, t.startswith("To take")), fill="black")
 pages.append(sh)
 # ---- page 6: bottom and cooling ----
 sh, d = page("6  BOTTOM AND COOLING", "Cool air comes in through the bottom slots, passes the open backplate frames and the LED panels, and leaves through the slots high in the back covers.")
 im, P = scene(["shell", "backcover"], bought=False, cam=((246, 60, 95), (246, 60, -3000), (0, 1, 0), 1.9), W=2400, H=900)
 PB0, c, X0, Y0 = place(sh, im, P, (300, 230), (2200, 560))
 d.text((X0, Y0 - 40), "BOTTOM VIEW (seen from below: the PSU end, right end from the front, is on the LEFT here)", font=font(24, True), fill="black")
-d.text((X0, Y0 + c.height + 20), "No holes for screws or legs any more. Stick on 4 self-adhesive feet, at least 3 mm high, near the corners and off the slot rows.\nSlots run under the PSU too.", font=font(22), fill="black")
+d.text((X0, Y0 + c.height + 20), "6 holes for the M3x10 that lock the display units (2 per unit). Stick on 4 self-adhesive feet, at least 3 mm high, near the corners, off the slots and screw heads.\nSlots run under the PSU too.", font=font(22), fill="black")
 im, P = scene(["backplate"], bought=True, bfilter=["LED_panel", "ESP32", "Shifter"], cam=((246, 60, 95), (246, 3000, 95), (0, 0, 1), 1.9), W=2400, H=900)
 PF, c, X0, Y0 = place(sh, im, P, (300, 1000), (2200, 700))
 d.text((X0, Y0 - 40), "BACKPLATES ARE OPEN FRAMES (seen from the back): about 60 % of each LED panel's back is open to the air", font=font(24, True), fill="black")

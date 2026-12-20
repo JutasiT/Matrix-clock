@@ -1,9 +1,9 @@
-"""Picture-first, step-by-step assembly guide (IKEA/LEGO style) rendered from the v7 model."""
+"""Picture-first, step-by-step assembly guide (IKEA/LEGO style) rendered from the v8 model."""
 import vtk, numpy as np, os, glob, math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from vtk.util.numpy_support import vtk_to_numpy
 import model as M
-STL = "/mnt/project-files/cad/v7/stl"; BOUGHT = "/tmp/bought"; OUT = "/mnt/project-files/cad/v7/guide"
+STL = "/mnt/project-files/cad/v8/stl"; BOUGHT = "/tmp/bought"; OUT = "/mnt/project-files/cad/v8/guide"
 os.makedirs(OUT, exist_ok=True)
 F = "/usr/share/fonts/truetype/dejavu/"
 font = lambda s, b=False: ImageFont.truetype(F + ("DejaVuSans-Bold.ttf" if b else "DejaVuSans.ttf"), s)
@@ -161,7 +161,7 @@ def page(num, total):
     sh = Image.new("RGB", (PW, PH), "white"); d = ImageDraw.Draw(sh)
     if num is not None:
         d.text((60, 40), str(num), font=font(110, True), fill="black")
-        d.text((PW - 60, PH - 40), f"Matrix clock v7 · {num}/{total}", font=font(24), fill=(90, 90, 90), anchor="rb")
+        d.text((PW - 60, PH - 40), f"Matrix clock v8 · {num}/{total}", font=font(24), fill=(90, 90, 90), anchor="rb")
     return sh, d
 
 def warn(d, x, y, s=90, text=None):
@@ -204,16 +204,14 @@ def s_inserts(sh, d, n, t):
         a = Q(*p); d.ellipse([a[0] - 13, a[1] - 13, a[0] + 13, a[1] + 13], outline=ACC, width=6)
     parts_box(sh, d, [('hw', g_insert, (f"{len(pts)}x",)), ('hw', g_tool, ("230 °C",))])
 
-@step
 def s_shell(sh, d, n, t):
     off = {SH[0]: (-60, 0, 0), SH[2]: (60, 0, 0)}
     im, P = render(SH, view=BACK, off=off)
     Q = place(sh, im, P, (600, 150, 1820, 1450))
     move_arrows(d, Q, SH, off, (1.0, 0.2))
     parts_box(sh, d, [('part', SH[0], 1, "1"), ('part', SH[1], 1, "2"), ('part', SH[2], 1, "3"),
-                      ('hw', g_screw, (12, "8x M3x12")), ('hw', g_nut, ("8x M3",)), ('hw', g_glue, ("CA",))])
+                      ('hw', g_glue, ("CA on the joint ribs",))])
 
-@step
 def s_front(sh, d, n, t):
     off = {FR[0]: (-50, 0, 0), FR[2]: (50, 0, 0)}
     im, P = render(FR, view=BACK, off=off)
@@ -221,7 +219,6 @@ def s_front(sh, d, n, t):
     move_arrows(d, Q, FR, off, (1.0, 0.2))
     parts_box(sh, d, [('part', FR[0], 1, "4"), ('part', FR[1], 1, "5"), ('part', FR[2], 1, "6"), ('hw', g_glue, ("CA",))])
 
-@step
 def s_radar(sh, d, n, t):
     off = {"LD2410C": (0, 45, 0)}
     im, P = render(["LD2410C"], [FR[1]], view=(0.35, 1.0, 0.5), off=off, fp=(M.RADAR_X, 10, M.RADAR_Z), scale=45)
@@ -230,14 +227,12 @@ def s_radar(sh, d, n, t):
     parts_box(sh, d, [('part', "LD2410C", 1, "radar")])
     d.text((640, 1580), "antenna side to the front · pins down · click", font=font(34), fill="black")
 
-@step
 def s_front_in(sh, d, n, t):
     off = {f: (0, 170, 0) for f in FR + ["LD2410C"]}
     im, P = render(FR + ["LD2410C"], SH, view=BACK, off=off)
     Q = place(sh, im, P, (600, 150, 1820, 1450))
     move_arrows(d, Q, FR[1:2], off, (0.9, 0.1))
 
-@step
 def s_leds(sh, d, n, t):
     off = {p: (0, 110, 0) for p in LED}
     im, P = render(LED, SH + FR, view=BACK, off=off)
@@ -245,7 +240,6 @@ def s_leds(sh, d, n, t):
     move_arrows(d, Q, LED, off, (0.9, 0.15))
     parts_box(sh, d, [('part', LED[0], 3, "16x16 LED"), ('hw', g_text, ("DIN ⟶ left, seen from the back",))])
 
-@step
 def s_backplates(sh, d, n, t):
     off = {p: (0, 110, 0) for p in BP}
     im, P = render(BP, SH + FR + LED, view=BACK, off=off)
@@ -279,11 +273,12 @@ def s_top(sh, d, n, t):
 
 @step
 def s_sht(sh, d, n, t):
-    off = {"SHT40-M": (0, 50, 0)}
-    im, P = render(["SHT40-M"], [SH[0]], view=BACK, off=off, fp=(14, 95, 30), scale=45)
+    new = ["SHT40-M", "Buzzer_SFN-1207"]
+    off = {"SHT40-M": (0, 50, 0), "Buzzer_SFN-1207": (0, 50, 0)}
+    im, P = render(new, [SH[0]], view=BACK, off=off, fp=(14, 80, 90), scale=95)
     Q = place(sh, im, P, (600, 150, 1820, 1450))
-    move_arrows(d, Q, ["SHT40-M"], off, (0.9, 0.1))
-    parts_box(sh, d, [('part', "SHT40-M", 1, "temp/hum"), ('hw', g_glue, ("seal wire hole",))])
+    move_arrows(d, Q, new, off, (0.9, 0.1))
+    parts_box(sh, d, [('part', "SHT40-M", 1, "temp/hum"), ('part', "Buzzer_SFN-1207", 1, "buzzer"), ('hw', g_glue, ("solder wires first, then slide in · hot glue",))])
 
 @step
 def s_mains(sh, d, n, t):
@@ -397,7 +392,7 @@ def s_flash(sh, d, n, t):
 
 def cover(sh, d):
     d.text((80, 70), "Matrix clock", font=font(110, True), fill="black")
-    d.text((84, 210), "assembly guide · v7", font=font(48), fill=(70, 70, 70))
+    d.text((84, 210), "assembly guide · v8", font=font(48), fill=(70, 70, 70))
     allp = SH + FR + KN + ["P12_light_window"]
     im, P = render(allp, view=FRONT)
     place(sh, im, P, (300, 330, 1880, 900))
@@ -409,6 +404,41 @@ def cover(sh, d):
         d.text((290, 1310 + k * 56), t, font=font(34, k < 2), fill="black")
     d.text((PW - 60, PH - 40), "tools: soldering iron (inserts), 2.5 mm hex key, pliers, crimp tool, CA glue", font=font(26), fill=(90, 90, 90), anchor="rb")
 
+def s_unit(sh, d, n, t):
+    """front (with radar) + LED panel + backplate -> one display unit, 2x M3x8 from the back"""
+    off = {LED[1]: (0, 45, 0), BP[1]: (0, 90, 0)}
+    im, P = render([LED[1], BP[1]], [FR[1], "LD2410C"], view=BACK, off=off)
+    Q = place(sh, im, P, (600, 150, 1820, 1450))
+    for ux in M.unit_screw_x(1):
+        arrow(d, Q(ux, M.Y_BP_END + 150, M.UNIT_SCREW_Z), Q(ux, M.Y_BP_END + 95, M.UNIT_SCREW_Z), w=5, head=22)
+    move_arrows(d, Q, [LED[1], BP[1]], off, (0.9, 0.15))
+    parts_box(sh, d, [('part', LED[0], 1, "LED"), ('part', BP[0], 1, "7"), ('hw', g_insert, ("2x in the front (top strip)",)),
+                      ('hw', g_insert, ("2x in the feet (from below)",)), ('hw', g_nut, ("2x M3 (glue in, top)",)), ('hw', g_screw, (8, "2x M3x8"))])
+    d.text((640, 1580), "x3  ·  LED: DIN on the left, seen from the back", font=font(32, True), fill="black")
+
+def s_unit_in(sh, d, n, t):
+    off = {p: (0, -150, 0) for p in (FR[1], LED[1], BP[1], "LD2410C")}
+    im, P = render([FR[1], LED[1], BP[1], "LD2410C"], SH + FR[::2] + LED[::2] + BP[::2], view=FRONT, off=off)
+    Q = place(sh, im, P, (600, 150, 1820, 1450))
+    move_arrows(d, Q, [FR[1]], off, (0.95, 0.2))
+    d.text((640, 1580), "x3  ·  push in from the FRONT until it stops", font=font(32, True), fill="black")
+
+def s_lock(sh, d, n, t):
+    im, P = render([], SH + BP, view=(0.25, 1.0, 0.08))
+    Q = place(sh, im, P, (600, 140, 1220, 760))
+    for i in range(3):
+        for sx in M.bp_screw_x(i):
+            arrow(d, Q(sx, M.Y_BP_END + 90, M.BP_SCREW_Z), Q(sx, M.Y_BP_END + 12, M.BP_SCREW_Z), w=5, head=22)
+    im2, P2 = render([], SH, view=(0.3, 0.45, -1.0))
+    Q2 = place(sh, im2, P2, (600, 920, 1220, 620))
+    for i in range(3):
+        for fx in M.foot_x(i):
+            arrow(d, Q2(fx, M.FOOT_YC, -45), Q2(fx, M.FOOT_YC, -2), col=ACC, w=5, head=22)
+    parts_box(sh, d, [('hw', g_screw, (16, "6x M3x16 (top, from the back)")), ('hw', g_screw, (10, "6x M3x10 (bottom, from below)"))])
+    d.text((640, 1580), "snug, don't crush the LED panels", font=font(30), fill="black")
+
+STEPS[:] = [s_inserts, s_shell, s_radar, s_unit, s_unit_in, s_lock] + [f for f in STEPS if f.__name__ not in ("s_inserts", "s_shell", "s_radar", "s_slide", "s_join", "s_bpscrews", "s_unit", "s_unit_in", "s_lock")]
+
 if __name__ == "__main__":
     pages = []
     sh, d = page(None, 0); cover(sh, d); pages.append(sh)
@@ -416,5 +446,5 @@ if __name__ == "__main__":
     for k, fn in enumerate(STEPS, 1):
         sh, d = page(k, total); fn(sh, d, k, total); pages.append(sh); print("step", k, fn.__name__)
     for k, p in enumerate(pages): p.save(f"{OUT}/guide_{k:02d}.png")
-    pages[0].save(f"{OUT}/../matrix_clock_v7_assembly_guide.pdf", save_all=True, append_images=pages[1:], resolution=150)
+    pages[0].save(f"{OUT}/../matrix_clock_v8_assembly_guide.pdf", save_all=True, append_images=pages[1:], resolution=150)
     print("pages", len(pages))

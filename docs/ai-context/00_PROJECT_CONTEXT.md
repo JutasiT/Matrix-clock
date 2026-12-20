@@ -18,7 +18,7 @@ A good-looking home clock: shows time, weather and other useful info. LED matrix
 - CANDIDATE: buy parts in Hungary (TavIR matrix + Hestore), ~34,800 Ft + shipping. See tasks/T02.
 - Import rules (non-EU): VAT 27%, IOSS <=150 EUR, EUR 3 duty/item line from 2026-07-01, EUR 2 handling fee from 2026-11-01. See T02.
 
-- CANDIDATE: enclosure v6 (T04): 492 x 120 x 190 mm (211 with knobs), black rounded shell, one white front face with inner grid, orange knob caps, backplates screwed to the shell (no cover columns); holders for ESP32-S3-Zero and Pixel Shifter; open-frame backplates + bottom vents; shells print on their back without supports, open PSU, inlet screwed at the back, depth 123 mm; CAD, 6-page drawing and 19-page picture guide in cad/v7. Height vs TV gap OPEN (O05).
+- CANDIDATE: enclosure v8 (T04): 492 x 123 x 190 mm (211 with knobs), black rounded shell (3 pieces glued), 3 display units (white front + LED panel + backplate) pushed in from the front and locked from the back, orange knob caps; holders for ESP32-S3-Zero and Pixel Shifter; open-frame backplates + bottom vents; shells print on their back without supports, open PSU, inlet screwed at the back, depth 123 mm; CAD, 6-page drawing and 17-step picture guide in cad/v8. Height vs TV gap OPEN (O05).
 - DECIDED: printer Creality K1C (220x220x250 bed), PETG (black, white, red, blue, orange in stock).
 
 ## Standards / sources to follow

@@ -53,6 +53,7 @@ TIE_X = (PSU_X0 + 25.0, PSU_X0 + 74.0)   # 2 cable ties over the PSU (v7, open P
 # v6: no screws through the bottom. PSU stands on 4 corner pads (2.5 mm, air under it) inside 4 corner fences; the lid presses it down with 2 ribs.
 IEC_XC = 461.0                            # inlet centre; flange stays inside the rounded outline
 IEC_PX0, IEC_PZ1 = 430.5, 44.0            # inlet panel (part of the right shell) x start, top
+BUZ_D, BUZ_H, BUZ_Y, BUZ_Z = 12.5, 7.0, 60.0, 150.0   # SFN-1207PA5.0 piezo (Hestore: d 12.5, h 7, pins 5 mm) in the left end wall
 SHIFT = (25.5, 15.0, 10.2)                # Adafruit Pixel Shifter #6066 (adafruit.com/product/6066)
 SHIFT_X0, SHIFT_Z0 = 262.0, 121.0
 S3 = (229.0, 120.0)                       # ESP32-S3-Zero lower-left (USB end) on backplate 2
@@ -94,18 +95,16 @@ def shell(i):
     x0, x1 = SEGX[i]
     seg = box(x0, x1, -1, D + 1, -1, H + 1)
     s = ENV.intersect(seg)
-    s = s.cut(inner_env(LIP, D + 1))                       # hollow, back open
-    s = s.cut(inner_env(-1, LIP + 0.01, grow=-LIP))        # front opening inside the 1 mm lip
+    s = s.cut(inner_env(-1, D + 1))                        # hollow, front AND back open (v8: display units go in from the front)
     cuts = []
-    # joint ribs: run down to the bed; bolt M3 + nut through both ribs AND glue the seam
+    # joint ribs: stand on the bed, glue faces + alignment. Shells are GLUED (v8): the display units come out
+    # through the front, so the shells never need to come apart.
     for jx in JOINTS:
         side = (jx - 4, jx) if jx == x1 else ((jx, jx + 4) if jx == x0 else None)
         if side:
             a, b = side
-            for z0, z1, zc in ((H - PL - 12, H - PL, H - PL - 6), (PL, PL + 12, PL + 6)):
+            for z0, z1 in ((H - PL - 12, H - PL), (PL, PL + 12)):
                 s = s.fuse(box(a, b, 30, D, z0, z1))
-                for y in (45, 85):
-                    cuts.append(cyl(M3_CLEAR, 10, (a - 3, y, zc), (1, 0, 0)))
     # back-cover insert blocks: stand on the bed (y = D), cover screws go in from the back
     def block(cx, z0, z1, zc):
         nonlocal s
@@ -119,9 +118,8 @@ def shell(i):
         s = s.fuse(box(sx - 6, sx + 6, Y_BP_END, Y_BP_END + 10, BP_SCREW_Z - 6, H - PL + 0.1))
         s = s.fuse(gusset_y(sx - 6, sx + 6, Y_BP_END + 10 - 0.01, BP_SCREW_Z - 6, H - PL + 0.1, H - PL + 0.1))
         cuts.append(cyl(M3_CLEAR, 14, (sx, Y_BP_END - 1, BP_SCREW_Z), (0, 1, 0)))
-    rx0, rx1 = x0 + (END if i == 0 else 0), x1 - (END if i == 2 else 0)
-    s = s.fuse(box(rx0, rx1, Y_BP_END + 0.1, Y_BP_END + 3, PL - 0.1, PL + 6))
-    s = s.fuse(gusset_y(rx0, rx1, Y_BP_END + 3 - 0.01, PL - 0.1, PL + 6, PL - 0.1))
+    for fx in foot_x(i):     # v8: 2 screws from underneath into the backplate feet (M3x10, inserts in the feet)
+        cuts.append(cyl(M3_CLEAR, 10, (fx, FOOT_YC, -1), (0, 0, 1)))
     # top features
     zt = H
     if i in (0, 2):
@@ -138,7 +136,16 @@ def shell(i):
         for k in range(5):                       # slots long in y: only 2.5 mm bridges when printed on the back
             zz = 16 + k * 5.5
             cuts.append(box(-1, END + 0.1, 77, 103, zz, zz + 2.5))
-        cuts.append(cyl(2.5, 4, (END + 15, 100, 40), (1, 0, 0)))
+
+        # buzzer: slides in from the back between two rails (walls along y: print upright), 45 deg front stop, glue
+        r = BUZ_D / 2 + 0.3
+        for za, zb in ((BUZ_Z - r - 1.6, BUZ_Z - r), (BUZ_Z + r, BUZ_Z + r + 1.6)):
+            s = s.fuse(box(END - 0.1, END + BUZ_H + 1, BUZ_Y - r, BUZ_Y + r + 6, za, zb))
+        stop = cq.Workplane("XY", origin=(0, 0, BUZ_Z - r)).polyline(
+            [(END - 0.1, BUZ_Y - r - 1.6), (END - 0.1, BUZ_Y - r), (END + 2.5, BUZ_Y - r), (END + 2.5 + 0.01, BUZ_Y - r - 1.6)]).close().extrude(2 * r).val()
+        s = s.fuse(stop)
+        for dy, dz in ((0, 0), (3, 0), (-3, 0), (0, 3), (0, -3)):
+            cuts.append(cyl(0.9, END + 2, (-1, BUZ_Y + dy, BUZ_Z + dz), (1, 0, 0)))   # sound holes
     if i == 2:   # open PSU (v7): pads, two end rails, two cable-tie anchors; inlet panel at the back
         g = 0.5
         for cx in (PSU_X0 + 4.25, PSU_X0 + PSU[0] - 4.25):
@@ -154,6 +161,8 @@ def shell(i):
         # inlet panel: 3 mm plate lying on the bed, joined to the bottom and end walls
         s = s.fuse(box(IEC_PX0, W - END + 0.1, D - 3, D, PL - 0.1, IEC_PZ1))
     s = s.cut(comp(cuts))
+    if i == 0:   # v8: SHT40 wire slot open to the back (separate cut: it touches the pocket cut)
+        s = s.cut(box(END + 16.05, END + 18.2, 94, D + 0.1, 37.5, 42.5))
     if i == 2:   # inlet cutout + 2 flange screws (M3x12 from outside, nut inside; right nut sits in a pocket in the end wall)
         s = s.cut(box(IEC_XC - IEC_W / 2, IEC_XC + IEC_W / 2, D - 4, D + 1, IEC_Z - IEC_H / 2, IEC_Z + IEC_H / 2))
         for hx in (IEC_XC - IEC_SCREW / 2, IEC_XC + IEC_SCREW / 2):
@@ -204,10 +213,22 @@ def front(i):
             s = s.fuse(box(o0, o1, Y_FACE + SKIN, yb + 1.0, RADAR_Z - 7, RADAR_Z + 7))
             s = s.fuse(box(i0, i1, Y_FACE + SKIN, yf, RADAR_Z - 7, RADAR_Z + 7))      # front ledge
             s = s.fuse(box(l0, l1, yb + 0.1, yb + 1.0, RADAR_Z + 2, RADAR_Z + 7))     # snap lip, placed clear of back-side parts
+    # v8: 2 bosses in the strip, M3 inserts from the back; the backplate screws onto them (display unit)
+    for ux in unit_screw_x(i):
+        s = s.fuse(cyl(4.0, Y_BP - (Y_FACE + SKIN) - 0.05, (ux, Y_FACE + SKIN - 0.01, UNIT_SCREW_Z), (0, 1, 0)))
+        s = s.cut(cyl(INSERT_D / 2, 7.0, (ux, Y_BP + 0.1, UNIT_SCREW_Z), (0, -1, 0)))
     return s.intersect(inner_env(0, D, grow=-0.2))         # rounded to fit the shell (0.2 mm gap)
 
 BP_Z0, BP_Z1 = Z_IN0 + 0.3, Z_IN1 - 0.5          # backplate runs from the bottom wall up behind the radar strip
 BP_SCREW_Z = 181.0
+FOOT_H, FOOT_YC = 12.0, Y_BP_END + 5.0      # v8 backplate feet (bottom lock) and their screw line
+UNIT_SCREW_Z = Z_LED1 + 11.0                # v8 backplate -> white front screws, in the radar strip
+def foot_x(i):
+    c = X_LED0 + i * PANEL + PANEL / 2
+    return (c - 38, c + 38)
+def unit_screw_x(i):
+    c = X_LED0 + i * PANEL + PANEL / 2
+    return (c - 27, c + 27)
 def bp_screw_x(i):
     c = X_LED0 + i * PANEL + PANEL / 2
     return (c - 50, c + 50)
@@ -217,11 +238,13 @@ def backplate(i):
     bottom edge sits in front of a rib on the shell bottom wall. No posts any more."""
     x0 = X_LED0 + i * PANEL
     s = box(x0 + 0.25, x0 + PANEL - 0.25, Y_BP, Y_BP_END, BP_Z0, BP_Z1)
-    cuts = [box(x0 + PANEL / 2 - 15, x0 + PANEL / 2 + 15, Y_BP - 1, Y_BP_END + 1, Z_LED1 + 3, Z_LED1 + 15)]   # cable slot in the strip zone
+    cuts = [box(x0 + PANEL / 2 - 15, x0 + PANEL / 2 + 15, Y_BP - 1, Y_BP_END + 1, Z_LED1 + 1, Z_LED1 + 15)]   # cable slot in the strip zone (v8: lowered so the radar header wires go straight back)
     for sx in bp_screw_x(i):
         cuts.append(cyl(M3_CLEAR, 5, (sx, Y_BP - 1, BP_SCREW_Z), (0, 1, 0)))
         hexp = cq.Workplane("XZ", origin=(sx, Y_BP + 1.3, BP_SCREW_Z)).polygon(6, 6.4).extrude(1.4).val()   # M3 nut pocket, 1.3 deep
         cuts.append(hexp)
+    for ux in unit_screw_x(i):      # v8: M3x8 from the back into the inserts of the white front
+        cuts.append(cyl(M3_CLEAR, 6, (ux, Y_BP - 1, UNIT_SCREW_Z), (0, 1, 0)))
     # open frame: big windows so the back of the LED panels can shed heat (Tamás, v6)
     xm = x0 + PANEL / 2
     zb0, zb1 = (114.0, 146.0) if i == 1 else (Z_LED0 + 74.0, Z_LED0 + 86.0)   # horizontal bar (wide band on plate 2 for ESP + shifter)
@@ -245,6 +268,9 @@ def backplate(i):
         fx0, fz0, fl, fw = SHIFT_X0 - 0.3, SHIFT_Z0 - 0.3, SHIFT[0] + 0.6, SHIFT[1] + 0.6
         for z0, z1 in ((fz0 - 1.6, fz0), (fz0 + fw, fz0 + fw + 1.6)):
             s = s.fuse(box(fx0 + 4, fx0 + fl - 4, y0 - 0.1, y0 + 2.0, z0, z1))
+    for fx in foot_x(i):   # v8: feet behind the bottom edge, screwed from under the shell (insert from below)
+        s = s.fuse(box(fx - 6, fx + 6, Y_BP_END - 0.1, Y_BP_END + 10, BP_Z0, BP_Z0 + FOOT_H))
+        s = s.cut(cyl(INSERT_D / 2, INSERT_DEPTH, (fx, FOOT_YC, BP_Z0 - 0.1), (0, 0, 1)))
     return s.intersect(inner_env(0, D, grow=-0.3))
 
 def cover(i):
@@ -300,6 +326,7 @@ def bought():
         box(S3[0] + 3, S3[0] + 20.5, Y_BP_END + 3.7, Y_BP_END + 6.9, S3[1] + 3, S3[1] + 15))   # PCB 1.2 + parts 3.2 (ASSUMPTION)
     p["Shifter board"] = box(SHIFT_X0, SHIFT_X0 + SHIFT[0], Y_BP_END + 1.0, Y_BP_END + 1.0 + SHIFT[2], SHIFT_Z0, SHIFT_Z0 + SHIFT[1])   # Pixel Shifter on 1 mm foam tape
     yf = Y_FACE + SKIN + RADAR_GAP   # simplified from HLK-LD2410C.step (real model goes into the assembly export)
+    p["Buzzer SFN-1207"] = cyl(BUZ_D / 2, BUZ_H, (END + 0.1, BUZ_Y, BUZ_Z), (1, 0, 0))
     p["LD2410C"] = box(RADAR_X - 11, RADAR_X + 11, yf, yf + 1.0, RADAR_Z - 8, RADAR_Z + 8).fuse(
         box(RADAR_X - 6.4, RADAR_X + 6.4, yf - 2.0, yf + 9.5, RADAR_Z - 7.8, RADAR_Z - 5.3)).fuse(   # 5-pin header + tails
         box(RADAR_X - 9, RADAR_X + 9, yf + 1.0, yf + 2.6, RADAR_Z - 4.5, RADAR_Z + 7.5))             # parts on the back

@@ -1,7 +1,7 @@
 import vtk, numpy as np, glob, os, sys, json
 import model
 from vtk.util.numpy_support import vtk_to_numpy
-STL="/mnt/project-files/cad/v7/stl"
+STL="/mnt/project-files/cad/v8/stl"
 def stl(name, off):
     r=vtk.vtkSTLReader(); r.SetFileName(name); r.Update()
     t=vtk.vtkTransform(); t.Translate(*off); tf=vtk.vtkTransformPolyDataFilter(); tf.SetInputData(r.GetOutput()); tf.SetTransform(t); tf.Update()

@@ -14,7 +14,7 @@ A home clock built from three 16x16 WS2812B LED matrices (48x16 pixels) and an E
 - **Weather** from [open-meteo.com](https://open-meteo.com) (no API key): now, next 12 hours, forecast, "rain soon" alert.
 - **Indoor climate** (SHT40): temperature + humidity with a 12 h graph.
 - **More apps**: timer with progress bar, stopwatch, music visualizer (FFT of the microphone), Budapest metro departures (BKK), stock quotes (Finnhub), air quality, countdown, Game of Life. Metro and stocks need your own free API key, entered on the clock's web page.
-- **Optional buzzer** for the timer alarm and beeps.
+- **Buzzer** for the timer alarm and beeps.
 - **Two knobs on top**: knob 1 picks the app, knob 2 controls it (press, hold and turn shortcuts for movie, night and brightness).
 - **Smart modes**: away (radar sees nobody: display off), movie (dark room: dim, still clock), night (dim red), auto brightness from the light sensor.
 - **Event animations** when someone arrives or the light switches on/off.
@@ -30,7 +30,7 @@ A home clock built from three 16x16 WS2812B LED matrices (48x16 pixels) and an E
 |---|---|
 | [firmware/](firmware/) | Arduino firmware (`matrix_clock/`), PC screen renderer (`preview_sim/`), preview images, [firmware README](firmware/README.md) |
 | [hardware/](hardware/) | [BOM](hardware/BOM.md) + [spreadsheet](hardware/BOM.xlsx), schematic MC-EL-001 rev K (PDF, PNG, HTML, generator), old wiring concept |
-| [cad/](cad/) | Enclosure v7: STL, STEP, 3D view (GLB), 6-page assembly drawing, 19-page picture assembly guide, renders, CadQuery scripts |
+| [cad/](cad/) | Enclosure v8: STL, STEP, 3D view (GLB), 6-page assembly drawing, 18-page picture assembly guide, renders, CadQuery scripts |
 | [site/](site/) | Project website (GitHub Pages), built by `.github/workflows/pages.yml` on every push to main |
 | [docs/datasheets/](docs/datasheets/README.md) | Index of datasheets and documentation for every part, with download links |
 | [docs/ai-context/](docs/ai-context/) | Project notes: decisions, assumptions, cross-check findings, changelog, session log, task files |
@@ -48,7 +48,7 @@ A home clock built from three 16x16 WS2812B LED matrices (48x16 pixels) and an E
 | Temp / humidity | SHT40 module (sealed pocket in the left end wall, away from the PSU) |
 | Microphone | INMP441 I2S |
 | Controls | 2x EC11 rotary encoder with push button |
-| Sound (optional) | passive piezo buzzer + BC337 NPN |
+| Sound | passive piezo buzzer + BC337 NPN (holder in the left end) |
 
 Estimated cost in Hungary: about **42,090 Ft** plus shipping (exact figure in the BOM spreadsheet). Full list with shops and part codes: [hardware/BOM.md](hardware/BOM.md).
 
@@ -60,7 +60,7 @@ One 5 V supply feeds all three panels (each gets its own power wires) and the ES
 | 1 | LED data | 4 / 5 / 6 | Mic SCK / WS / SD |
 | 2 / 3 | I2C SDA / SCL | 8 / 9 / 10 | Knob 1 A / B / press |
 | 44 / 43 | Radar UART RX / TX | 11 / 12 / 13 | Knob 2 A / B / press |
-| 7 | Radar OUT | 14 | Buzzer (optional) |
+| 7 | Radar OUT | 14 | Buzzer |
 
 Full schematic (4 sheets): [hardware/schematic/schematic_MC-EL-001_revK.pdf](hardware/schematic/schematic_MC-EL-001_revK.pdf).
 
@@ -77,7 +77,7 @@ This design has a **230 V mains supply inside a plastic housing**. Mains wiring 
 ## Build and flash
 
 ### Print
-See [cad/README.md](cad/README.md) and the picture [assembly guide](cad/guide/matrix_clock_v7_assembly_guide.pdf). PETG on a 220 mm bed printer (made for a Creality K1C): shell in black, front in white, knob caps in orange. Measure your real parts against the CAD first.
+See [cad/README.md](cad/README.md) and the picture [assembly guide](cad/guide/matrix_clock_v8_assembly_guide.pdf). PETG on a 220 mm bed printer (made for a Creality K1C): shell in black, front in white, knob caps in orange. Measure your real parts against the CAD first.
 
 ### Compile
 Arduino IDE 2 or arduino-cli with **esp32 by Espressif 3.3.x**.

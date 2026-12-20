@@ -37,4 +37,8 @@
 ## v0.3.0 (2026-12-20)
 - Tamás asked: timer with seconds + progress bar, stopwatch, buzzer?, stock market app, next 3 M3 departures Pöttyös utca -> Újpest, other ideas. Done (D33, A11, A12): timer redesign, stopwatch, metro, stocks, air quality, countdown, Game of Life, app visibility mask, buzzer sounds (GPIO14, part added by schematic thread as optional rev K).
 - Compiles: S3 68 %, C3 76 %. Simulator rebuilt (demo data for online apps, Web Audio buzzer). Preview: firmware/new_apps_preview.png.
-- OPEN: Tamás to register free BKK + Finnhub keys and enter them on the web page; confirm buzzer; first live test of go.bkk.hu / finnhub.io / air-quality-api.open-meteo.com on the clock.
+- OPEN: Tamás to register free BKK + Finnhub keys and enter them on the web page; first live test of go.bkk.hu / finnhub.io / air-quality-api.open-meteo.com on the clock.
+
+- 2026-12-20: Stop BKK_F01878 verified against BKK GTFS (headsign Újpest-központ). A11 now DECIDED.
+
+- 2026-12-20: Buzzer approved by Tamás (schematic thread); firmware comments set to DECIDED.
