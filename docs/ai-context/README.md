@@ -19,11 +19,14 @@ Keep the circuit diagram (now the schematic artifact "Matrix clock schematic", s
 ## GitHub
 Repo: https://github.com/JutasiT/Matrix-clock (PR #1 adds everything). When files here change, copy them to the repo too (firmware/ = firmware/, diagrams/ -> hardware/schematic/, cad/v5/ -> cad/, ai-context/ -> docs/ai-context/, BOM -> also hardware/BOM.md).
 
+## Local copy
+Tamás's PC folder: C:\Cloud\My files\Work\Random\Matrix-clock (same layout as the GitHub repo; synced 2026-12-20, CAD v6, schematic rev H).
+
 ## Open tasks
 | ID | Task | Status |
 |----|------|--------|
 | T01 | [Concept: panels, parts, addons, look, functions, modes](tasks/T01_concept.md) | OPEN (in discussion) |
-| T03 | [Wiring diagram and schematic](tasks/T03_wiring_diagram.md) | OPEN (schematic rev F, ESP32-S3-Zero) |
-| T04 | [Enclosure design + CAD](tasks/T04_house_mockup.md) - https://claude.ai/artifact/7iY6cME2FAYAjNMjACjADv | OPEN (v5 CAD + 5-page drawing in cad/v5; awaiting feedback) |
+| T03 | [Wiring diagram and schematic](tasks/T03_wiring_diagram.md) | OPEN (schematic rev H) |
+| T04 | [Enclosure design + CAD](tasks/T04_house_mockup.md) - https://claude.ai/artifact/7iY6cME2FAYAjNMjACjADv | OPEN (v6 CAD + 6-page drawing in cad/v6; awaiting feedback) |
 | T05 | [Firmware](tasks/T05_firmware.md) - firmware/README.md | OPEN (v0.2.1 compiles for ESP32-S3-Zero, not run on hardware) |
 | T02 | [Parts shopping list with Hungarian costs](tasks/T02_parts_shopping_list.md) | OPEN (list ready, nothing bought) |

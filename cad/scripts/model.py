@@ -40,13 +40,13 @@ SEGX = [(0.0, JOINTS[0]), (JOINTS[0], JOINTS[1]), (JOINTS[1], W)]
 COVER_T = 3.0
 Y_COVER = D - COVER_T
 M3_CLEAR = 1.7
-M3_INSERT = 2.0       # 4.0 mm hole, 9 deep, for Hestore M3-INSERT-6 (M3, 4.6 OD, 6 long). ASSUMPTION: 4.0 hole suits a 4.6 OD knurled insert; print a test boss
+INSERT_D, INSERT_DEPTH = 4.0, 9.0   # M3 heat-set insert hole (Tamás's own inserts, size unknown): ASSUMPTION, change here only
+M3_INSERT = INSERT_D / 2
 IEC_W, IEC_H = 47.5, 27.5                 # ASSUMPTION AC-01 cutout
 IEC_Z = 26.0                              # kept clear of the rounded bottom corner
 PSU = (99.0, 82.0, 30.0)                  # LRS-50-5 case 99x82x30 (Mean Well datasheet)
 PSU_X0, PSU_Y0, PSU_PAD = 342.0, 28.0, 2.5
-# ASSUMPTION: 2 bottom M3 holes of the LRS-50 (datasheet: 2-M3, L=3 max). Positions NOT verified: slots +-6 mm in x absorb the error.
-PSU_HOLES = ((PSU_X0 + 14.0, PSU_Y0 + 20.5), (PSU_X0 + 85.0, PSU_Y0 + 61.5))
+# v6: no screws through the bottom. PSU stands on 4 corner pads (2.5 mm, air under it) inside 4 corner fences; the lid presses it down with 2 ribs.
 SHIFT = (25.5, 15.0, 10.2)                # Adafruit Pixel Shifter #6066 (adafruit.com/product/6066)
 SHIFT_X0, SHIFT_Z0 = 262.0, 121.0
 S3 = (229.0, 120.0)                       # ESP32-S3-Zero lower-left (USB end) on backplate 2
@@ -91,7 +91,7 @@ def shell(i):
     def block(cx, z0, z1, zc):
         nonlocal s
         s = s.fuse(box(cx - 6, cx + 6, Y_COVER - 10, Y_COVER, z0, z1))
-        cuts.append(cyl(M3_INSERT, 9, (cx, Y_COVER + 0.5, zc), (0, -1, 0)))
+        cuts.append(cyl(INSERT_D / 2, INSERT_DEPTH, (cx, Y_COVER + 0.5, zc), (0, -1, 0)))
     for cx in (x0 + 30, x1 - 30):
         block(cx, H - PL - 10, H - PL, H - PL - 5)
         if i < 2:
@@ -121,30 +121,54 @@ def shell(i):
         cuts.append(cyl(2.5, 4, (END + 15, 100, 40), (1, 0, 0)))
     if i == 2:   # closed mains compartment (PETG, 4 walls) + IEC inlet in the right end wall
         s = s.fuse(box(326, 334, Y_COVER - 10, Y_COVER, PL, 60))
-        cuts.append(cyl(M3_INSERT, 9, (330, Y_COVER + 0.5, 55), (0, -1, 0)))
+        cuts.append(cyl(INSERT_D / 2, INSERT_DEPTH, (330, Y_COVER + 0.5, 55), (0, -1, 0)))
         s = s.fuse(box(W - END - 10, W - END, Y_COVER - 10, Y_COVER, 50, 60))
-        cuts.append(cyl(M3_INSERT, 9, (W - END - 5, Y_COVER + 0.5, 55), (0, -1, 0)))
+        cuts.append(cyl(INSERT_D / 2, INSERT_DEPTH, (W - END - 5, Y_COVER + 0.5, 55), (0, -1, 0)))
         s = s.fuse(box(COMP_X0, COMP_X0 + 2.5, Y_BP_END + 0.4, Y_COVER, PL, COMP_Z1))
         s = s.fuse(box(COMP_X0, W - END, Y_BP_END + 0.1, Y_BP_END + 2.6, PL, COMP_Z1))   # also the backplate rib here
         s = s.fuse(box(326, W - END, Y_COVER, D, 0, COMP_Z1))
         s = s.fuse(box(474, W - END, Y_BP_END + 0.4, Y_COVER, COMP_Z1 - 2.5, COMP_Z1))
         for cx, cy in ((337, 24), (470, 24), (337, 113), (470, 113)):
             s = s.fuse(cyl(4, COMP_Z1 - PL, (cx, cy, PL), (0, 0, 1)))
-            cuts.append(cyl(M3_INSERT, 9, (cx, cy, COMP_Z1 + 0.5), (0, 0, -1)))
+            cuts.append(cyl(INSERT_D / 2, INSERT_DEPTH, (cx, cy, COMP_Z1 + 0.5), (0, 0, -1)))
         cuts.append(box(W - END - 0.1, W - 2.0, 60 - 34, 60 + 34, 9, 43))
         cuts.append(box(W - 3, W + 1, 60 - IEC_W / 2, 60 + IEC_W / 2, IEC_Z - IEC_H / 2, IEC_Z + IEC_H / 2))
-        # PSU: 2 pads + slotted floor holes, M3x6 button head from below (2 mm counterbore keeps the head flush)
-        for hx, hy in PSU_HOLES:
-            s = s.fuse(box(hx - 10, hx + 10, hy - 5, hy + 5, PL - 0.1, PL + PSU_PAD))
+        # PSU corner fences (L-shaped, 5 mm high, 0.5 mm clearance)
+        g = 0.5
+        for cx, sx_ in ((PSU_X0 - g, -1), (PSU_X0 + PSU[0] + g, 1)):
+            for cy, sy_ in ((PSU_Y0 - g, -1), (PSU_Y0 + PSU[1] + g, 1)):
+                xa, xb = sorted((cx, cx + sx_ * 1.6)); ya, yb = sorted((cy, cy + sy_ * 1.6))
+                s = s.fuse(box(min(xa, cx - sx_ * 12) if sx_ > 0 else xa, max(xb, cx - sx_ * 12) if sx_ < 0 else xb, ya, yb, PL - 0.1, PL + 8))
+                s = s.fuse(box(xa, xb, min(ya, cy - sy_ * 12) if sy_ > 0 else ya, max(yb, cy - sy_ * 12) if sy_ < 0 else yb, PL - 0.1, PL + 8))
+                s = s.fuse(box(*sorted((cx, cx - sx_ * 8.5)), *sorted((cy, cy - sy_ * 8.5)), PL - 0.1, PL + PSU_PAD))   # pad
     s = s.cut(comp(cuts))
-    if i == 2:
-        for hx, hy in PSU_HOLES:
-            for dz0, dz1, r in ((-1, PL + PSU_PAD + 1, M3_CLEAR), (-1, 2.0, 3.4)):
-                slot = box(hx - 6, hx + 6, hy - r, hy + r, dz0, dz1)
-                for ex in (hx - 6, hx + 6):
-                    slot = slot.fuse(cyl(r, dz1 - dz0, (ex, hy, dz0), (0, 0, 1)))
-                s = s.cut(slot)
-    return s.intersect(ENV.intersect(seg))
+    s = s.intersect(ENV.intersect(seg))
+    # v6 bottom vents: cool air in from below (stand the clock on >= 3 mm adhesive feet); warm air out of the back-cover slots
+    vents = []
+    if i < 2:
+        xa, xb = (x0 + 30, x1 - 15) if i == 0 else (x0 + 15, x1 - 15)
+        x = xa
+        while x + 3 <= xb:
+            for ya, yb in ((26, 52), (60, 86)):
+                vents.append(box(x, x + 3, ya, yb, -1, PL + 0.5))
+            x += 8
+    else:   # mains box: 2 mm finger-safe slots. Cool air in low (floor beside and under the PSU edge), out high (back wall + lid)
+        x = PSU_X0 + PSU[0] + 4
+        while x + 2 <= W - END - 22:
+            vents.append(box(x, x + 2, 30, 90, -1, PL + 0.5))
+            x += 6
+        x = PSU_X0 - 10
+        while x + 2 <= PSU_X0 - 2:
+            vents.append(box(x, x + 2, 30, 90, -1, PL + 0.5)); x += 6
+        x = PSU_X0 + 12
+        while x + 2 <= PSU_X0 + PSU[0] - 12:   # under the PSU, between the pads
+            vents.append(box(x, x + 2, PSU_Y0 + 12, PSU_Y0 + PSU[1] - 12, -1, PL + 0.5)); x += 6
+        x = PSU_X0 + 5
+        while x + 2 <= PSU_X0 + PSU[0] - 5:   # back wall of the mains box, near its top: warm air out
+            vents.append(box(x, x + 2, Y_COVER - 1, D + 1, COMP_Z1 - 12, COMP_Z1 - 3)); x += 6
+    for v in vents:
+        s = s.cut(v)
+    return s
 
 # ---------------- white front pieces: skin + grid + radar strip ----------------
 def front(i):
@@ -179,14 +203,18 @@ def backplate(i):
     bottom edge sits in front of a rib on the shell bottom wall. No posts any more."""
     x0 = X_LED0 + i * PANEL
     s = box(x0 + 0.25, x0 + PANEL - 0.25, Y_BP, Y_BP_END, BP_Z0, BP_Z1)
-    cuts = [cyl(7, 5, (x0 + 20, Y_BP - 1, Z_LED0 + 20), (0, 1, 0)), cyl(7, 5, (x0 + PANEL - 20, Y_BP - 1, Z_LED0 + 20), (0, 1, 0)),
-            cyl(10, 5, (x0 + PANEL / 2, Y_BP - 1, Z_LED0 + PANEL / 2), (0, 1, 0)),
-            box(x0 + PANEL / 2 - 15, x0 + PANEL / 2 + 15, Y_BP - 1, Y_BP_END + 1, Z_LED1 + 3, Z_LED1 + 15)]   # cable slot in the strip zone
+    cuts = [box(x0 + PANEL / 2 - 15, x0 + PANEL / 2 + 15, Y_BP - 1, Y_BP_END + 1, Z_LED1 + 3, Z_LED1 + 15)]   # cable slot in the strip zone
     for sx in bp_screw_x(i):
         cuts.append(cyl(M3_CLEAR, 5, (sx, Y_BP - 1, BP_SCREW_Z), (0, 1, 0)))
         hexp = cq.Workplane("XZ", origin=(sx, Y_BP + 1.3, BP_SCREW_Z)).polygon(6, 6.4).extrude(1.4).val()   # M3 nut pocket, 1.3 deep
         cuts.append(hexp)
+    # open frame: big windows so the back of the LED panels can shed heat (Tamás, v6)
+    xm = x0 + PANEL / 2
+    zb0, zb1 = (114.0, 146.0) if i == 1 else (Z_LED0 + 74.0, Z_LED0 + 86.0)   # horizontal bar (wide band on plate 2 for ESP + shifter)
     s = s.cut(comp(cuts))
+    for xa, xb in ((x0 + 10, xm - 6), (xm + 6, x0 + PANEL - 10)):
+        for za, zb in ((Z_LED0 + 8, zb0), (zb1, Z_LED1 - 8)):
+            s = s.cut(box(xa, xb, Y_BP - 1, Y_BP_END + 1, za, zb))
     if i == 1:   # Waveshare ESP32-S3-Zero holder (ASSUMPTION 23.5 x 18, PCB 1.2): USB-C end to the left (-x)
         # board stands 2.5 mm off the plate on two end rails (pads on its back stay free),
         # long edges fully open for the 15 castellated-pin wires; held by a lip at the far end + 2 corner hooks at the USB end
@@ -228,7 +256,11 @@ def lid():
     s = box(334, 474, Y_BP_END + 0.4, Y_COVER, COMP_Z1, COMP_Z1 + LID_T)
     cuts = [cyl(M3_CLEAR, 5, (cx, cy, COMP_Z1 - 1), (0, 0, 1)) for cx, cy in ((337, 24), (470, 24), (337, 113), (470, 113))]
     cuts.append(cyl(5, 5, (455, 100, COMP_Z1 - 1), (0, 0, 1)))
-    return s.cut(comp(cuts))
+    s = s.cut(comp(cuts))
+    for rx in (PSU_X0 + 15, PSU_X0 + PSU[0] - 17):   # hold-down ribs: stop 0.3 mm above the PSU, add 1 mm foam if loose
+        s = s.fuse(box(rx, rx + 2, PSU_Y0 + 10, PSU_Y0 + PSU[1] - 10, PL + PSU_PAD + PSU[2] + 0.3, COMP_Z1 + 0.1))
+    # lid stays closed: the wall to the 5 V side has no openings (only the grommet for the 5 V pair)
+    return s
 
 def light_window():
     """white plug in the top: 0.8 mm diffuser face flush with the top, 12 mm flange glued underneath"""

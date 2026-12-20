@@ -1,7 +1,7 @@
 # Bill of materials (BOM)
 
 Current build: 3x 16x16 WS2812B panels (48x16 px), Waveshare ESP32-S3-Zero, built-in Mean Well LRS-50-5 supply.
-Tags match schematic MC-EL-001 rev F ([schematic/](schematic/)). Prices are gross (incl. 27 % Hungarian VAT), checked 2026-12-20; nothing bought yet.
+Tags match schematic MC-EL-001 rev H ([schematic/](schematic/)). Prices are gross (incl. 27 % Hungarian VAT), checked 2026-12-20; nothing bought yet.
 Full working list with sources, alternatives and Hungarian import notes: [docs/ai-context/tasks/T02_parts_shopping_list.md](../docs/ai-context/tasks/T02_parts_shopping_list.md).
 
 Status: **DECIDED** = chosen, **CANDIDATE** = proposed, not final, **OPEN** = not chosen or not priced yet.
@@ -12,12 +12,13 @@ Status: **DECIDED** = chosen, **CANDIDATE** = proposed, not final, **OPEN** = no
 |---|---|---|---|---|---|
 | -P1..-P3 | 16x16 WS2812B flexible LED matrix (~160x160 mm, 10 mm pitch) | TavIR T39971 | 3 | 17,850 Ft | CANDIDATE |
 | -K1 | Waveshare ESP32-S3-Zero (ESP32-S3FH4R2, 4 MB flash, 2 MB PSRAM, USB-C) | Hestore 100.469.07 | 1 | 3,062 Ft | DECIDED S3 / CANDIDATE board |
-| -K2 | Adafruit Pixel Shifter #6066 (74HCT2G34 level shifter board) | DigiKey HU | 1 | 1,929 Ft + shipping | CANDIDATE (fallback SN74AHCT125N, Hestore 100.429.91) |
+| -X2 | Bypass link (wire or 2-pin header + jumper, GPIO1 -> -R1) | owned | 1 | - | CANDIDATE |
+| -K2 | *Optional, later:* Adafruit Pixel Shifter #6066 (74HCT2G34 level shifter), only if the panels flicker without it | DigiKey HU | 0 (1 later) | 1,929 Ft if bought | DECIDED: build without it, space and wiring kept |
 | -T1 | Mean Well LRS-50-5, 5 V 10 A supply (inside the house) | Hestore 100.373.64 | 1 | 6,151 Ft | DECIDED |
-| -X1 | IEC C14 inlet with switch + fuse holder AC-01 | Hestore | 1 | 950 Ft | CANDIDATE |
-| -F1 | Mains fuse for -X1 (time-lag, rating OPEN: check LRS-50-5 datasheet) | - | 1 + spare | - | OPEN |
+| -X1 | IEC C14 inlet with switch + 5x20 fuse holder AC-01 (3-pin, earthed) | Hestore prod_10041697 | 1 | 950 Ft | DECIDED |
+| -F1 | Mains fuse 5x20 mm T1A time-lag, glass | Hestore 100.237.09 | 2 (1 spare) | 225 Ft | CANDIDATE |
 | -F2 | 5 V fuse + holder (rating follows ~8 A firmware cap) | - | 1 | - | OPEN |
-| -W1 | IEC C13 mains cord | - | 1 | - | OPEN |
+| -W1 | Mains cord Schuko to IEC C13, 3x1 mm², 3 m (AK-PC-06C) | Hestore 100.515.81 | 1 | 3,567 Ft | CANDIDATE (length depends on socket distance) |
 | -C1 | 1000 µF / 10 V low-ESR electrolytic | Hestore 100.284.94 | 1 | 156 Ft | CANDIDATE |
 | -R1 | 330 Ω resistor (LED data) | owned | 1 | - | DECIDED |
 | -B1 | Hi-Link LD2410C 24 GHz mmWave presence radar | Hestore prod_10046482 | 1 | 2,527 Ft | DECIDED |
@@ -30,16 +31,15 @@ Status: **DECIDED** = chosen, **CANDIDATE** = proposed, not final, **OPEN** = no
 
 | Part | Shop / code | Qty | Price | Use |
 |---|---|---|---|---|
-| M3 heat-set insert M3-INSERT-6 (4.6 mm OD x 6 mm) | Hestore 100.423.96 | 16 | 1,881 Ft | back covers + mains lid |
-| M3x8 socket cap screw (HBKNY) | Hestore 100.351.71 | 16 | 1,116 Ft | back covers + mains lid |
-| M3x12 socket cap screw (HBKNY) | Hestore 100.351.41 | 8 | 579 Ft | shell joint ribs |
-| M3x16 socket cap screw (HBKNY) | Hestore 100.351.42 | 6 | 390 Ft | backplates |
-| M3 hex nut, galvanized (HTL) | Hestore 100.231.19 | 14 | 781 Ft | ribs + backplates |
-| M3x6 button-head screw (DBKNY) | Hestore 100.361.37 | 2 | 130 Ft | PSU to mains box floor |
-| Double-sided foam tape ~1 mm | - | 1 | - | Pixel Shifter mount |
+| M3 heat-set inserts (M3 x 4.6 OD x 6 mm in the CAD) | owned | 16 | - | back covers + mains lid; set the CAD insert hole to your inserts |
+| Screw kit NINDEJIN "Socket 1060pcs" M2-M5 socket cap screws (12.9, black) | AliExpress 4000039275203 | 1 | 7,511 Ft | covers, lid, shell ribs (M3x12), backplates (M3x16) |
+| Loose M3 screws + nuts (fallback if the kit is not ordered): M3x8 x16, M3x12 x8, M3x16 x6, M3 nut x14 | Hestore 100.351.71 / .41 / .42 / 100.231.19 | - | ~1,576 Ft | same |
+| Double-sided foam tape ~1 mm | - | 1 | - | optional Pixel Shifter mount |
 | Cable grommet 10 mm | - | 1 | - | 5 V wires out of mains box |
 | CA superglue for PETG | - | 1 | - | shell + front seams |
 | PETG filament: black (shell), white (front), orange (knob caps) | owned | - | - | printed parts |
-| Wire, earth lug, connectors | - | - | - | OPEN |
+| 5 V fuse, wire, earth lug, connectors | - | - | - | OPEN |
 
-**Total: about 43,480 Ft + shipping** (TavIR + Hestore + DigiKey). Add 2-4 spare screws and nuts.
+The PSU needs no screws in v6: it sits on pads and is held down by ribs on the mains lid.
+
+**Total: about 49,300 Ft + shipping** (TavIR + Hestore + AliExpress screw kit; no DigiKey order while the level shifter is left out).

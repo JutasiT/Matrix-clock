@@ -40,24 +40,23 @@ Chosen: presence sensor, light sensor, TWO rotary knobs, integrated PSU, mic. (I
 |------|-----|-------|--------|
 | TavIR 16x16 matrix T39971 | 3 | 17,850 Ft | CANDIDATE |
 | Controller: Waveshare ESP32-S3-Zero (ESP32-S3FH4R2, 4 MB flash, 2 MB PSRAM, 18 x 23.5 mm, USB-C), Hestore 100.469.07, 2,411 Ft net | 1 | 3,062 Ft | DECIDED S3 (Tamás 2026-12-20); board choice CANDIDATE. ESP32-C3 SuperMini owned, no longer used (spare) |
-| Level shifter board: Adafruit Pixel Shifter #6066 (74HCT2G34, ready-made, terminal blocks; made for addressable LEDs). DigiKey HU, 1,518.71 Ft net | 1 | 1,929 Ft + DigiKey shipping (OPEN) | CANDIDATE (Tamás wants a ready board, 2026-12-20). Fallback: SN74AHCT125N IC, Hestore 100.429.91, 638 Ft (not ordered) |
+| OPTIONAL, LATER (not bought now): level shifter board Adafruit Pixel Shifter #6066 (74HCT2G34), DigiKey HU, 1,518.71 Ft net / 1,929 Ft gross. Fit only if the panels flicker without it | 0 (1 later) | 0 Ft now | DECIDED (Tamás 2026-12-20): build without shifter, keep space + wiring (schematic rev H: -X2 bypass link). Fallback later: SN74AHCT125N, Hestore 100.429.91, 638 Ft |
+| Bypass link -X2: short wire link or 2-pin header + jumper (GPIO1 -> -R1) | 1 | owned | CANDIDATE |
 | Mean Well LRS-50-5, mounted inside the house | 1 | 6,151 Ft | DECIDED (integrated) |
-| IEC C14 inlet with switch + fuse holder, AC-01 (Hestore, 748 net) | 1 | 950 Ft | CANDIDATE; mains fuse rating OPEN (check LRS-50-5 datasheet) |
+| IEC C14 inlet with switch + 5x20 fuse holder, AC-01, Hestore prod_10041697, 748 Ft net (3-pin, earthed: PSU is Class I) | 1 | 950 Ft | DECIDED (earth kept, see D28) |
 | 1000 uF / 10 V cap | 1 | 156 Ft | CANDIDATE (skip if Tamás has >=1000 uF >=6.3 V in stock) |
 | LD2410C | 1 | 2,527 Ft | DECIDED |
 | GY-302 BH1750 | 1 | 809 Ft | DECIDED |
 | INMP441-M | 1 | 2,473 Ft | DECIDED |
 | EC11B-RTM encoder module | 2 | 1,580 Ft | DECIDED |
 | Temp + humidity: SHT40-M module (Sensirion SHT40, I2C 0x44), Hestore 100.480.37, 884 net | 1 | 1,123 Ft | DECIDED (Tamás asked); module choice CANDIDATE. Location: sealed slotted pocket low at back of left end wall (house CAD). Plus short 4-wire cable (not priced) |
-| Mains fuse for AC-01 holder (rating OPEN, check LRS-50-5 datasheet) | 1 (+spare) | not priced | OPEN |
-| IEC C13 mains cord (if no spare at home) | 1 | not priced | OPEN |
+| Mains fuse 5x20 T1A time-lag glass, Hestore 100.237.09, 88.49 Ft net (1 + 1 spare) | 2 | 225 Ft | CANDIDATE (rating reasoning in schematic sheet 1 note 1) |
+| Mains cord Schuko (CEE 7/7) to IEC C13, 3x1 mm2, 3 m, AK-PC-06C, Hestore 100.515.81, 2,809 Ft net (1 m 3x0.5 mm2 U-2005 is 1,863 Ft net if a short cord fits) | 1 | 3,567 Ft | CANDIDATE (length depends on socket distance) |
 | Knob caps for EC11 shafts | - | - | CLOSED: knobs printed (house v2, P14) |
-| M3 heat-set insert M3-INSERT-6 (M3 x 4.6 OD x 6 mm), Hestore 100.423.96, 92.58 Ft net/pc (12 back covers + 4 mains lid) | 16 | 1,881 Ft | CANDIDATE (CAD hole size to match 4.6 mm OD) |
-| M3x8 socket cap screw "M 3 x 8 HBKNY", Hestore 100.351.71, 54.90 Ft net/pc (covers + lid) | 16 | 1,116 Ft | CANDIDATE |
-| M3x12 socket cap screw "M 3 x 12 HBKNY", Hestore 100.351.41, 56.96 Ft net/pc (shell joint ribs) | 8 | 579 Ft | CANDIDATE |
-| M3x16 socket cap screw "M 3 x 16 HBKNY", Hestore 100.351.42, 51.19 Ft net/pc (backplates) | 6 | 390 Ft | CANDIDATE |
-| M3 hex nut "M 3 HTL" galvanized, Hestore 100.231.19, 43.95 Ft net/pc (8 ribs + 6 backplates) | 14 | 781 Ft | CANDIDATE |
-| M3x6 button-head socket screw "M 3 x 6 DBKNY" (ISO 7380 per DBKNY series listing), Hestore 100.361.37, 51.37 Ft net/pc (LRS-50-5 to mains box floor, CAD v5.1) | 2 | 130 Ft | CANDIDATE |
+| M3 heat-set insert M3-INSERT-6 (M3 x 4.6 OD x 6 mm), Hestore 100.423.96, 57.86 Ft net/pc (12 back covers + 4 mains lid) | 16 | owned | DECIDED: Tamás owns M3 heat inserts (2026-12-20); removed from cart. Check CAD hole vs his inserts' OD |
+| M3 screw kit: NINDEJIN 1060 pcs M2/M3/M4/M5 socket cap (DIN 912 style, black carbon steel 12.9), variant "Socket 1060pcs", AliExpress item 4000039275203 (https://www.aliexpress.com/item/4000039275203.html). Price page 2026-12-20: 7,510.62 Ft incl. VAT, free shipping, delivery Jan 04-12. Product photo shows M3 x 8/12/16/20 + M3 nuts + washers (+ same for M2/M4/M5, hex keys). Pieces per size NOT stated in text (ASSUMPTION: ~40/size; check lid label). Replaces Hestore M3x8/x12/x16 + M3 nuts | 1 | 7,511 Ft | CANDIDATE (Tamás wants a kit for other projects too, 2026-12-20) |
+| ~~M3x8 / M3x12 / M3x16 HBKNY + M3 HTL nuts, Hestore 100.351.71 / .41 / .42 / 100.231.19~~ | 16/8/6/14 | (~1,576 Ft) | Fallback only, if the kit is not ordered; remove from Hestore cart |
+| ~~M3x6 DBKNY, Hestore 100.361.37~~ (PSU screws) | 0 | 0 Ft | REMOVED 2026-12-20: CAD v6 holds the PSU with corner pads, fences and lid ribs, no floor screws |
 | Double-sided foam tape ~1 mm, ~30 x 20 mm (Pixel Shifter mount, CAD v5.1) | 1 | not priced | CANDIDATE |
 | Cable grommet 10 mm (5 V wires out of mains box) | 1 | not priced | CANDIDATE |
 | CA superglue suitable for PETG (shell + front seams) | 1 | not priced | CANDIDATE |
@@ -65,9 +64,10 @@ Chosen: presence sensor, light sensor, TWO rotary knobs, integrated PSU, mic. (I
 | 330 ohm (-R1) | 1 | owned | DECIDED (Tamás has small R/C) |
 | 5 V fuse, wire, earth lug, connectors | - | not priced | OPEN |
 
-Schematic tags (MC-EL-001 rev F): -W1 cord, -X1 AC-01 inlet (-F1 mains fuse, -Q1 switch), -T1 LRS-50-5, -F2 5 V fuse, -C1 1000 uF, -K1 ESP32-S3-Zero, -K2 Adafruit Pixel Shifter, -R1 330 ohm, -P1..-P3 matrices, -B1 LD2410C, -B2 GY-302, -B3 INMP441, -S1/-S2 EC11B-RTM, -B4 SHT40-M.
+Schematic tags (MC-EL-001 rev H): -W1 cord, -X1 AC-01 inlet (-F1 mains fuse, -Q1 switch), -T1 LRS-50-5, -F2 5 V fuse, -C1 1000 uF, -K1 ESP32-S3-Zero, -K2 Adafruit Pixel Shifter (optional, not fitted), -X2 bypass link, -R1 330 ohm, -P1..-P3 matrices, -B1 LD2410C, -B2 GY-302, -B3 INMP441, -S1/-S2 EC11B-RTM, -B4 SHT40-M.
 
-Total: about 43,480 Ft + shipping (TavIR + Hestore + DigiKey). Changes 2026-12-20: SHT40-M +1,123; SN74AHCT125N -638; Pixel Shifter +1,929; fasteners +4,747; ESP32-S3-Zero +3,062; PSU screws +130. Hestore screw prices assumed per piece (ASSUMPTION; check cart). Consider 2-4 spare screws/nuts.
+Total: about 47,270 Ft + shipping (before 2026-12-20 screw kit change: inserts -1,881 owned; Hestore loose M3 screws/nuts -~1,576 at cart prices; kit +7,511 Ft => about 51,300 Ft; Pixel Shifter dropped -1,929 Ft => about 49,400 Ft; M3x6 dropped -130 Ft => about 49,270 Ft + shipping, no DigiKey order, CANDIDATE) (TavIR + Hestore + DigiKey). Changes 2026-12-20: SHT40-M +1,123; SN74AHCT125N -638; Pixel Shifter +1,929; fasteners +4,747; ESP32-S3-Zero +3,062; PSU screws +130; mains cord +3,567; fuses +225. Hestore screw prices assumed per piece (ASSUMPTION; check cart). Consider 2-4 spare screws/nuts.
+Carts filled 2026-12-20 (Claude desktop built-in browser, nothing ordered, not logged in): TavIR 3x T39971 = 17,850 Ft gross (+ shipping 1,200-1,500 Ft). Hestore 12 lines = 22,754 Ft gross, all in stock (+ shipping); inserts owned, loose M3 screws/nuts removed, 2x M3x6 DBKNY kept. AliExpress (guest cart): NINDEJIN Socket 1060pcs kit 7,510.62 Ft incl. VAT, free shipping, delivery Jan 04-12. Pixel Shifter not needed for now (optional, later), so no DigiKey order. All carts complete: 48,115 Ft + TavIR/Hestore shipping. TODO Tamás: remove 2x M3x6 DBKNY (100.361.37, ~131 Ft) from the Hestore cart (CAD v6 holds PSU without screws; browser was disconnected before Claude could) -> ~47,984 Ft.
 GPIOs used (ESP32-S3-Zero): all 15 edge pins; spares on pads GPIO14-18, 38-42. See schematic sheet 4.
 Safety: integrated mains supply -> closed inner compartment for the 230 V side, earth to PSU, strain relief, no exposed terminals.
 

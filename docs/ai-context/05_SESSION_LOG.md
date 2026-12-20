@@ -88,3 +88,29 @@
 ## 2026-12-20 - GitHub repo (thread "Publish the clock project to GitHub")
 - Tamás created https://github.com/JutasiT/Matrix-clock and asked to upload and fill out everything. Chose license: MIT code + CC BY-SA 4.0 hardware/docs.
 - Done: repo layout firmware/ hardware/ cad/ docs/, full README with mains safety warning, PR #1 opened. Repo description/topics could not be set from here (proxy blocks settings writes): Tamás sets them by hand. Older CAD v2-v4 left out of the repo.
+
+## 2026-12-20 - Mains cable / earthing / PSU cooling
+- Tamás asked for 2-pole C7/C8 + fused inlet. Checked: LRS-50-5 is Class I, earth must stay (he agreed if needed). AC-01 already is a fused, switched inlet. Picked cord and T1A fuse. Asked enclosure thread for mains-box venting.
+
+## 2026-12-20 - Carts filled (thread "Fill shop carts with clock parts")
+- Via Claude desktop built-in browser. TavIR: 3x T39971 = 17,850 Ft. Hestore: 17 BOM rev G lines, 25,505 Ft gross, all in stock. Not logged in, no checkout.
+- DigiKey (Adafruit Pixel Shifter #6066) blocked by Cloudflare bot check: Tamás adds it himself, or uses SN74AHCT125N from Hestore instead.
+
+## 2026-12-20 - Screw kit (concept thread)
+- Tamás owns M3 inserts, wants a metric screw kit for other projects. Checked Hestore (no fitting kit), Conrad 18013 (M3 only 6/12/20, 38,990 Ft), eMAG (captcha). Picked NINDEJIN 1060 pcs socket kit on AliExpress (M3 8/12/16/20 + nuts per product photo). Per-size counts unverified. Told cart + CAD threads; asked Tamás for insert size.
+- Later: inserts owned (removed), loose screws swapped for AliExpress NINDEJIN kit (in guest cart). Carts: TavIR 17,850 / Hestore 22,754 / AliExpress 7,511 Ft; DigiKey still open.
+
+## 2026-12-20 - Level shifter optional (concept thread)
+- Tamás: leave the shifter out but keep space and wiring. Schematic rev H (-X2 bypass link, remove before fitting -K2). BOM row moved to optional-later. Told CAD thread (keep mount) and cart thread (no DigiKey).
+- Pixel Shifter optional/later: carts complete (TavIR, Hestore, AliExpress), 48,115 Ft + shipping.
+
+## 2026-12-20 - Enclosure v6 (enclosure thread)
+- Tamás: backplate blocks LED cooling, random ports on bottom, wants bottom vents, adhesive feet, readable assembly STEP, proper PSU cooling with insulation kept. All done in v6. Open: measure inserts + AC-01 cutout, O05 height vs TV.
+- CAD v6: PSU clamped without screws, M3x6 removed from BOM; cart thread told.
+
+## 2026-12-20 - Local PC folder sync (thread "Sync project files to my PC folder")
+- Tamás asked to sync files to his PC project folder with logical folders. Folder was empty (no git clone). Copied latest only: CAD v6 (coordinator confirmed v6 is current), schematic rev H, BOM T02, firmware v0.2.1, ai-context. Superseded CAD in cad/archive/. Nothing on the PC was overwritten or deleted.
+- Re-sync: run the same mapping again (pc-sync/ holds the adapted READMEs). The GitHub repo still has rev F / v5.2; not updated in this thread.
+
+## 2026-12-20 - GitHub sync after CAD v6 (GitHub thread)
+- PR 1 merged by Tamás. CAD thread delivered v6; schematic was at rev H and BOM had changed since PR 1. Opened PR 2 with all of it. Big files (17 MB STEP, 3.5 MB GLB) kept in git, no LFS (under GitHub's 50 MB warning).
