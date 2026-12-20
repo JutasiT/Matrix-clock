@@ -1,5 +1,14 @@
 # 03 Changelog
 
+## 2026-12-20 (19)
+- GitHub PR 3 extended: cad/ now v7 (assembly STEP zipped, 70 MB raw; GLB 12 MB; 19-page picture assembly guide), schematic rev J exports, BOM.xlsx + BOM.md with v7 hardware counts (loose Hestore screws, total ~42,090 Ft), README mains-safety text updated for open PSU + terminal cover, site gets Assembly guide page.
+
+## 2026-12-20 (21)
+- CAD v7 hardware: 11 inserts, 11x M3x8, 10x M3x12, 6x M3x16, 16 nuts, 2 cable ties, grommet removed. BOM md + xlsx (to buy ~42,086 Ft + shipping). Schematic rev J: mains note = open PSU at right end, optional terminal cover, power on only with back covers fitted; earth unchanged.
+
+## 2026-12-20 (18)
+- GitHub PR 3: firmware/web_simulator (source + built site), published at https://jutasit.github.io/Matrix-clock/simulator/ and linked from the project site; firmware sensors.cpp radar presence fix synced.
+
 ## 2026-12-20 (17)
 - GitHub PR 2 also adds: hardware/BOM.xlsx (+ generator), docs/datasheets/README.md (links only), GitHub Pages project site (site/, .github/workflows/pages.yml) at https://jutasit.github.io/Matrix-clock/ with 3D viewer (model-viewer 4.4.0, vendored), schematic, BOM, drawings, firmware, datasheets.
 
@@ -148,3 +157,11 @@
 
 ## 2026-12-20 (12) - radar parsing check
 - LD2410C parsing checked against protocol V1.07, matches; presence limited to target states 1-3. T05.
+- Status page: 3D viewer, drawing/schematic viewers, file Save buttons, datasheets list, GitHub Pages banner (status.json site_url).
+
+## 2026-12-20 (13) - browser simulator
+- Real firmware compiled to WebAssembly; web page with virtual knobs and sensor controls (firmware/web_simulator). D32, T05. Site files handed to the GitHub thread.
+
+## 2026-12-20 (12) - enclosure v6.1 / v7 + assembly guide
+- v6.1: inlet at the back (screwed), radar holder from Hi-Link STEP. v7: support-free shells, open PSU with ties, optional terminal cover, inlet panel, covers on the back edge (D33e-D35e, A11). 19-page picture assembly guide. CAD in cad/v7, zip cad/matrix_clock_v7_cad.zip. Hardware change sent to the BOM/schematic thread; status.json updated.
+- CAD v7 screw counts noted in pending Hestore cart edits (11/10/6 + 16 nuts).

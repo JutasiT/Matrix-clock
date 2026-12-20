@@ -38,21 +38,29 @@ X_LED0 = X_IN0 + MARGIN                   # 6
 JOINTS = [X_LED0 + PANEL, X_LED0 + 2 * PANEL]       # 166, 326 (on LED panel edges)
 SEGX = [(0.0, JOINTS[0]), (JOINTS[0], JOINTS[1]), (JOINTS[1], W)]
 COVER_T = 3.0
-Y_COVER = D - COVER_T
+Y_COVER = D - COVER_T   # (v6 inset covers; v7 covers sit on the back edge at y = D .. D + COVER_T)
 M3_CLEAR = 1.7
 INSERT_D, INSERT_DEPTH = 4.0, 9.0   # M3 heat-set insert hole (Tamás's own inserts, size unknown): ASSUMPTION, change here only
 M3_INSERT = INSERT_D / 2
-IEC_W, IEC_H = 47.5, 27.5                 # ASSUMPTION AC-01 cutout
-IEC_Z = 26.0                              # kept clear of the rounded bottom corner
+IEC_W, IEC_H = 47.5, 26.8                 # AC-01 panel cutout (Hestore 100.416.97 page: 47.5 x 26.8, screw mounting)
+IEC_Z = 24.0                              # inlet centre height, in the BACK wall of the mains box (v6.1)
+IEC_DEPTH = 33.0                          # body behind the panel: ASSUMPTION (Hestore gives 58.6 x 49.3 x 37.2 overall)
+IEC_FLANGE = (58.6, 31.0, 3.5)            # flange w x h x t outside the wall: ASSUMPTION (w from Hestore)
+IEC_SCREW = 50.0                          # flange screw spacing, 2x M3x12 + nuts: ASSUMPTION, measure the part
 PSU = (99.0, 82.0, 30.0)                  # LRS-50-5 case 99x82x30 (Mean Well datasheet)
-PSU_X0, PSU_Y0, PSU_PAD = 342.0, 28.0, 2.5
+PSU_X0, PSU_Y0, PSU_PAD = 332.0, 28.0, 2.5
+TIE_X = (PSU_X0 + 25.0, PSU_X0 + 74.0)   # 2 cable ties over the PSU (v7, open PSU)
 # v6: no screws through the bottom. PSU stands on 4 corner pads (2.5 mm, air under it) inside 4 corner fences; the lid presses it down with 2 ribs.
+IEC_XC = 461.0                            # inlet centre; flange stays inside the rounded outline
+IEC_PX0, IEC_PZ1 = 430.5, 44.0            # inlet panel (part of the right shell) x start, top
 SHIFT = (25.5, 15.0, 10.2)                # Adafruit Pixel Shifter #6066 (adafruit.com/product/6066)
 SHIFT_X0, SHIFT_Z0 = 262.0, 121.0
 S3 = (229.0, 120.0)                       # ESP32-S3-Zero lower-left (USB end) on backplate 2
 COMP_X0, COMP_Z1, LID_T = 330.0, 44.0, 2.5
+LID_POSTS = ((338.0, 21.0, 4.0), (470.0, 21.0, 4.0), (338.0, 115.0, 3.5))   # lid inserts (v6.1: back-right post removed for the inlet)
 KNOB_X = (60.0, W - 60.0)
 MIC_X, LIGHT_X, RADAR_X = 220.0, 300.0, 246.0
+RADAR_GAP, RADAR_Z = 2.3, Z_LED1 + 11.0   # LD2410C: antenna 2.3 mm behind the skin, board centre height
 
 def box(x0, x1, y0, y1, z0, z1):
     return cq.Solid.makeBox(x1 - x0, y1 - y0, z1 - z0, V(x0, y0, z0))
@@ -72,36 +80,48 @@ def inner_env(y0, y1, grow=0.0):
     return rbox(X_IN0 - grow, X_IN1 + grow, y0, y1, Z_IN0 - grow, Z_IN1 + grow, R_IN + grow)
 
 # ---------------- shell segments (top + sides + bottom, back open) ----------------
+def gusset_y(x0, x1, y0, z0, z1, toward):
+    """45 deg wedge so a face pointing +y (= down when the shell prints lying on its back) needs no support.
+    Triangle in y-z: from (y0, z0..z1) out to y0 + |z1-z0| at the wall side 'toward' (z0 or z1)."""
+    h = abs(z1 - z0); zw = toward
+    pts = [(y0, z0), (y0, z1), (y0 + h, zw)]
+    w = cq.Workplane("YZ", origin=(x0, 0, 0)).polyline(pts).close().extrude(x1 - x0).val()
+    return w
+
 def shell(i):
+    """Printed lying on its BACK face (y = D on the bed, front lip up). Everything inside either reaches the
+    bed or has a 45 deg underside, so no supports are needed (v7, Tamás)."""
     x0, x1 = SEGX[i]
     seg = box(x0, x1, -1, D + 1, -1, H + 1)
     s = ENV.intersect(seg)
     s = s.cut(inner_env(LIP, D + 1))                       # hollow, back open
     s = s.cut(inner_env(-1, LIP + 0.01, grow=-LIP))        # front opening inside the 1 mm lip
     cuts = []
-    # joint ribs: bolt M3 + nut through both ribs AND glue the seam (alignment + strength)
+    # joint ribs: run down to the bed; bolt M3 + nut through both ribs AND glue the seam
     for jx in JOINTS:
         side = (jx - 4, jx) if jx == x1 else ((jx, jx + 4) if jx == x0 else None)
         if side:
             a, b = side
             for z0, z1, zc in ((H - PL - 12, H - PL, H - PL - 6), (PL, PL + 12, PL + 6)):
-                s = s.fuse(box(a, b, 30, 100, z0, z1))
+                s = s.fuse(box(a, b, 30, D, z0, z1))
                 for y in (45, 85):
                     cuts.append(cyl(M3_CLEAR, 10, (a - 3, y, zc), (1, 0, 0)))
+    # back-cover insert blocks: stand on the bed (y = D), cover screws go in from the back
     def block(cx, z0, z1, zc):
         nonlocal s
-        s = s.fuse(box(cx - 6, cx + 6, Y_COVER - 10, Y_COVER, z0, z1))
-        cuts.append(cyl(INSERT_D / 2, INSERT_DEPTH, (cx, Y_COVER + 0.5, zc), (0, -1, 0)))
-    for cx in (x0 + 30, x1 - 30):
-        block(cx, H - PL - 10, H - PL, H - PL - 5)
-        if i < 2:
-            block(cx, PL, PL + 10, PL + 5)
-    # backplate mounting: 2 blocks under the top wall (screw from the back) + rib on the bottom wall
+        s = s.fuse(box(cx - 6, cx + 6, D - 9, D, z0, z1))
+        cuts.append(cyl(INSERT_D / 2, INSERT_DEPTH, (cx, D + 0.5, zc), (0, -1, 0)))
+    for cx, top, bottom in cover_screws(i):
+        if top: block(cx, H - PL - 10, H - PL, H - PL - 5)
+        if bottom: block(cx, PL, PL + 10, PL + 5)
+    # backplate mounting: 2 blocks under the top wall (+45 deg gusset) + bottom rib (+gusset)
     for sx in bp_screw_x(i):
-        s = s.fuse(box(sx - 6, sx + 6, Y_BP_END, Y_BP_END + 10, BP_SCREW_Z - 6, H - PL))
+        s = s.fuse(box(sx - 6, sx + 6, Y_BP_END, Y_BP_END + 10, BP_SCREW_Z - 6, H - PL + 0.1))
+        s = s.fuse(gusset_y(sx - 6, sx + 6, Y_BP_END + 10 - 0.01, BP_SCREW_Z - 6, H - PL + 0.1, H - PL + 0.1))
         cuts.append(cyl(M3_CLEAR, 14, (sx, Y_BP_END - 1, BP_SCREW_Z), (0, 1, 0)))
-    if i < 2:
-        s = s.fuse(box(x0 + (END if i == 0 else 0), x1, Y_BP_END + 0.1, Y_BP_END + 3, PL, PL + 6))
+    rx0, rx1 = x0 + (END if i == 0 else 0), x1 - (END if i == 2 else 0)
+    s = s.fuse(box(rx0, rx1, Y_BP_END + 0.1, Y_BP_END + 3, PL - 0.1, PL + 6))
+    s = s.fuse(gusset_y(rx0, rx1, Y_BP_END + 3 - 0.01, PL - 0.1, PL + 6, PL - 0.1))
     # top features
     zt = H
     if i in (0, 2):
@@ -112,63 +132,48 @@ def shell(i):
                 cuts.append(cyl(0.6, 10, (MIC_X + dx, 60 + dy, zt - 5), (0, 0, 1)))          # mic pinholes
         s = s.fuse(box(MIC_X - 8, MIC_X + 8, 52, 68, zt - PL - 3, zt - PL).cut(box(MIC_X - 6, MIC_X + 6, 54, 66, zt - PL - 4, zt)))
         cuts.append(cyl(4, 10, (LIGHT_X, 60, zt - 5), (0, 0, 1)))                             # light window hole
-    if i == 0:   # SHT40 pocket, left end wall, sealed from the interior, closed by the back cover
-        s = s.fuse(box(END, END + 18, 72, Y_COVER, 10, 46))
-        cuts.append(box(END - 0.1, END + 16, 74, Y_COVER + 0.1, 14, 44))
-        for k in range(5):
-            yy = 77 + k * 6
-            cuts.append(box(-1, END + 0.1, yy, yy + 2.5, 15, 41))
+    if i == 0:   # SHT40 pocket in the left end wall: walls down to the bed, closed by the back cover
+        s = s.fuse(box(END, END + 18, 72, D, 10, 46))
+        cuts.append(box(END - 0.1, END + 16, 74, D + 0.1, 14, 44))
+        for k in range(5):                       # slots long in y: only 2.5 mm bridges when printed on the back
+            zz = 16 + k * 5.5
+            cuts.append(box(-1, END + 0.1, 77, 103, zz, zz + 2.5))
         cuts.append(cyl(2.5, 4, (END + 15, 100, 40), (1, 0, 0)))
-    if i == 2:   # closed mains compartment (PETG, 4 walls) + IEC inlet in the right end wall
-        s = s.fuse(box(326, 334, Y_COVER - 10, Y_COVER, PL, 60))
-        cuts.append(cyl(INSERT_D / 2, INSERT_DEPTH, (330, Y_COVER + 0.5, 55), (0, -1, 0)))
-        s = s.fuse(box(W - END - 10, W - END, Y_COVER - 10, Y_COVER, 50, 60))
-        cuts.append(cyl(INSERT_D / 2, INSERT_DEPTH, (W - END - 5, Y_COVER + 0.5, 55), (0, -1, 0)))
-        s = s.fuse(box(COMP_X0, COMP_X0 + 2.5, Y_BP_END + 0.4, Y_COVER, PL, COMP_Z1))
-        s = s.fuse(box(COMP_X0, W - END, Y_BP_END + 0.1, Y_BP_END + 2.6, PL, COMP_Z1))   # also the backplate rib here
-        s = s.fuse(box(326, W - END, Y_COVER, D, 0, COMP_Z1))
-        s = s.fuse(box(474, W - END, Y_BP_END + 0.4, Y_COVER, COMP_Z1 - 2.5, COMP_Z1))
-        for cx, cy in ((337, 24), (470, 24), (337, 113), (470, 113)):
-            s = s.fuse(cyl(4, COMP_Z1 - PL, (cx, cy, PL), (0, 0, 1)))
-            cuts.append(cyl(INSERT_D / 2, INSERT_DEPTH, (cx, cy, COMP_Z1 + 0.5), (0, 0, -1)))
-        cuts.append(box(W - END - 0.1, W - 2.0, 60 - 34, 60 + 34, 9, 43))
-        cuts.append(box(W - 3, W + 1, 60 - IEC_W / 2, 60 + IEC_W / 2, IEC_Z - IEC_H / 2, IEC_Z + IEC_H / 2))
-        # PSU corner fences (L-shaped, 5 mm high, 0.5 mm clearance)
+    if i == 2:   # open PSU (v7): pads, two end rails, two cable-tie anchors; inlet panel at the back
         g = 0.5
-        for cx, sx_ in ((PSU_X0 - g, -1), (PSU_X0 + PSU[0] + g, 1)):
-            for cy, sy_ in ((PSU_Y0 - g, -1), (PSU_Y0 + PSU[1] + g, 1)):
-                xa, xb = sorted((cx, cx + sx_ * 1.6)); ya, yb = sorted((cy, cy + sy_ * 1.6))
-                s = s.fuse(box(min(xa, cx - sx_ * 12) if sx_ > 0 else xa, max(xb, cx - sx_ * 12) if sx_ < 0 else xb, ya, yb, PL - 0.1, PL + 8))
-                s = s.fuse(box(xa, xb, min(ya, cy - sy_ * 12) if sy_ > 0 else ya, max(yb, cy - sy_ * 12) if sy_ < 0 else yb, PL - 0.1, PL + 8))
-                s = s.fuse(box(*sorted((cx, cx - sx_ * 8.5)), *sorted((cy, cy - sy_ * 8.5)), PL - 0.1, PL + PSU_PAD))   # pad
+        for cx in (PSU_X0 + 4.25, PSU_X0 + PSU[0] - 4.25):
+            for cy in (PSU_Y0 + 4.25, PSU_Y0 + PSU[1] - 4.25):
+                s = s.fuse(box(cx - 4.25, cx + 4.25, cy - 4.25, cy + 4.25, PL - 0.1, PL + PSU_PAD))   # pads
+        for xa in (PSU_X0 - g - 1.6, PSU_X0 + PSU[0] + g):        # end rails (walls along y: print upright)
+            for ya, yb in ((PSU_Y0 + 6, PSU_Y0 + 26), (PSU_Y0 + PSU[1] - 26, PSU_Y0 + PSU[1] - 6)):
+                s = s.fuse(box(xa, xa + 1.6, ya, yb, PL - 0.1, PL + 8))
+        for tx in TIE_X:                                           # tie anchors: tunnel along y beside the PSU
+            for ty in (PSU_Y0 - 7.5, PSU_Y0 + PSU[1] + 1.5):
+                s = s.fuse(box(tx - 4, tx + 4, ty, ty + 6, PL - 0.1, PL + 5))
+                cuts.append(box(tx - 3, tx + 3, ty - 1, ty + 7, PL - 0.2, PL + 2.2))
+        # inlet panel: 3 mm plate lying on the bed, joined to the bottom and end walls
+        s = s.fuse(box(IEC_PX0, W - END + 0.1, D - 3, D, PL - 0.1, IEC_PZ1))
     s = s.cut(comp(cuts))
+    if i == 2:   # inlet cutout + 2 flange screws (M3x12 from outside, nut inside; right nut sits in a pocket in the end wall)
+        s = s.cut(box(IEC_XC - IEC_W / 2, IEC_XC + IEC_W / 2, D - 4, D + 1, IEC_Z - IEC_H / 2, IEC_Z + IEC_H / 2))
+        for hx in (IEC_XC - IEC_SCREW / 2, IEC_XC + IEC_SCREW / 2):
+            s = s.cut(cyl(M3_CLEAR, 10, (hx, D + 1, IEC_Z), (0, -1, 0)))
+        s = s.cut(cq.Workplane("XZ", origin=(IEC_XC + IEC_SCREW / 2, D - 3 + 0.01, IEC_Z)).polygon(6, 6.4).extrude(2.6).val())
     s = s.intersect(ENV.intersect(seg))
-    # v6 bottom vents: cool air in from below (stand the clock on >= 3 mm adhesive feet); warm air out of the back-cover slots
-    vents = []
-    if i < 2:
-        xa, xb = (x0 + 30, x1 - 15) if i == 0 else (x0 + 15, x1 - 15)
-        x = xa
-        while x + 3 <= xb:
-            for ya, yb in ((26, 52), (60, 86)):
-                vents.append(box(x, x + 3, ya, yb, -1, PL + 0.5))
-            x += 8
-    else:   # mains box: 2 mm finger-safe slots. Cool air in low (floor beside and under the PSU edge), out high (back wall + lid)
-        x = PSU_X0 + PSU[0] + 4
-        while x + 2 <= W - END - 22:
-            vents.append(box(x, x + 2, 30, 90, -1, PL + 0.5))
-            x += 6
-        x = PSU_X0 - 10
-        while x + 2 <= PSU_X0 - 2:
-            vents.append(box(x, x + 2, 30, 90, -1, PL + 0.5)); x += 6
-        x = PSU_X0 + 12
-        while x + 2 <= PSU_X0 + PSU[0] - 12:   # under the PSU, between the pads
-            vents.append(box(x, x + 2, PSU_Y0 + 12, PSU_Y0 + PSU[1] - 12, -1, PL + 0.5)); x += 6
-        x = PSU_X0 + 5
-        while x + 2 <= PSU_X0 + PSU[0] - 5:   # back wall of the mains box, near its top: warm air out
-            vents.append(box(x, x + 2, Y_COVER - 1, D + 1, COMP_Z1 - 12, COMP_Z1 - 3)); x += 6
-    for v in vents:
-        s = s.cut(v)
+    # bottom vents (3 mm wide, long in y: 3 mm bridges when printed on the back). Stand on >= 3 mm feet.
+    xa, xb = (x0 + 30, x1 - 15) if i == 0 else ((x0 + 15, x1 - 15) if i == 1 else (x0 + 15, W - END - 15))
+    x = xa
+    while x + 3 <= xb:
+        for ya, yb in ((26, 52), (60, 86)):
+            s = s.cut(box(x, x + 3, ya, yb, -1, PL + 0.5))
+        x += 8
     return s
+
+def cover_screws(i):
+    """(x, top, bottom) back-cover screw positions per segment"""
+    x0, x1 = SEGX[i]
+    if i < 2: return [(x0 + 30, True, True), (x1 - 30, True, True)]
+    return [(x0 + 30, True, True), (x1 - 30, True, False)]   # bottom-right is the inlet panel
 
 # ---------------- white front pieces: skin + grid + radar strip ----------------
 def front(i):
@@ -187,9 +192,18 @@ def front(i):
     sx1 = x1 - (GWALL if i == 2 else g)
     pockets.append(box(sx0, sx1, Y_FACE + SKIN, Y_PANEL + 1, Z_LED1 + g, Z_IN1 - GWALL))
     s = s.cut(comp(pockets))
-    if i == 1:   # radar cradle: two side rails hold the LD2410C (~22 x 16 mm, ASSUMPTION) against the skin
-        for rx in (RADAR_X - 12.6, RADAR_X + 11.4):
-            s = s.fuse(box(rx, rx + 1.2, Y_FACE + SKIN, Y_FACE + SKIN + 6, Z_LED1 + 2, Z_IN1 - 3))
+    if i == 1:   # radar holder, sized from Hi-Link's HLK-LD2410C.step: PCB 22 x 16 x 1.0, antenna side to the front.
+        # Front ledges keep the antenna RADAR_GAP behind the skin (header solder tails stick out 2.0 mm on that side);
+        # back snap lips hold the board; press it in from the back. Header row at the bottom edge, its plug goes back through the backplate slot.
+        bx0, bx1 = RADAR_X - 11, RADAR_X + 11
+        yf = Y_FACE + SKIN + RADAR_GAP; yb = yf + 1.0
+        for sgn, edge in ((-1, bx0), (1, bx1)):
+            o0, o1 = sorted((edge + sgn * 0.3, edge + sgn * 1.9))          # rail outside the board edge
+            i0, i1 = sorted((edge + sgn * 0.3, edge - sgn * 0.45))         # 0.45 mm under the board edge (SMD parts start ~0.55 in)
+            l0, l1 = sorted((edge + sgn * 0.3, edge - sgn * 0.5))          # 0.8 mm snap lip
+            s = s.fuse(box(o0, o1, Y_FACE + SKIN, yb + 1.0, RADAR_Z - 7, RADAR_Z + 7))
+            s = s.fuse(box(i0, i1, Y_FACE + SKIN, yf, RADAR_Z - 7, RADAR_Z + 7))      # front ledge
+            s = s.fuse(box(l0, l1, yb + 0.1, yb + 1.0, RADAR_Z + 2, RADAR_Z + 7))     # snap lip, placed clear of back-side parts
     return s.intersect(inner_env(0, D, grow=-0.2))         # rounded to fit the shell (0.2 mm gap)
 
 BP_Z0, BP_Z1 = Z_IN0 + 0.3, Z_IN1 - 0.5          # backplate runs from the bottom wall up behind the radar strip
@@ -234,32 +248,30 @@ def backplate(i):
     return s.intersect(inner_env(0, D, grow=-0.3))
 
 def cover(i):
+    """v7: 3 mm plate ON the back edge of the shell (y = D .. D + 3), same rounded outline, printed flat."""
     x0, x1 = SEGX[i]
-    a = x0 + (END if i == 0 else 0) + 0.3
-    b = x1 - (END if i == 2 else 0) - 0.3
-    z0 = PL + 0.3 if i < 2 else COMP_Z1 + 0.3
-    s = box(a, b, Y_COVER, D, z0, H - PL - 0.3)
-    cuts = []
-    holes = [(x0 + 30, H - PL - 5), (x1 - 30, H - PL - 5)]
-    holes += [(x0 + 30, PL + 5), (x1 - 30, PL + 5)] if i < 2 else [(330, 55), (W - END - 5, 55)]
-    for hx, hz in holes:
-        cuts.append(cyl(M3_CLEAR, 10, (hx, D + 1, hz), (0, -1, 0)))
+    a = x0 + (0.15 if i > 0 else 0); b = x1 - (0.15 if i < 2 else 0)
+    s = rbox(0, W, D, D + COVER_T, 0, H, R_OUT).intersect(box(a, b, D - 1, D + COVER_T + 1, -1, H + 1))
+    for cx, top, bottom in cover_screws(i):
+        for ok, zc in ((top, H - PL - 5), (bottom, PL + 5)):
+            if ok: s = s.cut(cyl(M3_CLEAR, 10, (cx, D + 5, zc), (0, -1, 0)))
     for row in (150, 160):
         x = a + 20
         while x + 24 < b - 20:
-            cuts.append(box(x, x + 24, Y_COVER - 1, D + 1, row, row + 4))
-            x += 32
-    s = s.cut(comp(cuts))
-    return s.intersect(inner_env(0, D + 1, grow=-0.3).fuse(box(0, W, 0, Y_COVER, 0, H)))
+            s = s.cut(box(x, x + 24, D - 1, D + COVER_T + 1, row, row + 4)); x += 32
+    if i == 2:   # leave the inlet panel and flange free
+        s = s.cut(box(IEC_PX0 - 0.3, W + 1, D - 1, D + COVER_T + 1, -1, IEC_PZ1 + 0.3))
+    return s
 
-def lid():
-    s = box(334, 474, Y_BP_END + 0.4, Y_COVER, COMP_Z1, COMP_Z1 + LID_T)
-    cuts = [cyl(M3_CLEAR, 5, (cx, cy, COMP_Z1 - 1), (0, 0, 1)) for cx, cy in ((337, 24), (470, 24), (337, 113), (470, 113))]
-    cuts.append(cyl(5, 5, (455, 100, COMP_Z1 - 1), (0, 0, 1)))
-    s = s.cut(comp(cuts))
-    for rx in (PSU_X0 + 15, PSU_X0 + PSU[0] - 17):   # hold-down ribs: stop 0.3 mm above the PSU, add 1 mm foam if loose
-        s = s.fuse(box(rx, rx + 2, PSU_Y0 + 10, PSU_Y0 + PSU[1] - 10, PL + PSU_PAD + PSU[2] + 0.3, COMP_Z1 + 0.1))
-    # lid stays closed: the wall to the 5 V side has no openings (only the grommet for the 5 V pair)
+def terminal_cover():
+    """OPTIONAL clip-on hood over the PSU's 230 V terminal end. ASSUMPTION: terminals at the +x end; measure first."""
+    x1 = PSU_X0 + PSU[0]; zt = PL + PSU_PAD + PSU[2]
+    out = box(x1 - 24, x1 + 5, PSU_Y0 - 2, PSU_Y0 + PSU[1] + 2, zt - 14, zt + 2)
+    inn = box(x1 - 25, x1 + 3, PSU_Y0 - 0.2, PSU_Y0 + PSU[1] + 0.2, zt - 15, zt + 0.2)
+    s = out.cut(inn)
+    s = s.cut(box(x1 + 2, x1 + 6, PSU_Y0 + 8, PSU_Y0 + PSU[1] - 8, zt - 15, zt - 4))   # wire exit
+    for yy in (PSU_Y0 - 0.2, PSU_Y0 + PSU[1] - 0.4):        # 0.6 mm clip ribs that snap over the case top edge
+        s = s.fuse(box(x1 - 24, x1 - 2, yy, yy + 0.6, zt - 14, zt - 13.4))
     return s
 
 def light_window():
@@ -281,11 +293,16 @@ def bought():
         x0 = X_LED0 + i * PANEL
         p[f"LED panel {i+1}"] = box(x0, x0 + PANEL, Y_PANEL, Y_BP, Z_LED0, Z_LED1)
     p["PSU LRS-50-5"] = box(PSU_X0, PSU_X0 + PSU[0], PSU_Y0, PSU_Y0 + PSU[1], PL + PSU_PAD, PL + PSU_PAD + PSU[2])
-    p["IEC inlet"] = box(W - 32, W + 2, 60 - IEC_W / 2, 60 + IEC_W / 2, IEC_Z - IEC_H / 2, IEC_Z + IEC_H / 2)
+    fw, fh, ft = IEC_FLANGE
+    p["IEC inlet"] = box(IEC_XC - IEC_W / 2 + 0.2, IEC_XC + IEC_W / 2 - 0.2, D - IEC_DEPTH, D, IEC_Z - IEC_H / 2 + 0.2, IEC_Z + IEC_H / 2 - 0.2).fuse(
+        box(IEC_XC - fw / 2, IEC_XC + fw / 2, D, D + ft, IEC_Z - fh / 2, IEC_Z + fh / 2))
     p["ESP32-S3-Zero"] = box(S3[0], S3[0] + 23.5, Y_BP_END + 2.5, Y_BP_END + 3.7, S3[1], S3[1] + 18).fuse(
         box(S3[0] + 3, S3[0] + 20.5, Y_BP_END + 3.7, Y_BP_END + 6.9, S3[1] + 3, S3[1] + 15))   # PCB 1.2 + parts 3.2 (ASSUMPTION)
     p["Shifter board"] = box(SHIFT_X0, SHIFT_X0 + SHIFT[0], Y_BP_END + 1.0, Y_BP_END + 1.0 + SHIFT[2], SHIFT_Z0, SHIFT_Z0 + SHIFT[1])   # Pixel Shifter on 1 mm foam tape
-    p["LD2410C"] = box(RADAR_X - 11, RADAR_X + 11, Y_FACE + SKIN, Y_FACE + SKIN + 2, Z_LED1 + 3, Z_LED1 + 19)
+    yf = Y_FACE + SKIN + RADAR_GAP   # simplified from HLK-LD2410C.step (real model goes into the assembly export)
+    p["LD2410C"] = box(RADAR_X - 11, RADAR_X + 11, yf, yf + 1.0, RADAR_Z - 8, RADAR_Z + 8).fuse(
+        box(RADAR_X - 6.4, RADAR_X + 6.4, yf - 2.0, yf + 9.5, RADAR_Z - 7.8, RADAR_Z - 5.3)).fuse(   # 5-pin header + tails
+        box(RADAR_X - 9, RADAR_X + 9, yf + 1.0, yf + 2.6, RADAR_Z - 4.5, RADAR_Z + 7.5))             # parts on the back
     p["INMP441"] = box(MIC_X - 6, MIC_X + 6, 54, 66, H - PL - 2, H - PL - 1)
     p["BH1750"] = box(LIGHT_X - 7, LIGHT_X + 7, 51, 69, H - PL - 4.5, H - PL - 2.9)
     p["Encoder L"] = box(KNOB_X[0] - 13, KNOB_X[0] + 13, 50, 70, H - 27, H - PL)
@@ -304,7 +321,7 @@ def printed():
         p[f"P07_backplate_{i+1}"] = backplate(i)
     for i in range(3):
         p[f"P{8+i:02d}_backcover_{names[i]}"] = cover(i)
-    p["P11_mains_lid"] = lid()
+    p["P11_terminal_cover_optional"] = terminal_cover()
     p["P12_light_window"] = light_window()
     p["P13_knob_left"] = knob(KNOB_X[0])
     p["P13_knob_right"] = knob(KNOB_X[1])

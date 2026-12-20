@@ -189,7 +189,9 @@ void sensorsLoop() {
   radar.read();
   bool uartOk = radar.isConnected();
   bool pin = (PIN_RADAR_OUT >= 0) && digitalRead(PIN_RADAR_OUT);
-  bool det = uartOk ? radar.presenceDetected() : pin;
+  // Hi-Link protocol V1.07 Table 13: target state 1 = moving, 2 = stationary, 3 = both.
+  // 4..6 are background-noise-calibration states, so don't use presenceDetected() (state != 0).
+  bool det = uartOk ? (radar.movingTargetDetected() || radar.stationaryTargetDetected()) : pin;
   sens.radarOk = uartOk || pin || sens.radarOk;  // OUT pin only proves itself once high
   if (uartOk && det) {
     sens.distanceCm = radar.movingTargetDetected() ? radar.movingTargetDistance()

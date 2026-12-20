@@ -19,3 +19,4 @@
 | X13 | 2026-12-20 | 01 has duplicate IDs D24-D27 and A08 (enclosure thread and firmware thread both used them). New enclosure decisions continue at D28; refer to duplicates by row text | 01 file | OPEN (renumber later) |
 | X13 | 2026-12-20 | CAD v5 page says LRS-50-5 is "screwed to the mains box floor", but the model has no PSU fixing holes and BOM has no PSU screws | cad/v5 pages.py vs model.py | CLOSED: CAD v5.1 slots + 2x M3x6 in BOM |
 | X14 | 2026-12-20 | T02 first (historical) table still lists ESP32 D1 mini, SN74AHCT125N, IR receiver and buzzer; the CURRENT BOM table supersedes them | tasks/T02 | OPEN: mark the first table as superseded |
+| X14 | 2026-12-20 | Enclosure decisions from 2026-12-20 later rows use suffix "e" (D33e-D35e) because D33/D34 are already used by the BOM/schematic thread; see X13 | 01 file | OPEN (renumber later) |

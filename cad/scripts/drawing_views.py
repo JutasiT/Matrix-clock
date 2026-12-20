@@ -1,12 +1,12 @@
 import vtk, numpy as np, glob, os, sys, json
 import model
 from vtk.util.numpy_support import vtk_to_numpy
-STL="/mnt/project-files/cad/v6/stl"
+STL="/mnt/project-files/cad/v7/stl"
 def stl(name, off):
     r=vtk.vtkSTLReader(); r.SetFileName(name); r.Update()
     t=vtk.vtkTransform(); t.Translate(*off); tf=vtk.vtkTransformPolyDataFilter(); tf.SetInputData(r.GetOutput()); tf.SetTransform(t); tf.Update()
     n=vtk.vtkPolyDataNormals(); n.SetInputData(tf.GetOutput()); n.SetFeatureAngle(35); n.Update(); return n.GetOutput()
-COL={'shell':(0.40,0.40,0.43),'front':(0.95,0.95,0.93),'backplate':(0.30,0.30,0.33),'backcover':(0.33,0.33,0.36),'mains':(0.80,0.25,0.20),'light':(0.97,0.97,0.95),'knob':(0.95,0.45,0.15)}
+COL={'shell':(0.40,0.40,0.43),'front':(0.95,0.95,0.93),'backplate':(0.30,0.30,0.33),'backcover':(0.33,0.33,0.36),'terminal_cover':(0.80,0.25,0.20),'light':(0.97,0.97,0.95),'knob':(0.95,0.45,0.15)}
 def offsets(exploded):
     o={}
     for f in glob.glob(STL+"/*.stl"):
@@ -17,7 +17,7 @@ def offsets(exploded):
             if 'front' in n: dy=-170
             if 'backplate' in n: dy=250
             if 'backcover' in n: dy=400
-            if 'mains_lid' in n: dx=90; dy=560; dz=-30
+            if 'terminal_cover' in n: dx=60; dy=0; dz=120
             if 'light' in n: dz=90
             if 'knob' in n: dz=110
         o[n]=(dx,dy,dz)
