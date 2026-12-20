@@ -4,7 +4,7 @@ Home clock built from 16x16 WS2812B-type LED matrices + an ESP32 mini, inside a 
 
 Wiring diagram: https://claude.ai/artifact/PgGZeEjCxwu8HCXjc6kNt8 (keep in sync with BOM in tasks/T02).
 
-Status page: https://claude.ai/artifact/LFL3xZwE3tGmPVDevyXVC5 (source status/page.html, run build.py to embed the CAD image).
+Status page: https://claude.ai/artifact/LFL3xZwE3tGmPVDevyXVC5 (source status/index.html). It reads the BOM xlsx, config.h, cad/, this README's task table and 05 live; edit status/status.json for PR state, cart notes and open questions.
 
 ## Reading order
 1. 00_PROJECT_CONTEXT.md - goal, key facts, ground rules
@@ -19,10 +19,12 @@ Status page: https://claude.ai/artifact/LFL3xZwE3tGmPVDevyXVC5 (source status/pa
 Keep the circuit diagram (now the schematic artifact "Matrix clock schematic", slug e349eb4f-d001-4445-a0a7-3eeeb65cbfab, generator diagrams/schematic_generator.py; the older concept sketch is artifact "Matrix clock wiring", slug b7a4a601-9967-4756-94b4-f2f9e224c2f1, is the source of truth; diagrams/wiring.html is an older local copy, re-read the artifact before editing) and the BOM (tasks/T02_parts_shopping_list.md) up to date whenever a change touches them (Tamás, 2026-12-20).
 
 ## GitHub
-Repo: https://github.com/JutasiT/Matrix-clock (PR #1 adds everything). When files here change, copy them to the repo too (firmware/ = firmware/, diagrams/ -> hardware/schematic/, cad/v5/ -> cad/, ai-context/ -> docs/ai-context/, BOM -> also hardware/BOM.md).
+Repo: https://github.com/JutasiT/Matrix-clock (PR #1 merged, PR #2 = v6/rev H/BOM xlsx/datasheets/site). Project site: https://jutasit.github.io/Matrix-clock/ (site/ + .github/workflows/pages.yml). When files here change, copy them to the repo too (firmware/ = firmware/, diagrams/ -> hardware/schematic/, cad/v5/ -> cad/, ai-context/ -> docs/ai-context/, BOM -> also hardware/BOM.md).
 
 ## Local copy
 Tamás's PC folder: C:\Cloud\My files\Work\Random\Matrix-clock (same layout as the GitHub repo; synced 2026-12-20, CAD v6, schematic rev H).
+
+Component datasheets: /mnt/project-files/datasheets/ (README.md index; PC docs\datasheets).
 
 ## Open tasks
 | ID | Task | Status |

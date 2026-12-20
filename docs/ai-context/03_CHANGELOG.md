@@ -1,5 +1,18 @@
 # 03 Changelog
 
+## 2026-12-20 (17)
+- GitHub PR 2 also adds: hardware/BOM.xlsx (+ generator), docs/datasheets/README.md (links only), GitHub Pages project site (site/, .github/workflows/pages.yml) at https://jutasit.github.io/Matrix-clock/ with 3D viewer (model-viewer 4.4.0, vendored), schematic, BOM, drawings, firmware, datasheets.
+
+## 2026-12-20 (20)
+- Screws: compared Hestore loose (1,576 Ft, no extra shipping), Allegro kit (6,440 Ft incl. shipping), AliExpress kit (7,511 Ft). Back to Hestore loose (cheapest). BOM md + xlsx updated; to-buy ~42,049 Ft + shipping. D33 updated.
+
+## 2026-12-20 (21) - radar docs
+- Tamás downloaded Hi-Link's LD2410C Drive folder. Indexed: serial protocol V1.07, datasheet V1.00, 3D STEP. Copied to datasheets/08_Radar_LD2410C/HiLink_download/. Firmware thread told.
+
+## 2026-12-20 (20) - datasheets
+- New folder datasheets/ (14 part folders, 21 PDFs, README index with sources). Copied to the PC as docs/datasheets. GitHub: index only (PDFs are the makers' copyright). Missing: LD2410C serial protocol (Google Drive only), Alps EC11 datasheet, AC-01/fuse datasheets (page prints instead), Nexperia 74HCT2G34.
+- Environment: allowed maker/shop hosts (Waveshare, Espressif, Sensirion, Mean Well, TI, Adafruit CDN, Hi-Link, TDK, Worldsemi, Alps, Rohm, Mouser, Hestore, TavIR), approved by Tamás.
+
 ## 2026-12-20 (19)
 - New tracker bom/Matrix_clock_BOM.xlsx (generator /home/user/gen/make_bom.py, not persistent; rebuild by editing the xlsx itself, keeping its columns, dropdowns and Updates column). To-buy total 47,983 Ft + shipping; optional later 1,929 Ft.
 
@@ -8,7 +21,7 @@
 
 ## 2026-12-20 (19) - local PC copy
 - Synced the project to Tamás's PC folder C:\Cloud\My files\Work\Random\Matrix-clock (was empty), in the GitHub repo layout: docs/ai-context, hardware/ (BOM.md = T02, schematic rev H HTML + generator + new PDF/4 PNG export, wiring-concept), firmware/ (v0.2.1, images/), cad/ (v6 STEP/STL/GLB, drawings, renders, scripts), cad/archive/ (v3-v5 zips, v2 drawing). Generated files kept in /mnt/project-files/pc-sync/ and diagrams/export_revH/.
-- Added to the PC copy: hardware/Matrix_clock_BOM.xlsx + hardware/bom-src/make_bom.py; refreshed BOM.md, schematic files and ai-context.
+- Added to the PC copy (after a reconnect): hardware/Matrix_clock_BOM.xlsx + hardware/bom-src/make_bom.py; refreshed BOM.md, schematic files and ai-context.
 
 ## 2026-12-20 (18)
 - BOM: 2x M3x6 PSU screws removed (CAD v6 clamps the PSU, no floor screws). Total ~49,270 Ft + shipping.
@@ -130,3 +143,8 @@
 
 ## 2026-12-20
 - Added "Project status" artifact (slug 9bddc9b4-e398-4a5d-b0bd-8ee591138e02); source in /mnt/project-files/status/. Update it when carts, BOM, schematic, CAD or firmware versions change.
+- Back to loose Hestore M3 screws/nuts, AliExpress kit dropped (Tamás: cheapest). Cart edits left to Tamás (browser disconnected).
+- Project status page now live: reads BOM xlsx, config.h, cad/, README, session log and status/status.json on open. Source status/index.html. Threads: update status/status.json when PR state, open questions or cart notes change.
+
+## 2026-12-20 (12) - radar parsing check
+- LD2410C parsing checked against protocol V1.07, matches; presence limited to target states 1-3. T05.

@@ -118,4 +118,16 @@
 ## 2026-12-20 - Project status page (thread "Build the Project status page")
 - Tamás asked for a "Project status" artifact for his Custom view showing the built-in browser with the webshops. Not possible: artifacts can't embed the desktop built-in browser and the shops block framing. Built instead: artifact https://claude.ai/artifact/LFL3xZwE3tGmPVDevyXVC5 (slug 9bddc9b4-e398-4a5d-b0bd-8ee591138e02) with live pixel clock, 3 carts + product links, BOM/schematic rev H/CAD v6/firmware v0.2.1/GitHub state, open questions. Source: status/page.html + build.py.
 - Made BOM xlsx (bom/Matrix_clock_BOM.xlsx) with tags, shop, code, qty, net/gross formulas, status + decision dropdowns, Updates column. Sent to GitHub and PC-sync threads.
-- Then added the BOM xlsx (hardware/Matrix_clock_BOM.xlsx) and its generator. Tamás may type in the xlsx Updates column locally: on later syncs check its mtime first and never overwrite his edits.
+- BOM xlsx (hardware/Matrix_clock_BOM.xlsx) + generator copied to the PC after the link was reconnected. Tamás may type in the xlsx Updates column locally: on later syncs check its mtime first and never overwrite his edits.
+- Screw price check (Allegro, AliExpress, Hestore): Hestore loose cheapest; BOM md/xlsx switched back; cart thread told.
+- Tamás asked why the status page doesn't update itself. Rebuilt it to read project files live (artifact "files" capability): carts + totals from bom/Matrix_clock_BOM.xlsx (rows with Buy status To buy/Ordered/Received, grouped by shop), firmware version from config.h, newest cad/vN + its drawing p1, task table from README, last 5 session-log entries, and status/status.json for what files can't tell (PR state, cart notes, PC sync, in-progress work, open questions). GitHub can't be read live (pages can't fetch other hosts). Snapshot built in: 42,049 Ft (TavIR 17,850 + Hestore 24,199), no AliExpress.
+
+## 2026-12-20 - Datasheets (thread "Sync project files and datasheets to my PC")
+- Tamás asked for a folder with the docs of every component. Done: /mnt/project-files/datasheets/ (README index). PC: docs\datasheets. GitHub thread asked to add the index only. OPEN: LD2410C serial protocol PDF must be fetched by hand from Hi-Link's Google Drive link.
+- Later: LD2410C serial protocol V1.07 + datasheet + STEP now in datasheets/08_Radar_LD2410C/HiLink_download/ (Tamás got them from Hi-Link's Drive). Firmware thread told.
+
+## 2026-12-20 - Radar protocol check (firmware thread)
+- Checked LD2410C parsing vs Hi-Link protocol V1.07 at the datasheet thread's request: matches. Presence now ignores noise-calibration states.
+
+## 2026-12-20 - Project website (GitHub thread)
+- Tamás asked for one place to check BOM, schematic, 3D model etc., hosted on GitHub. Built a static GitHub Pages site in site/, deployed by an Actions workflow on push to main. Enabling Pages is blocked from the cloud proxy: Tamás sets Settings > Pages > Source = GitHub Actions. When repo files change, the site updates itself on the next push to main.
