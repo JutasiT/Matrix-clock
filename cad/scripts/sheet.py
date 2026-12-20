@@ -94,10 +94,13 @@ for b in ["11x M3 heat-set insert (own), hole 4.0 x 9 ASSUMPTION (back covers)",
     d.text((TX,y),b,font=f(20),fill="black"); y+=32
 y+=16
 d.text((TX,y),"ASSEMBLY ORDER",font=f(26,True),fill="black"); y+=42
-for b in ["1  Bolt shells 1-2-3 at the ribs, then glue the seams.","2  Glue fronts 4-5-6 edge to edge, slide in from the back to the lip.",
-"3  Radar into (5); panels (B1) behind the front, then backplates (7).","4  PSU on its pads in (3), 2 cable ties; inlet into the back panel. 230 V.",
-"5  Fit encoders + caps, mic, light sensor + plug (12) in the top.","6  Wire everything to the ESP32 (holder on backplate 7/2).",
-"7  Backplates: 2x M3x16 each. Covers 8-10 screw onto the back edge.",
+for b in ["1  Inserts in shells 1-3. Radar clicks into front (5). M3 nuts glued into (7).",
+"2  Per shell piece, BEFORE joining: slide front, LED panel (B1), backplate (7)",
+"    in sideways from the open joint side (left/right piece: from the inner side).",
+"3  Bolt shells 1-2-3 at the ribs; CA on shell seams and front seams.",
+"4  Backplates: 2x M3x16 each. PSU on pads in (3), 2 ties; inlet in back panel.",
+"5  Encoders + caps, mic, light sensor, SHT40, buzzer. Wire to the ESP32.",
+"6  Covers 8-10 screw onto the back edge.",
 "!  First USB flash: PSU OFF. Never USB and the 5 V rail at the same time."]:
     d.text((TX,y),b,font=f(20),fill="black"); y+=32
 # title block
@@ -107,6 +110,6 @@ d.text((1800,SH-185),"Units mm. Model: cad/v7/model.py (CadQuery), STEP + STL in
 d.text((1800,SH-155),"ASSUMPTIONS: 10 mm LED pitch, LRS-50-5 99x82x30, IEC cutout 47.5x26.8 (flange holes 50?),",font=f(20),fill="black")
 d.text((1800,SH-127),"EC11 6 mm D-shaft, insert hole 4.0, ESP32-S3-Zero 23.5x18. Measure first.",font=f(20),fill="black")
 d.text((1800,SH-95),"Rounded corners R12. White front: colour-change to black after 0.8 mm = crisper.",font=f(20),fill="black")
-d.text((1800,SH-65),"Rev v7.1 - 2026-12-20 - concept drawing, not checked against real parts",font=f(20),fill="black")
+d.text((1800,SH-65),"Rev v7.2 - 2026-12-20 - concept drawing, not checked against real parts",font=f(20),fill="black")
 sh.save("/mnt/project-files/cad/v7/assembly_drawing_v7_p1.png")
 sh.resize((1400,990)).save("/tmp/prev.png")

@@ -52,3 +52,6 @@
 - Verify A05 dims with real parts; X09 PSU-inlet clearance; X10 chimney colour.
 - Test prints: diffuser coupon (O02), radar through roof slope (A04).
 - O05 height vs TV gap.
+
+## v7.2 (2026-12-20)
+- Assembly order fix only (D37e): slide front + LED panel + backplate sideways into each shell piece before joining. Guide now 17 pages. STEP/STL unchanged.

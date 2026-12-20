@@ -161,3 +161,6 @@
 ## 2026-12-20 - Buzzer in CAD (enclosure thread)
 - Added the approved piezo to the left end wall; overhang + clash checks clean.
 - Buzzer location from CAD v7.1 added to schematic device list.
+
+## 2026-12-20 - Front insertion fix (enclosure thread)
+- Tamás: front can't go in from the back. Verified a sideways route is clear in CAD; rewrote the guide and drawing assembly order. No STL change.

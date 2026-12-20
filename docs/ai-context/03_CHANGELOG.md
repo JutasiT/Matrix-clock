@@ -190,3 +190,6 @@
 
 ## 2026-12-20 (13) - enclosure v7.1
 - Buzzer holder + sound holes in shell 1 (D36e). Drawing, guide step 10, zip regenerated. No other changes.
+
+## 2026-12-20 (14) - enclosure v7.2 (assembly order only)
+- Front stack now slides in sideways per shell piece before joining (D37e). Guide reworked (17 pages: steps 3 slide-in, 4 join, 5 backplate screws), drawing p1 + p5 order text, zip regenerated. No part geometry change.

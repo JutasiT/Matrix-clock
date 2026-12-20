@@ -204,7 +204,6 @@ def s_inserts(sh, d, n, t):
         a = Q(*p); d.ellipse([a[0] - 13, a[1] - 13, a[0] + 13, a[1] + 13], outline=ACC, width=6)
     parts_box(sh, d, [('hw', g_insert, (f"{len(pts)}x",)), ('hw', g_tool, ("230 °C",))])
 
-@step
 def s_shell(sh, d, n, t):
     off = {SH[0]: (-60, 0, 0), SH[2]: (60, 0, 0)}
     im, P = render(SH, view=BACK, off=off)
@@ -213,7 +212,6 @@ def s_shell(sh, d, n, t):
     parts_box(sh, d, [('part', SH[0], 1, "1"), ('part', SH[1], 1, "2"), ('part', SH[2], 1, "3"),
                       ('hw', g_screw, (12, "8x M3x12")), ('hw', g_nut, ("8x M3",)), ('hw', g_glue, ("CA",))])
 
-@step
 def s_front(sh, d, n, t):
     off = {FR[0]: (-50, 0, 0), FR[2]: (50, 0, 0)}
     im, P = render(FR, view=BACK, off=off)
@@ -221,7 +219,6 @@ def s_front(sh, d, n, t):
     move_arrows(d, Q, FR, off, (1.0, 0.2))
     parts_box(sh, d, [('part', FR[0], 1, "4"), ('part', FR[1], 1, "5"), ('part', FR[2], 1, "6"), ('hw', g_glue, ("CA",))])
 
-@step
 def s_radar(sh, d, n, t):
     off = {"LD2410C": (0, 45, 0)}
     im, P = render(["LD2410C"], [FR[1]], view=(0.35, 1.0, 0.5), off=off, fp=(M.RADAR_X, 10, M.RADAR_Z), scale=45)
@@ -230,14 +227,12 @@ def s_radar(sh, d, n, t):
     parts_box(sh, d, [('part', "LD2410C", 1, "radar")])
     d.text((640, 1580), "antenna side to the front · pins down · click", font=font(34), fill="black")
 
-@step
 def s_front_in(sh, d, n, t):
     off = {f: (0, 170, 0) for f in FR + ["LD2410C"]}
     im, P = render(FR + ["LD2410C"], SH, view=BACK, off=off)
     Q = place(sh, im, P, (600, 150, 1820, 1450))
     move_arrows(d, Q, FR[1:2], off, (0.9, 0.1))
 
-@step
 def s_leds(sh, d, n, t):
     off = {p: (0, 110, 0) for p in LED}
     im, P = render(LED, SH + FR, view=BACK, off=off)
@@ -245,7 +240,6 @@ def s_leds(sh, d, n, t):
     move_arrows(d, Q, LED, off, (0.9, 0.15))
     parts_box(sh, d, [('part', LED[0], 3, "16x16 LED"), ('hw', g_text, ("DIN ⟶ left, seen from the back",))])
 
-@step
 def s_backplates(sh, d, n, t):
     off = {p: (0, 110, 0) for p in BP}
     im, P = render(BP, SH + FR + LED, view=BACK, off=off)
@@ -409,6 +403,39 @@ def cover(sh, d):
                            "Concept drawings: measure your real parts first (sizes marked ASSUMPTION in the drawing)."]):
         d.text((290, 1310 + k * 56), t, font=font(34, k < 2), fill="black")
     d.text((PW - 60, PH - 40), "tools: soldering iron (inserts), 2.5 mm hex key, pliers, crimp tool, CA glue", font=font(26), fill=(90, 90, 90), anchor="rb")
+
+def s_slide(sh, d, n, t):
+    """Each shell piece gets its front, LED panel and backplate slid in SIDEWAYS through its open joint side
+    (the channel behind the 1 mm lip is clear; screw blocks and ribs sit further back)."""
+    new = [FR[1], "LD2410C", LED[1], BP[1]]
+    off = {FR[1]: (190, 0, 0), "LD2410C": (190, 0, 0), LED[1]: (280, 0, 0), BP[1]: (370, 0, 0)}
+    im, P = render(new, [SH[1]], view=(0.75, 1.0, 0.55), off=off)
+    Q = place(sh, im, P, (600, 150, 1820, 1300))
+    for nme in (FR[1], LED[1], BP[1]):
+        c = centre(nme); o = off[nme]
+        arrow(d, Q(c[0] + o[0] - 85, c[1], c[2] - 60), Q(c[0] + o[0] - 150, c[1], c[2] - 60), col=ACC, w=7, head=30)
+    parts_box(sh, d, [('part', FR[0], 3, "4 5 6"), ('part', LED[0], 3, "LED"), ('part', BP[0], 3, "7"), ('hw', g_nut, ("6x M3 (glue in 7)",))])
+    d.text((640, 1520), "x3:  middle piece from either side,  left piece from its right side,  right piece from its left side.", font=font(32, True), fill="black")
+    d.text((640, 1570), "Order inside each shell: white front, LED panel, backplate. Slide in, don't push in from the back.", font=font(30), fill="black")
+
+def s_join(sh, d, n, t):
+    off = {SH[0]: (-60, 0, 0), SH[2]: (60, 0, 0), FR[0]: (-60, 0, 0), FR[2]: (60, 0, 0), BP[0]: (-60, 0, 0), BP[2]: (60, 0, 0)}
+    new = SH
+    im, P = render(new, FR + BP, view=BACK, off=off)
+    Q = place(sh, im, P, (600, 150, 1820, 1450))
+    move_arrows(d, Q, [SH[0], SH[2]], off, (1.0, 0.2))
+    parts_box(sh, d, [('hw', g_screw, (12, "8x M3x12")), ('hw', g_nut, ("8x M3",)), ('hw', g_glue, ("CA: shell + front seams",))])
+
+def s_bpscrews(sh, d, n, t):
+    im, P = render([], SH + BP, view=BACK)
+    Q = place(sh, im, P, (600, 150, 1820, 1450))
+    for i in range(3):
+        for sx in M.bp_screw_x(i):
+            arrow(d, Q(sx, M.Y_BP_END + 70, M.BP_SCREW_Z), Q(sx, M.Y_BP_END + 12, M.BP_SCREW_Z), w=5, head=22)
+    parts_box(sh, d, [('hw', g_screw, (16, "6x M3x16"))])
+    d.text((640, 1570), "snug, don't crush the LED panels", font=font(30), fill="black")
+
+STEPS[:] = [s_inserts, s_radar, s_slide, s_join, s_bpscrews] + [f for f in STEPS if f.__name__ not in ("s_inserts",)]
 
 if __name__ == "__main__":
     pages = []

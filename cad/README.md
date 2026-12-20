@@ -1,4 +1,4 @@
-# Enclosure CAD (v7.1)
+# Enclosure CAD (v7.2)
 
 Parametric CadQuery model of the clock housing. Outer size about **492 x 123 x 190 mm** (211 mm high with the knobs).
 Designed for a Creality K1C (220 x 220 mm bed) in PETG: the long parts are split in three at the LED panel seams, then bolted and superglued.
@@ -7,7 +7,7 @@ Designed for a Creality K1C (220 x 220 mm bed) in PETG: the long parts are split
 ![Top render](renders/render_top.jpg)
 
 ## Assembly guide
-[guide/matrix_clock_v7_assembly_guide.pdf](guide/matrix_clock_v7_assembly_guide.pdf): 19 picture pages, step by step (parts and hardware shown in a box on each step). Page images: [guide/](guide/).
+[guide/matrix_clock_v7_assembly_guide.pdf](guide/matrix_clock_v7_assembly_guide.pdf): 17 picture pages, step by step (parts and hardware shown in a box on each step). Page images: [guide/](guide/).
 
 ## Look
 - Black rounded shell (top, sides and bottom in one part per segment, open back).
@@ -28,7 +28,8 @@ Designed for a Creality K1C (220 x 220 mm bed) in PETG: the long parts are split
 
 Files: [stl/](stl/) for slicing, [step/](step/) for editing (one file per part; the full named and coloured assembly is zipped, `ASSEMBLY_matrix_clock_v7.step.zip`, 70 MB unpacked), and [ASSEMBLY_matrix_clock_v7.glb](ASSEMBLY_matrix_clock_v7.glb) for a quick 3D look.
 
-## What changed in v7 / v7.1
+## What changed in v7 / v7.1 / v7.2
+- v7.2: new assembly order: front, LED panel and backplate slide in sideways into each shell piece before the shells are joined (guide and drawing updated, parts unchanged).
 - v7.1: buzzer holder on the left shell (P01).
 - Shells print lying on their back with no supports.
 - No closed mains box any more: the PSU sits open on pads in the right shell, held by 2 cable ties; an optional clip-on cover (P11) goes over its 230 V terminals.

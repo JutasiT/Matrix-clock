@@ -50,8 +50,8 @@ sheets('sheets', [1, 2, 3, 4].map(n => `files/schematic/schematic_sheet${n}.png`
 sheets('drawpages', [1, 2, 3, 4, 5, 6].map(n => `files/cad/drawings/assembly_drawing_v7_p${n}.png`),
   ['Page 1: overview', 'Page 2: back view', 'Page 3: middle section', 'Page 4: top and ends', 'Page 5: backplate mounting', 'Page 6: bottom and cooling']);
 
-sheets('guidepages', Array.from({ length: 19 }, (_, i) => `files/cad/guide/guide_${String(i).padStart(2, '0')}.png`),
-  Array.from({ length: 19 }, (_, i) => i === 0 ? 'Cover and safety' : `Step ${i}`));
+sheets('guidepages', Array.from({ length: 17 }, (_, i) => `files/cad/guide/guide_${String(i).padStart(2, '0')}.png`),
+  Array.from({ length: 17 }, (_, i) => i === 0 ? 'Cover and safety' : `Step ${i}`));
 
 const lb = document.getElementById('lightbox');
 document.addEventListener('click', e => {
