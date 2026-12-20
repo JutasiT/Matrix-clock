@@ -3,6 +3,7 @@
 | File | What |
 |---|---|
 | [BOM.md](BOM.md) | Parts list with schematic tags, shops and prices |
+| [BOM.xlsx](BOM.xlsx) | Same BOM as a spreadsheet tracker (generator in [bom-src/](bom-src/)) |
 | [schematic/schematic_MC-EL-001_revH.pdf](schematic/schematic_MC-EL-001_revH.pdf) | Build schematic MC-EL-001 rev H, 4 sheets (PDF) |
 | [schematic/schematic_sheet1.png](schematic/schematic_sheet1.png) ... `sheet4.png` | Same sheets as images |
 | [schematic/schematic.html](schematic/schematic.html) | Interactive source page (open in a browser) |

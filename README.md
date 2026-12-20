@@ -26,7 +26,7 @@ A home clock built from three 16x16 WS2812B LED matrices (48x16 pixels) and an E
 | Folder | Contents |
 |---|---|
 | [firmware/](firmware/) | Arduino firmware (`matrix_clock/`), PC screen renderer (`preview_sim/`), preview images, [firmware README](firmware/README.md) |
-| [hardware/](hardware/) | [BOM](hardware/BOM.md), schematic MC-EL-001 rev H (PDF, PNG, HTML, generator), old wiring concept |
+| [hardware/](hardware/) | [BOM](hardware/BOM.md) + [spreadsheet](hardware/BOM.xlsx), schematic MC-EL-001 rev H (PDF, PNG, HTML, generator), old wiring concept |
 | [cad/](cad/) | Enclosure v6: STL, STEP, 3D view (GLB), 6-page assembly drawing, renders, CadQuery scripts |
 | [docs/ai-context/](docs/ai-context/) | Project notes: decisions, assumptions, cross-check findings, changelog, session log, task files |
 

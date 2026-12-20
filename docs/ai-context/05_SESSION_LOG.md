@@ -114,3 +114,8 @@
 
 ## 2026-12-20 - GitHub sync after CAD v6 (GitHub thread)
 - PR 1 merged by Tamás. CAD thread delivered v6; schematic was at rev H and BOM had changed since PR 1. Opened PR 2 with all of it. Big files (17 MB STEP, 3.5 MB GLB) kept in git, no LFS (under GitHub's 50 MB warning).
+
+## 2026-12-20 - Project status page (thread "Build the Project status page")
+- Tamás asked for a "Project status" artifact for his Custom view showing the built-in browser with the webshops. Not possible: artifacts can't embed the desktop built-in browser and the shops block framing. Built instead: artifact https://claude.ai/artifact/LFL3xZwE3tGmPVDevyXVC5 (slug 9bddc9b4-e398-4a5d-b0bd-8ee591138e02) with live pixel clock, 3 carts + product links, BOM/schematic rev H/CAD v6/firmware v0.2.1/GitHub state, open questions. Source: status/page.html + build.py.
+- Made BOM xlsx (bom/Matrix_clock_BOM.xlsx) with tags, shop, code, qty, net/gross formulas, status + decision dropdowns, Updates column. Sent to GitHub and PC-sync threads.
+- Then added the BOM xlsx (hardware/Matrix_clock_BOM.xlsx) and its generator. Tamás may type in the xlsx Updates column locally: on later syncs check its mtime first and never overwrite his edits.

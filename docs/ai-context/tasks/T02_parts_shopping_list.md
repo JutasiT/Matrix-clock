@@ -1,5 +1,7 @@
 # T02 Parts shopping list with Hungarian costs (OPEN, nothing bought)
 
+Spreadsheet tracker: /mnt/project-files/bom/Matrix_clock_BOM.xlsx (keep in sync with this file; keep its structure, dropdowns and the Updates column).
+
 Prices checked 2026-12-20. Gross = incl. 27% VAT. Hestore lists net prices; gross below = net x 1.27 (my calculation).
 Exchange rate: 1 EUR = 365.70 HUF (ECB reference rate, 2026-12-18) - ASSUMPTION it holds roughly at purchase.
 

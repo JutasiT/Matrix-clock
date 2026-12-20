@@ -4,6 +4,8 @@ Home clock built from 16x16 WS2812B-type LED matrices + an ESP32 mini, inside a 
 
 Wiring diagram: https://claude.ai/artifact/PgGZeEjCxwu8HCXjc6kNt8 (keep in sync with BOM in tasks/T02).
 
+Status page: https://claude.ai/artifact/LFL3xZwE3tGmPVDevyXVC5 (source status/page.html, run build.py to embed the CAD image).
+
 ## Reading order
 1. 00_PROJECT_CONTEXT.md - goal, key facts, ground rules
 2. 01_DECISIONS_AND_ASSUMPTIONS.md
@@ -26,6 +28,7 @@ Tamás's PC folder: C:\Cloud\My files\Work\Random\Matrix-clock (same layout as t
 | ID | Task | Status |
 |----|------|--------|
 | T01 | [Concept: panels, parts, addons, look, functions, modes](tasks/T01_concept.md) | OPEN (in discussion) |
+| - | [BOM spreadsheet](../bom/Matrix_clock_BOM.xlsx) | tracker, synced with T02 |
 | T03 | [Wiring diagram and schematic](tasks/T03_wiring_diagram.md) | OPEN (schematic rev H) |
 | T04 | [Enclosure design + CAD](tasks/T04_house_mockup.md) - https://claude.ai/artifact/7iY6cME2FAYAjNMjACjADv | OPEN (v6 CAD + 6-page drawing in cad/v6; awaiting feedback) |
 | T05 | [Firmware](tasks/T05_firmware.md) - firmware/README.md | OPEN (v0.2.1 compiles for ESP32-S3-Zero, not run on hardware) |

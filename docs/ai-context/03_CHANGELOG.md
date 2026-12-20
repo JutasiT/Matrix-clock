@@ -1,10 +1,14 @@
 # 03 Changelog
 
+## 2026-12-20 (19)
+- New tracker bom/Matrix_clock_BOM.xlsx (generator /home/user/gen/make_bom.py, not persistent; rebuild by editing the xlsx itself, keeping its columns, dropdowns and Updates column). To-buy total 47,983 Ft + shipping; optional later 1,929 Ft.
+
 ## 2026-12-20 (16)
 - GitHub repo synced (PR 2): cad/ now v6 (STEP/STL/GLB, 6-page drawing, scripts), schematic rev H exports, hardware/BOM.md rewritten from T02 (no level shifter, -X2 bypass, T1A fuse, cord, screw kit, ~49,300 Ft), READMEs updated, ai-context copied.
 
 ## 2026-12-20 (19) - local PC copy
 - Synced the project to Tamás's PC folder C:\Cloud\My files\Work\Random\Matrix-clock (was empty), in the GitHub repo layout: docs/ai-context, hardware/ (BOM.md = T02, schematic rev H HTML + generator + new PDF/4 PNG export, wiring-concept), firmware/ (v0.2.1, images/), cad/ (v6 STEP/STL/GLB, drawings, renders, scripts), cad/archive/ (v3-v5 zips, v2 drawing). Generated files kept in /mnt/project-files/pc-sync/ and diagrams/export_revH/.
+- Added to the PC copy: hardware/Matrix_clock_BOM.xlsx + hardware/bom-src/make_bom.py; refreshed BOM.md, schematic files and ai-context.
 
 ## 2026-12-20 (18)
 - BOM: 2x M3x6 PSU screws removed (CAD v6 clamps the PSU, no floor screws). Total ~49,270 Ft + shipping.
@@ -123,3 +127,6 @@
 ## 2026-12-20 (11) - enclosure v6
 - Open-frame backplates, bottom vents, no bottom screw holes, PSU on pads with lid clamp and finger-safe vents (D30, D31). Coloured/grouped assembly STEP + GLB (D32). Insert hole one parameter (A10). 6-page drawing. CAD in cad/v6, zip cad/matrix_clock_v6_cad.zip. BOM: 2x M3x6 for PSU no longer needed (told schematic/BOM thread). Wiring unchanged.
 - CAD v6: M3x6 PSU screws dropped; still in Hestore cart (browser disconnected), Tamás to remove.
+
+## 2026-12-20
+- Added "Project status" artifact (slug 9bddc9b4-e398-4a5d-b0bd-8ee591138e02); source in /mnt/project-files/status/. Update it when carts, BOM, schematic, CAD or firmware versions change.

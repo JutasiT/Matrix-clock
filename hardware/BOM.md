@@ -2,7 +2,7 @@
 
 Current build: 3x 16x16 WS2812B panels (48x16 px), Waveshare ESP32-S3-Zero, built-in Mean Well LRS-50-5 supply.
 Tags match schematic MC-EL-001 rev H ([schematic/](schematic/)). Prices are gross (incl. 27 % Hungarian VAT), checked 2026-12-20; nothing bought yet.
-Full working list with sources, alternatives and Hungarian import notes: [docs/ai-context/tasks/T02_parts_shopping_list.md](../docs/ai-context/tasks/T02_parts_shopping_list.md).
+Spreadsheet tracker with dropdowns: [BOM.xlsx](BOM.xlsx) (generator: [bom-src/make_bom.py](bom-src/make_bom.py)). Full working list with sources, alternatives and Hungarian import notes: [docs/ai-context/tasks/T02_parts_shopping_list.md](../docs/ai-context/tasks/T02_parts_shopping_list.md).
 
 Status: **DECIDED** = chosen, **CANDIDATE** = proposed, not final, **OPEN** = not chosen or not priced yet.
 
