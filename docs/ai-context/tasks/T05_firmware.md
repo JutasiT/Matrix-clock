@@ -29,3 +29,5 @@
 - DECIDED (Tamás): board is now the ESP32-S3 -> Waveshare ESP32-S3-Zero, schematic rev F pins in config.h (D30). Compiles clean, 66% app space; C3 still compiles.
 - DECIDED (Tamás asked) / CANDIDATE (styles): event animations on arrival and light on/off, random, active mode only (D31, A10). Preview: firmware/event_animations.png; web "Animations" card; POST /api/anim?s=0..6.
 - Level shifter question answered: keep it (WS2812B VIH 0.7xVDD = 3.5 V at 5 V vs 3.3 V from the S3; Worldsemi WS2812B datasheet).
+
+- 2026-12-20: Radar code checked against Hi-Link LD2410C protocol V1.07 (datasheets/08_Radar_LD2410C): 256000 8N1, header F4F3F2F1 / tail F8F7F6F5, 0xAA..0x55 0x00, data type 0x01/0x02 and byte offsets all match the ld2410 library. Presence now uses target state 1-3 only (states 4-6 are noise-calibration states).

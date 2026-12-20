@@ -88,24 +88,24 @@ bought=["B1  3x 16x16 WS2812B panel - between front (4-6) and backplate (7)",
 for b in bought: d.text((TX,y),b,font=f(20),fill="black"); y+=32
 y+=16
 d.text((TX,y),"HARDWARE",font=f(26,True),fill="black"); y+=42
-for b in ["16x M3 insert Hestore M3-INSERT-6, 4.0 hole (covers 12, lid 4)","16x M3x8 screw (back covers 12, mains lid 4)","Superglue/CA for the shell and front seams",
-          "8x M3x12 screw + 8x M3 nut (shell joint ribs, align + hold)","6x M3x16 screw + 6x M3 nut (backplates to shell, page 5)","2x M3x6 button head ISO 7380 (PSU from below, max 3 mm in)","1x grommet 10 mm (5 V cable out of mains lid)"]:
+for b in ["16x M3 heat-set insert (own), hole 4.0 x 9 ASSUMPTION (covers 12, lid 4)","16x M3x8 screw (back covers 12, mains lid 4)","Superglue/CA for the shell and front seams",
+          "8x M3x12 screw + 8x M3 nut (shell joint ribs, align + hold)","6x M3x16 screw + 6x M3 nut (backplates to shell, page 5)","1x grommet 10 mm (5 V cable out of mains lid)"]:
     d.text((TX,y),b,font=f(20),fill="black"); y+=32
 y+=16
 d.text((TX,y),"ASSEMBLY ORDER",font=f(26,True),fill="black"); y+=42
 for b in ["1  Bolt shells 1-2-3 at the ribs, then glue the seams.","2  Glue fronts 4-5-6 edge to edge, slide in from the back to the lip.",
-"3  Radar into (5); panels (B1) behind the front, then backplates (7).","4  Fit PSU + inlet in (3), wire, close lid (12). 230 V only here.",
+"3  Radar into (5); panels (B1) behind the front, then backplates (7).","4  PSU into its corner fences in (3), inlet, wire, lid (11) holds it. 230 V.",
 "5  Fit encoders + caps, mic, light sensor + plug (12) in the top.","6  Wire everything to the ESP32 (holder on backplate 7/2).",
 "7  Backplates: 2x M3x16 each into the shell blocks. Covers 8-10 are lids.",
 "!  First USB flash: PSU OFF. Never USB and the 5 V rail at the same time."]:
     d.text((TX,y),b,font=f(20),fill="black"); y+=32
 # title block
 d.rectangle([1780,SH-250,SW-40,SH-40],outline="black",width=3)
-d.text((1800,SH-235),"Matrix clock - v5 assembly, page 1 of 5",font=f(34,True),fill="black")
-d.text((1800,SH-185),"Units mm. Model: cad/v5/model.py (CadQuery), STEP + STL in cad/v5.",font=f(20),fill="black")
+d.text((1800,SH-235),"Matrix clock - v6 assembly, page 1 of 6",font=f(34,True),fill="black")
+d.text((1800,SH-185),"Units mm. Model: cad/v6/model.py (CadQuery), STEP + STL in cad/v6.",font=f(20),fill="black")
 d.text((1800,SH-155),"ASSUMPTIONS: 10 mm LED pitch, LRS-50-5 99x82x30, IEC cutout 47.5x27.5,",font=f(20),fill="black")
 d.text((1800,SH-127),"EC11 6 mm D-shaft, insert hole 4.0, ESP32-S3-Zero 23.5x18. Measure first.",font=f(20),fill="black")
 d.text((1800,SH-95),"Rounded corners R12. White front: colour-change to black after 0.8 mm = crisper.",font=f(20),fill="black")
-d.text((1800,SH-65),"Rev v5.1 - 2026-12-20 - concept drawing, not checked against real parts",font=f(20),fill="black")
-sh.save("/mnt/project-files/cad/v5/assembly_drawing_v5_p1.png")
+d.text((1800,SH-65),"Rev v6 - 2026-12-20 - concept drawing, not checked against real parts",font=f(20),fill="black")
+sh.save("/mnt/project-files/cad/v6/assembly_drawing_v6_p1.png")
 sh.resize((1400,990)).save("/tmp/prev.png")

@@ -3,7 +3,7 @@ import vtk, numpy as np, glob, os, json
 from PIL import Image, ImageDraw, ImageFont
 from vtk.util.numpy_support import vtk_to_numpy
 import model as M
-STL = "/mnt/project-files/cad/v5/stl"; BOUGHT = "/tmp/bought"
+STL = "/mnt/project-files/cad/v6/stl"; BOUGHT = "/tmp/bought"
 F = "/usr/share/fonts/truetype/dejavu/"
 font = lambda s, b=False: ImageFont.truetype(F + ("DejaVuSans-Bold.ttf" if b else "DejaVuSans.ttf"), s)
 PCOL = {'shell': (0.55, 0.55, 0.58), 'front': (0.96, 0.96, 0.94), 'backplate': (0.36, 0.36, 0.40), 'backcover': (0.4, 0.4, 0.43),
@@ -118,7 +118,7 @@ def page(title, sub):
     d.rectangle([20, 20, 2780, 1960], outline="black", width=4)
     d.text((50, 40), title, font=font(36, True), fill="black")
     d.text((50, 92), sub, font=font(24), fill=(60, 60, 60))
-    d.text((2760, 1930), "Matrix clock v5 - assembly drawing - 2026-12-20 - concept, measure real parts first", font=font(20), fill="black", anchor="rb")
+    d.text((2760, 1930), "Matrix clock v6 - assembly drawing - 2026-12-20 - concept, measure real parts first", font=font(20), fill="black", anchor="rb")
     return sh, d
 
 def crop_white(im, pad=10):
@@ -148,7 +148,7 @@ items = [("ESP32-S3-Zero on 2 rails,\nend lip + corner hooks, USB-C faces left,\
          ("Encoder L (pages)\nnut on top wall, cap on top", (60, 60, 175)),
          ("Encoder R (brightness)\nnut on top wall, cap on top", (432, 60, 175)),
          ("SHT40-M\nslides into the sealed vent pocket\nin the left end wall", (6, 90, 28)),
-         ("LRS-50-5 PSU on 2 pads,\n2x M3x6 button head from below", (391, 69, 20)),
+         ("LRS-50-5 PSU on 2.5 mm pads in corner\nfences, held down by 2 ribs under the lid", (391, 69, 20)),
          ("IEC inlet (fuse + switch)\nsnaps into the right end wall", (476, 60, 26)),
          ("Backplate screws\n2 per plate, M3x16 into nut\non the plate's front face", (136, B + 10, 181))]
 callouts(sh, d, (0, 0), P2, items, X0 - 40, X0 + c.width + 40, top=200, bottom=1880)
@@ -192,7 +192,7 @@ d.text((120, 1615), "SHT40-M in a pocket sealed from the warm inside.\n5 slots t
 im, P = scene(["shell_right"], bought=True, bfilter=["PSU", "IEC"], clip=((0, 0, 38), (0, 0, -1)), cam=((410, 60, 30), (410, 60, 3000), (0, 1, 0), 1.6), W=1200, H=1000)
 _, c, _, _ = place(sh, im, P, (1300, 920), (1300, 680))
 d.text((1300, 860), "RIGHT END, mains box cut at z = 38 (from above)", font=font(26, True), fill="black")
-d.text((1300, 1615), "LRS-50-5 on 2 pads, 2x M3x6 button head (ISO 7380) up through slotted\nfloor holes, heads flush in 2 mm counterbores. Max 3 mm into the PSU.\nASSUMPTION: hole positions not verified, slots allow +-6 mm.\nIEC inlet (switch + fuse) in the end wall. Shell 4 walls. Lid on 4 inserts. Only the 5 V pair leaves through the 10 mm grommet in the lid.", font=font(22), fill="black")
+d.text((1300, 1615), "LRS-50-5 on 4 corner pads inside 4 L-shaped fences. No screws through\nthe bottom: 2 ribs under the red lid press it down (add 1 mm foam if loose).\nCooling: PSU on 2.5 mm pads, 2 mm slots in the floor under and beside it (air in),\nslots high in the back wall (warm air out). Lid to the 5 V side closed.\nIEC inlet (switch + fuse) in the end wall. Shell 4 walls. Lid on 4 inserts.\nOnly the 5 V pair leaves through the 10 mm grommet in the lid.", font=font(22), fill="black")
 pages.append(sh)
 # ---- page 5: backplate mounting detail ----
 sh, d = page("5  BACKPLATE MOUNTING (replaces the old back-cover columns)",
@@ -212,6 +212,17 @@ steps = ["1  Glue the M3 nuts into the hex pockets of each backplate.", "2  Glue
          "In v4 the back covers had 4 long posts that pushed the", "backplates forward to clamp the display. They were", "100 mm long and would wobble when printed, and you had",
          "to fit the cover to hold the display. Now the shell", "holds the backplates directly, and the covers are", "only lids."]
 for k, t in enumerate(steps): d.text((1900, 460 + k * 38), t, font=font(23, t.startswith("Why")), fill="black")
+pages.append(sh)
+# ---- page 6: bottom and cooling ----
+sh, d = page("6  BOTTOM AND COOLING", "Cool air comes in through the bottom slots, passes the open backplate frames and the LED panels, and leaves through the slots high in the back covers.")
+im, P = scene(["shell", "backcover"], bought=False, cam=((246, 60, 95), (246, 60, -3000), (0, 1, 0), 1.9), W=2400, H=900)
+PB0, c, X0, Y0 = place(sh, im, P, (300, 230), (2200, 560))
+d.text((X0, Y0 - 40), "BOTTOM VIEW (seen from below: the mains box end, right end from the front, is on the LEFT here)", font=font(24, True), fill="black")
+d.text((X0, Y0 + c.height + 20), "No holes for screws or legs any more. Stick on 4 self-adhesive feet, at least 3 mm high, near the corners and off the slot rows.\n2 mm slots under the mains box (under and beside the PSU), finger-safe; its warm air leaves at the back.", font=font(22), fill="black")
+im, P = scene(["backplate"], bought=True, bfilter=["LED_panel", "ESP32", "Shifter"], cam=((246, 60, 95), (246, 3000, 95), (0, 0, 1), 1.9), W=2400, H=900)
+PF, c, X0, Y0 = place(sh, im, P, (300, 1000), (2200, 700))
+d.text((X0, Y0 - 40), "BACKPLATES ARE OPEN FRAMES (seen from the back): about 60 % of each LED panel's back is open to the air", font=font(24, True), fill="black")
+d.text((X0, Y0 + c.height + 20), "Frame 10 mm round the edge, one vertical and one horizontal bar keep the panel flat against the grid. Plate 2 has a wider bar for the ESP32-S3-Zero and the Pixel Shifter.", font=font(22), fill="black")
 pages.append(sh)
 for k, p in enumerate(pages): p.save(f"/tmp/page{k+2}.png")
 print("pages", len(pages))

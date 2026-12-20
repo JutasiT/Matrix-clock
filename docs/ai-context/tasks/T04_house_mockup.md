@@ -39,6 +39,9 @@
 ## v5.2 (2026-12-20)
 - Pixel Shifter fence + foam tape; ESP32-S3-Zero holder on rails (back pads free, long edges open); PSU 2x M3x6 button head from below, slotted (A09). See D29.
 
+## v6 (2026-12-20)
+- Open-frame backplates, bottom vents, PSU on pads + lid ribs, mains box vents (floor in, back wall out, lid closed). STEP assembly named/coloured + GLB. Drawing 6 pages (p6 bottom + cooling). D30-D32, A10.
+
 ## Open
 - Verify A05 dims with real parts; X09 PSU-inlet clearance; X10 chimney colour.
 - Test prints: diffuser coupon (O02), radar through roof slope (A04).

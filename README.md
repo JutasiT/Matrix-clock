@@ -2,6 +2,8 @@
 
 A home clock built from three 16x16 WS2812B LED matrices (48x16 pixels) and an ESP32-S3, inside a 3D printed housing. It shows the time, weather, indoor climate and more, with crisp square pixels behind a printed grid and diffuser. It stands under the TV and knows when to stay calm (movie mode) and when to be noticed.
 
+**Project site:** https://jutasit.github.io/Matrix-clock/ (3D model viewer, schematic, BOM, drawings, firmware, datasheets).
+
 ![Render of the clock under a TV](cad/renders/render_front.jpg)
 
 > **Status: work in progress.** The firmware compiles but has not run on hardware yet, the schematic is not released for build, and no parts are bought. Treat everything here as a design to check, not a proven kit.
@@ -26,8 +28,10 @@ A home clock built from three 16x16 WS2812B LED matrices (48x16 pixels) and an E
 | Folder | Contents |
 |---|---|
 | [firmware/](firmware/) | Arduino firmware (`matrix_clock/`), PC screen renderer (`preview_sim/`), preview images, [firmware README](firmware/README.md) |
-| [hardware/](hardware/) | [BOM](hardware/BOM.md), schematic MC-EL-001 rev F (PDF, PNG, HTML, generator), old wiring concept |
-| [cad/](cad/) | Enclosure v5.2: STL, STEP, 5-page assembly drawing, renders, CadQuery scripts |
+| [hardware/](hardware/) | [BOM](hardware/BOM.md) + [spreadsheet](hardware/BOM.xlsx), schematic MC-EL-001 rev H (PDF, PNG, HTML, generator), old wiring concept |
+| [cad/](cad/) | Enclosure v6: STL, STEP, 3D view (GLB), 6-page assembly drawing, renders, CadQuery scripts |
+| [site/](site/) | Project website (GitHub Pages), built by `.github/workflows/pages.yml` on every push to main |
+| [docs/datasheets/](docs/datasheets/README.md) | Index of datasheets and documentation for every part, with download links |
 | [docs/ai-context/](docs/ai-context/) | Project notes: decisions, assumptions, cross-check findings, changelog, session log, task files |
 
 ## Hardware summary
@@ -36,18 +40,18 @@ A home clock built from three 16x16 WS2812B LED matrices (48x16 pixels) and an E
 |---|---|
 | LED matrix | 3x 16x16 WS2812B flexible panel, 10 mm pitch |
 | Controller | Waveshare ESP32-S3-Zero |
-| Level shifter | Adafruit Pixel Shifter (3.3 V data -> 5 V) |
-| Power | Mean Well LRS-50-5 (5 V 10 A) inside the house, IEC C14 inlet with switch + fuse |
+| Level shifter | none at first (bypass link); Adafruit Pixel Shifter can be added if the panels flicker |
+| Power | Mean Well LRS-50-5 (5 V 10 A) inside a vented mains box, earthed IEC C14 inlet with switch + T1A fuse |
 | Presence | Hi-Link LD2410C 24 GHz mmWave radar (behind the white strip above the LEDs) |
 | Light | GY-302 / BH1750 (looks up through a window in the top) |
 | Temp / humidity | SHT40 module (sealed pocket in the left end wall, away from the PSU) |
 | Microphone | INMP441 I2S |
 | Controls | 2x EC11 rotary encoder with push button |
 
-Estimated cost in Hungary: about **43,500 Ft** plus shipping. Full list with shops and part codes: [hardware/BOM.md](hardware/BOM.md).
+Estimated cost in Hungary: about **49,300 Ft** plus shipping (including a large M2-M5 screw kit). Full list with shops and part codes: [hardware/BOM.md](hardware/BOM.md).
 
 ## Wiring
-One 5 V supply feeds all three panels (each gets its own power wires) and the ESP32. GPIO1 drives the LED data through the Pixel Shifter and a 330 Ω resistor into panel 1; panels are chained left to right. A 1000 µF capacitor sits at the panel power distribution point.
+One 5 V supply feeds all three panels (each gets its own power wires) and the ESP32. GPIO1 drives the LED data through a 330 Ω resistor into panel 1 (a bypass link -X2 sits where the optional Pixel Shifter level shifter can be fitted later); panels are chained left to right. A 1000 µF capacitor sits at the panel power distribution point.
 
 | GPIO | Signal | GPIO | Signal |
 |---|---|---|---|
@@ -56,7 +60,7 @@ One 5 V supply feeds all three panels (each gets its own power wires) and the ES
 | 44 / 43 | Radar UART RX / TX | 11 / 12 / 13 | Knob 2 A / B / press |
 | 7 | Radar OUT | | |
 
-Full schematic (4 sheets): [hardware/schematic/schematic_MC-EL-001_revF.pdf](hardware/schematic/schematic_MC-EL-001_revF.pdf).
+Full schematic (4 sheets): [hardware/schematic/schematic_MC-EL-001_revH.pdf](hardware/schematic/schematic_MC-EL-001_revH.pdf).
 
 ![Schematic sheet 2: controller and LED data chain](hardware/schematic/schematic_sheet2.png)
 
@@ -64,7 +68,7 @@ Full schematic (4 sheets): [hardware/schematic/schematic_MC-EL-001_revF.pdf](har
 This design has a **230 V mains supply inside a plastic housing**. Mains wiring can kill and can start fires.
 - Only build the mains part if you are competent to do so; otherwise use an external, certified 5 V supply instead.
 - The 230 V side lives in its own closed compartment with a screwed lid, strain relief on the cord, earth (PE) to the supply's FG terminal, a fused and switched IEC inlet, and no exposed terminals.
-- Fuse ratings are still **OPEN** in the schematic: take them from the LRS-50-5 datasheet before building (use a time-lag fuse; the supply has a high inrush current).
+- The supply is a Class I device: keep the 3-pin inlet and connect earth. Mains fuse: 5x20 mm T1A time-lag (CANDIDATE, from the LRS-50 datasheet: 0.56 A input, 45 A cold inrush). The 5 V fuse rating is still OPEN.
 - **Never plug USB into the ESP32-S3-Zero while the 5 V supply is on.** Its 5 V pad is USB VBUS without a diode and would back-feed your computer. Flash once with the supply off, then update over Wi-Fi.
 - Keep the firmware current cap (default 5 A, hard limit 8 A) below the supply rating.
 
@@ -108,7 +112,7 @@ cd firmware/preview_sim && g++ -std=gnu++17 -Istub -I../matrix_clock sim.cpp -o 
 More detail (apps, knob controls, modes, web API): [firmware/README.md](firmware/README.md).
 
 ## Project notes
-The design was developed with Claude; every decision, assumption and open question is logged in [docs/ai-context/](docs/ai-context/README.md) (statements are marked DECIDED / CANDIDATE / ASSUMPTION / OPEN). Start with its README. Paths there like `/mnt/project-files/...` refer to the design workspace: in this repo `firmware/` is the same, `diagrams/` is `hardware/schematic/`, and `cad/v5/` is `cad/`.
+The design was developed with Claude; every decision, assumption and open question is logged in [docs/ai-context/](docs/ai-context/README.md) (statements are marked DECIDED / CANDIDATE / ASSUMPTION / OPEN). Start with its README. Paths there like `/mnt/project-files/...` refer to the design workspace: in this repo `firmware/` is the same, `diagrams/` is `hardware/schematic/`, and `cad/v6/` is `cad/`.
 
 ## License
 - Firmware and scripts: [MIT](LICENSE-MIT)

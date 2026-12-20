@@ -14,3 +14,4 @@
 - 2026-12-20: Placement notes synced with house v4 (locations only).
 - 2026-12-20: Rev E: -K2 Adafruit Pixel Shifter (V=3V3, G, DAT<-GPIO2, CLK->G, D5->R1), -C2 removed.
 - 2026-12-20: Rev F: -K1 ESP32-S3-Zero, GPIO map D26, -R2 removed, radar Rx/OUT wired.
+- 2026-12-20: Rev G: -W1 cord, -F1 T1A chosen; Class I note.
