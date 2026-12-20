@@ -200,7 +200,7 @@ s2.T(1500,590,'-P3 DOUT: not connected',12,'middle',cls='sub')
 s2.T(1140,600,f'Panel power: {zr(1,1000,620)}, {zr(1,1170,620)}, {zr(1,1340,620)}',12,cls='sub')
 notes2=['Notes',
 '1. -K1 Waveshare ESP32-S3-Zero: all 15 edge pins used (GPIO1–13, 43, 44).',
-'    GPIO14: optional buzzer (/3). Spare: pads GPIO15, 16; back pads GPIO17, 18, 38–42 (GPIO45 strapping: keep low).',
+'    GPIO14: buzzer (/3). Spare: pads GPIO15, 16; back pads GPIO17, 18, 38–42 (GPIO45 strapping: keep low).',
 '2. Not used: GPIO0 (BOOT), 19/20 (USB), 21 (onboard RGB LED), 26–37 (flash/PSRAM).',
 '3. 5V pad = USB VBUS, no diode: never plug USB in while -T1 is on (back-feeds the PC).',
 '    Flash with -T1 switched off, then update over Wi-Fi (OTA).',
@@ -244,7 +244,7 @@ notes3=['Notes',
 for i,t in enumerate(notes3): s3.T(80,800+i*22,t,13 if i else 15,b=(i==0))
 # optional buzzer -B5 (rev K, pending Tamas OK)
 s3.a('<rect x="1010" y="745" width="625" height="235" class="bx dsh"/>')
-s3.T(1022,767,'OPTIONAL buzzer (CANDIDATE, pending OK): passive piezo, PWM tones',13,b=True)
+s3.T(1022,767,'Buzzer (DECIDED, Tamás 2026-12-20): passive piezo, PWM tones',13,b=True)
 s3.flag(1100,800,'+5V',f'from {zr(1,*S1_5V)}',right=False); s3.L(1100,800,1330,800,1330,815,c='pw'); s3.dot(1270,800); s3.wn(1160,792,'330')
 s3.a('<rect x="1310" y="815" width="40" height="50" class="bx"/>'); s3.T(1330,846,'P',14,'middle',b=True)
 s3.T(1362,836,'-B5',15,b=True,cls='tag'); s3.T(1362,854,'SFN-1207PA5.0',12,cls='sub')
@@ -278,7 +278,7 @@ devs=[('-W1','Mains cord','Schuko–C13 3x1 mm² 3 m','AK-PC-06C','behind house'
 ('-B3','Microphone','INMP441 module','INMP441-M','front plinth','3'),
 ('-S1, -S2','Rotary knobs','EC11B-RTM module ×2','EC11B-RTM ×2','top of house','3'),
 ('-B4','Temp + humidity','SHT40-M module (Sensirion SHT40)','SHT40-M','left end wall pocket','3'),
-('-B5, -Q2','Buzzer (OPTIONAL)','SFN-1207PA5.0 piezo + BC337-40','buzzer rows','OPEN (CAD)','3')]
+('-B5, -Q2','Buzzer','SFN-1207PA5.0 piezo + BC337-40','buzzer rows','left end wall, upper front (CAD v7.1)','3')]
 cols=[('Tag',80),('Function',250),('Part',460),('BOM line',830),('Location',1010),('Sheet',1230)]
 y=110; s4.T(80,y-20,'Device list',20,b=True)
 for n,x in cols: s4.T(x,y,n,14,b=True)
@@ -339,7 +339,7 @@ svg text{{fill:#111}} svg .sub{{fill:#4a4f58}} svg .wn{{fill:#0b4f8a}} svg .warn
 .key{{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:0 0 16px}}.key i{{display:inline-block;width:26px;height:4px;vertical-align:middle;margin-right:6px}}
 </style></head><body><main>
 <h1>Matrix clock schematic</h1>
-<p>Rev K, 2026-12-20: optional passive piezo buzzer -B5 on GPIO14 via NPN -Q2 (sheet 3), pending Tamás OK. Rev J: mains side per CAD v7 (open PSU, optional terminal cover, AC-01 in printed back panel); earth unchanged. Rev H: level shifter -K2 optional (not fitted), -X2 bypass link added; space and wiring kept for fitting -K2 later. Rev G: mains cord and -F1 chosen, Class I earthing confirmed. Rev F: -K1 is now an ESP32-S3-Zero, GPIOs remapped, radar fully wired, -R2 removed. Rev E: -K2 is now a ready-made Adafruit Pixel Shifter board, -C2 removed. Rev D, locations per house v4 (pin names checked against component docs: knob S1/S2/KEY, radar pin numbers, VIN/VDD; GPIOs unchanged since rev C). Four sheets, matching the current parts list. Status is CANDIDATE: the fuse ratings and the module pinouts must be confirmed before building.</p>
+<p>Rev K, 2026-12-20: passive piezo buzzer -B5 on GPIO14 via NPN -Q2 (sheet 3), approved by Tamás. Rev J: mains side per CAD v7 (open PSU, optional terminal cover, AC-01 in printed back panel); earth unchanged. Rev H: level shifter -K2 optional (not fitted), -X2 bypass link added; space and wiring kept for fitting -K2 later. Rev G: mains cord and -F1 chosen, Class I earthing confirmed. Rev F: -K1 is now an ESP32-S3-Zero, GPIOs remapped, radar fully wired, -R2 removed. Rev E: -K2 is now a ready-made Adafruit Pixel Shifter board, -C2 removed. Rev D, locations per house v4 (pin names checked against component docs: knob S1/S2/KEY, radar pin numbers, VIN/VDD; GPIOs unchanged since rev C). Four sheets, matching the current parts list. Status is CANDIDATE: the fuse ratings and the module pinouts must be confirmed before building.</p>
 <div class="key"><span><i style="background:#c1121f"></i>+5 V</span><span><i style="background:#d97706"></i>3V3</span><span><i style="background:#111"></i>0 V, signals, mains</span><span><i style="background:#0b4f8a"></i>wire numbers</span><span>Flags point to the sheet and zone where the wire continues, for example /2.C3.</span></div>
 <nav>{nav}</nav>
 {body}

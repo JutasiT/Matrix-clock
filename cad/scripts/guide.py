@@ -279,11 +279,12 @@ def s_top(sh, d, n, t):
 
 @step
 def s_sht(sh, d, n, t):
-    off = {"SHT40-M": (0, 50, 0)}
-    im, P = render(["SHT40-M"], [SH[0]], view=BACK, off=off, fp=(14, 95, 30), scale=45)
+    new = ["SHT40-M", "Buzzer_SFN-1207"]
+    off = {"SHT40-M": (0, 50, 0), "Buzzer_SFN-1207": (0, 50, 0)}
+    im, P = render(new, [SH[0]], view=BACK, off=off, fp=(14, 80, 90), scale=95)
     Q = place(sh, im, P, (600, 150, 1820, 1450))
-    move_arrows(d, Q, ["SHT40-M"], off, (0.9, 0.1))
-    parts_box(sh, d, [('part', "SHT40-M", 1, "temp/hum"), ('hw', g_glue, ("seal wire hole",))])
+    move_arrows(d, Q, new, off, (0.9, 0.1))
+    parts_box(sh, d, [('part', "SHT40-M", 1, "temp/hum"), ('part', "Buzzer_SFN-1207", 1, "buzzer"), ('hw', g_glue, ("glue / seal",))])
 
 @step
 def s_mains(sh, d, n, t):

@@ -53,6 +53,7 @@ TIE_X = (PSU_X0 + 25.0, PSU_X0 + 74.0)   # 2 cable ties over the PSU (v7, open P
 # v6: no screws through the bottom. PSU stands on 4 corner pads (2.5 mm, air under it) inside 4 corner fences; the lid presses it down with 2 ribs.
 IEC_XC = 461.0                            # inlet centre; flange stays inside the rounded outline
 IEC_PX0, IEC_PZ1 = 430.5, 44.0            # inlet panel (part of the right shell) x start, top
+BUZ_D, BUZ_H, BUZ_Y, BUZ_Z = 12.5, 7.0, 60.0, 150.0   # SFN-1207PA5.0 piezo (Hestore: d 12.5, h 7, pins 5 mm) in the left end wall
 SHIFT = (25.5, 15.0, 10.2)                # Adafruit Pixel Shifter #6066 (adafruit.com/product/6066)
 SHIFT_X0, SHIFT_Z0 = 262.0, 121.0
 S3 = (229.0, 120.0)                       # ESP32-S3-Zero lower-left (USB end) on backplate 2
@@ -139,6 +140,15 @@ def shell(i):
             zz = 16 + k * 5.5
             cuts.append(box(-1, END + 0.1, 77, 103, zz, zz + 2.5))
         cuts.append(cyl(2.5, 4, (END + 15, 100, 40), (1, 0, 0)))
+        # buzzer: slides in from the back between two rails (walls along y: print upright), 45 deg front stop, glue
+        r = BUZ_D / 2 + 0.3
+        for za, zb in ((BUZ_Z - r - 1.6, BUZ_Z - r), (BUZ_Z + r, BUZ_Z + r + 1.6)):
+            s = s.fuse(box(END - 0.1, END + BUZ_H + 1, BUZ_Y - r, BUZ_Y + r + 6, za, zb))
+        stop = cq.Workplane("XY", origin=(0, 0, BUZ_Z - r)).polyline(
+            [(END - 0.1, BUZ_Y - r - 1.6), (END - 0.1, BUZ_Y - r), (END + 2.5, BUZ_Y - r), (END + 2.5 + 0.01, BUZ_Y - r - 1.6)]).close().extrude(2 * r).val()
+        s = s.fuse(stop)
+        for dy, dz in ((0, 0), (3, 0), (-3, 0), (0, 3), (0, -3)):
+            cuts.append(cyl(0.9, END + 2, (-1, BUZ_Y + dy, BUZ_Z + dz), (1, 0, 0)))   # sound holes
     if i == 2:   # open PSU (v7): pads, two end rails, two cable-tie anchors; inlet panel at the back
         g = 0.5
         for cx in (PSU_X0 + 4.25, PSU_X0 + PSU[0] - 4.25):
@@ -300,6 +310,7 @@ def bought():
         box(S3[0] + 3, S3[0] + 20.5, Y_BP_END + 3.7, Y_BP_END + 6.9, S3[1] + 3, S3[1] + 15))   # PCB 1.2 + parts 3.2 (ASSUMPTION)
     p["Shifter board"] = box(SHIFT_X0, SHIFT_X0 + SHIFT[0], Y_BP_END + 1.0, Y_BP_END + 1.0 + SHIFT[2], SHIFT_Z0, SHIFT_Z0 + SHIFT[1])   # Pixel Shifter on 1 mm foam tape
     yf = Y_FACE + SKIN + RADAR_GAP   # simplified from HLK-LD2410C.step (real model goes into the assembly export)
+    p["Buzzer SFN-1207"] = cyl(BUZ_D / 2, BUZ_H, (END + 0.1, BUZ_Y, BUZ_Z), (1, 0, 0))
     p["LD2410C"] = box(RADAR_X - 11, RADAR_X + 11, yf, yf + 1.0, RADAR_Z - 8, RADAR_Z + 8).fuse(
         box(RADAR_X - 6.4, RADAR_X + 6.4, yf - 2.0, yf + 9.5, RADAR_Z - 7.8, RADAR_Z - 5.3)).fuse(   # 5-pin header + tails
         box(RADAR_X - 9, RADAR_X + 9, yf + 1.0, yf + 2.6, RADAR_Z - 4.5, RADAR_Z + 7.5))             # parts on the back

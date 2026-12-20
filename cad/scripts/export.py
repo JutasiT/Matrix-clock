@@ -10,7 +10,7 @@ def petg(name):
     return "black"
 BOUGHT_COL = {"LED panel": (0.10, 0.35, 0.18), "PSU": (0.72, 0.72, 0.75), "IEC": (0.10, 0.10, 0.10), "ESP32": (0.15, 0.30, 0.80),
               "Shifter": (0.05, 0.10, 0.45), "LD2410C": (0.10, 0.45, 0.25), "INMP441": (0.45, 0.15, 0.55), "BH1750": (0.20, 0.25, 0.65),
-              "Encoder": (0.55, 0.55, 0.58), "SHT40": (0.10, 0.55, 0.85)}
+              "Encoder": (0.55, 0.55, 0.58), "SHT40": (0.10, 0.55, 0.85), "Buzzer": (0.15, 0.15, 0.15)}
 GROUPS = [("shell", "1_shell"), ("front", "2_front"), ("backplate", "3_backplates"), ("backcover", "4_back_covers"),
           ("terminal_cover", "5_small_parts"), ("light_window", "5_small_parts"), ("knob", "5_small_parts")]
 top = cq.Assembly(name="matrix_clock_v7")

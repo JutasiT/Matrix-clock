@@ -44,7 +44,7 @@
 #define PIN_KNOB_R_A    11   // knob 2 S1/A: app control, hold = brightness
 #define PIN_KNOB_R_B    12   // knob 2 S2/B
 #define PIN_KNOB_R_SW   13   // knob 2 KEY
-#define PIN_BUZZER      14   // CANDIDATE (spare pad): passive buzzer via NPN; harmless if not fitted
+#define PIN_BUZZER      14   // DECIDED (schematic rev K): passive piezo via BC337, active high
 
 #elif CONFIG_IDF_TARGET_ESP32C3
 // ---- (previous board) ESP32-C3 SuperMini (Tamas's board, Hestore prod_10048018)

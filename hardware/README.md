@@ -13,7 +13,7 @@
 ## Schematic sheets (rev K)
 1. Power supply 230 V AC / 5 V DC: earthed IEC inlet with T1A fuse and switch, 3 m Schuko cord, LRS-50-5, 5 V fuse, bulk capacitor, power injection to each panel.
 2. Controller and LED data chain: ESP32-S3-Zero GPIO1 -> bypass link -X2 (or the optional Pixel Shifter -K2) -> 330 Ω -> panel 1 -> 2 -> 3.
-3. Sensors and control knobs: LD2410C, BH1750, INMP441, SHT40, two EC11 knobs, optional buzzer.
+3. Sensors and control knobs: LD2410C, BH1750, INMP441, SHT40, two EC11 knobs, buzzer.
 4. Device list and GPIO map.
 
 ![Sheet 1](schematic/schematic_sheet1.png)
@@ -32,7 +32,7 @@
 | 4 / 5 / 6 | I2S SCK / WS / SD | INMP441 (L/R to GND) |
 | 8 / 9 / 10 | Knob 1 S1 / S2 / KEY | EC11 module, left |
 | 11 / 12 / 13 | Knob 2 S1 / S2 / KEY | EC11 module, right |
-| 14 | Buzzer (optional) | BC337 NPN base -> passive piezo |
+| 14 | Buzzer | BC337 NPN base -> passive piezo |
 
 Spare pads: GPIO15-18, 38-42. Knob modules are powered from 3V3. The firmware's `config.h` must match this table.
 

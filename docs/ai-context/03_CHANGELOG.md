@@ -1,5 +1,14 @@
 # 03 Changelog
 
+## 2026-12-20 (21)
+- GitHub PR 5: CAD v7.1 (buzzer holder on P01), buzzer DECIDED in firmware config/README, schematic rev K (approved) re-rendered, BOM total ~42,340 Ft.
+
+## 2026-12-20 (25)
+- Schematic rev K device list: -B5 location = left end wall, upper front (CAD v7.1: 5x 1.8 mm holes, rails, glued). Export refreshed.
+
+## 2026-12-20 (24)
+- Buzzer approved by Tamás: schematic rev K label DECIDED, export_revK refreshed, BOM md + xlsx buzzer rows To buy (to-buy ~42,341 Ft + shipping). D35 DECIDED.
+
 ## 2026-12-20 (20)
 - GitHub PR 4: firmware v0.3.0 (new apps, optional buzzer), rebuilt web simulator, schematic rev K (optional buzzer -B5 on GPIO14), BOM.xlsx/BOM.md with optional buzzer rows, README/site updated.
 
@@ -177,3 +186,7 @@
 
 ## 2026-12-20 (14) - firmware v0.3.0
 - Timer MM:SS + progress bar, stopwatch, metro/stocks/air/countdown/life apps, buzzer support (GPIO14, schematic rev K optional part), app mask, web settings for keys. D33, A11, A12. T05, firmware README, simulator rebuilt.
+- Buzzer parts (SFN-1207PA5.0, BC337-40) added to pending Hestore cart edits.
+
+## 2026-12-20 (13) - enclosure v7.1
+- Buzzer holder + sound holes in shell 1 (D36e). Drawing, guide step 10, zip regenerated. No other changes.

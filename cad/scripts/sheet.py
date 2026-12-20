@@ -84,7 +84,8 @@ bought=["B1  3x 16x16 WS2812B panel - between front (4-6) and backplate (7)",
 "B7  INMP441 mic - glued in the ring under the pinholes of (2), port up",
 "B8  GY-302 BH1750 - glued under window plug (12) in the top of (2)",
 "B9  SHT40-M - vented pocket in (1), slides in from the back",
-"B10 Pixel Shifter #6066 - foam tape in the fence next to B4"]
+"B10 Pixel Shifter #6066 - foam tape in the fence next to B4 (optional)",
+"B11 Piezo SFN-1207 - rails in (1), left end wall; BC337 + 2x 1k in heat-shrink"]
 for b in bought: d.text((TX,y),b,font=f(20),fill="black"); y+=32
 y+=16
 d.text((TX,y),"HARDWARE",font=f(26,True),fill="black"); y+=42
@@ -106,6 +107,6 @@ d.text((1800,SH-185),"Units mm. Model: cad/v7/model.py (CadQuery), STEP + STL in
 d.text((1800,SH-155),"ASSUMPTIONS: 10 mm LED pitch, LRS-50-5 99x82x30, IEC cutout 47.5x26.8 (flange holes 50?),",font=f(20),fill="black")
 d.text((1800,SH-127),"EC11 6 mm D-shaft, insert hole 4.0, ESP32-S3-Zero 23.5x18. Measure first.",font=f(20),fill="black")
 d.text((1800,SH-95),"Rounded corners R12. White front: colour-change to black after 0.8 mm = crisper.",font=f(20),fill="black")
-d.text((1800,SH-65),"Rev v7 - 2026-12-20 - concept drawing, not checked against real parts",font=f(20),fill="black")
+d.text((1800,SH-65),"Rev v7.1 - 2026-12-20 - concept drawing, not checked against real parts",font=f(20),fill="black")
 sh.save("/mnt/project-files/cad/v7/assembly_drawing_v7_p1.png")
 sh.resize((1400,990)).save("/tmp/prev.png")

@@ -1,4 +1,4 @@
-# Enclosure CAD (v7)
+# Enclosure CAD (v7.1)
 
 Parametric CadQuery model of the clock housing. Outer size about **492 x 123 x 190 mm** (211 mm high with the knobs).
 Designed for a Creality K1C (220 x 220 mm bed) in PETG: the long parts are split in three at the LED panel seams, then bolted and superglued.
@@ -18,7 +18,7 @@ Designed for a Creality K1C (220 x 220 mm bed) in PETG: the long parts are split
 
 | Part | Qty | Colour | Notes |
 |---|---|---|---|
-| P01 / P02 / P03 shell left / middle / right | 1 each | black | print lying on the back, no supports. P01 has the SHT40 pocket, P03 holds the PSU and the IEC inlet panel |
+| P01 / P02 / P03 shell left / middle / right | 1 each | black | print lying on the back, no supports. P01 has the SHT40 pocket and the buzzer holder, P03 holds the PSU and the IEC inlet panel |
 | P04 / P05 / P06 front left / middle / right | 1 each | white | skin + inner grid; pieces meet on grid walls, glue |
 | P07 backplate 1 / 2 / 3 | 1 each | any | open frames that carry the LED panels; backplate 2 holds the ESP32-S3-Zero (and the optional Pixel Shifter) |
 | P08 / P09 / P10 back cover left / middle / right | 1 each | black | sit on the back edge of the shell, M3 inserts |
@@ -28,7 +28,8 @@ Designed for a Creality K1C (220 x 220 mm bed) in PETG: the long parts are split
 
 Files: [stl/](stl/) for slicing, [step/](step/) for editing (one file per part; the full named and coloured assembly is zipped, `ASSEMBLY_matrix_clock_v7.step.zip`, 70 MB unpacked), and [ASSEMBLY_matrix_clock_v7.glb](ASSEMBLY_matrix_clock_v7.glb) for a quick 3D look.
 
-## What changed in v7
+## What changed in v7 / v7.1
+- v7.1: buzzer holder on the left shell (P01).
 - Shells print lying on their back with no supports.
 - No closed mains box any more: the PSU sits open on pads in the right shell, held by 2 cable ties; an optional clip-on cover (P11) goes over its 230 V terminals.
 - IEC inlet screwed into a 3 mm panel at the back of the right shell (2x M3x12 + nuts).

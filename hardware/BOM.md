@@ -24,7 +24,7 @@ Status: **DECIDED** = chosen, **CANDIDATE** = proposed, not final, **OPEN** = no
 | -B1 | Hi-Link LD2410C 24 GHz mmWave presence radar | Hestore prod_10046482 | 1 | 2,527 Ft | DECIDED |
 | -B2 | GY-302 (BH1750) ambient light sensor, I2C | Hestore 100.479.98 | 1 | 809 Ft | DECIDED |
 | -B3 | INMP441-M I2S MEMS microphone | Hestore 100.431.82 | 1 | 2,473 Ft | DECIDED |
-| -B5, -Q2, -R3, -R4 | *Optional:* passive piezo buzzer SFN-1207PA5.0 + BC337-40 NPN + 2x 1 kΩ (owned), on GPIO14 | Hestore 100.423.84 / 100.207.96 | 1 / 1 / 2 | 198 + 58 Ft | CANDIDATE, pending Tamás OK (not in total) |
+| -B5, -Q2, -R3, -R4 | Passive piezo buzzer SFN-1207PA5.0 + BC337-40 NPN + 2x 1 kΩ (owned), on GPIO14; holder on the left shell (P01) | Hestore 100.423.84 / 100.207.96 | 1 / 1 / 2 | 198 + 58 Ft | DECIDED (Tamás) |
 | -B4 | SHT40-M temperature + humidity, I2C 0x44 | Hestore 100.480.37 | 1 | 1,123 Ft | DECIDED sensor / CANDIDATE module |
 | -S1, -S2 | EC11B-RTM rotary encoder module with push button | Hestore 100.489.80 | 2 | 1,580 Ft | DECIDED |
 
@@ -49,4 +49,4 @@ Quantities match the v7 assembly guide and [BOM.xlsx](BOM.xlsx).
 
 Add 2-4 spare screws and nuts of each size. The PSU needs no screws: it sits on pads, held by 2 cable ties; the optional clip-on cover P11 goes over its 230 V terminals.
 
-**Total: about 42,090 Ft + shipping** (sum of the "To buy" rows in [BOM.xlsx](BOM.xlsx), loose Hestore screws instead of a kit). TavIR + Hestore; no DigiKey order while the level shifter is left out.
+**Total: about 42,340 Ft + shipping** (sum of the "To buy" rows in [BOM.xlsx](BOM.xlsx), loose Hestore screws instead of a kit). TavIR + Hestore; no DigiKey order while the level shifter is left out.

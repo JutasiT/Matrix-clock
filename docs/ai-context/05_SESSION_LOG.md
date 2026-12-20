@@ -156,3 +156,8 @@
 
 ## 2026-12-20 - Firmware v0.3.0 to GitHub (GitHub thread)
 - Firmware thread asked to sync v0.3.0 + simulator; schematic rev K and BOM had also changed. Opened PR 4. No API keys in code (BKK/Finnhub keys entered on the device).
+- Tamás approved the buzzer; cart, CAD and firmware threads told.
+
+## 2026-12-20 - Buzzer in CAD (enclosure thread)
+- Added the approved piezo to the left end wall; overhang + clash checks clean.
+- Buzzer location from CAD v7.1 added to schematic device list.

@@ -75,7 +75,7 @@ struct Settings {
 
   // public transport (BKK FUTAR API, free key from opendata.bkk.hu)
   String  bkkKey;
-  String  bkkStop   = "BKK_F01878";   // M3 Pottyos utca, platform towards Ujpest-Kozpont (ASSUMPTION, see README)
+  String  bkkStop   = "BKK_F01878";   // M3 Pottyos utca towards Ujpest-kozpont (verified in BKK GTFS 2026-12-19)
   String  bkkFilter = "jpest";        // only departures whose headsign contains this ("" = all)
   String  bkkLabel  = "M3";
 

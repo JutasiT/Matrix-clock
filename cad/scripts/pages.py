@@ -148,6 +148,7 @@ items = [("ESP32-S3-Zero on 2 rails,\nend lip + corner hooks, USB-C faces left,\
          ("Encoder L (pages)\nnut on top wall, cap on top", (60, 60, 175)),
          ("Encoder R (brightness)\nnut on top wall, cap on top", (432, 60, 175)),
          ("SHT40-M\nslides into the sealed vent pocket\nin the left end wall", (6, 90, 28)),
+         ("Piezo buzzer (12.5 mm)\nslides between rails, sound holes\nin the left end wall", (8, 60, 150)),
          ("LRS-50-5 PSU, open, on 2.5 mm pads\nbetween end rails, 2 cable ties", (381, 69, 20)),
          ("IEC inlet (fuse + switch) in the BACK\nwall, 2x M3x12 + nuts through its flange", (463, 110, 24)),
          ("Backplate screws\n2 per plate, M3x16 into nut\non the plate's front face", (136, B + 10, 181))]

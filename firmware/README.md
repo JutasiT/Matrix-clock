@@ -55,7 +55,7 @@ Knob 1 **turn** = choose app: CLOCK, WEATHER, INDOOR, TIMER, STOPWATCH, MUSIC, M
 
 - **Timer**: MM:SS (H:MM:SS above an hour) with a progress bar of the time left (green -> yellow -> red, blinks the last 10 s). Ends with a sticky "TIME UP" alert and the buzzer alarm; any knob touch silences it.
 - **Stopwatch**: MM:SS.t (H:MM:SS after an hour), a dot sweeping once per second, lap number; a lap shows its split in blue for 2.5 s.
-- **Metro**: next 3 departures from the BKK FUTAR API (needs a free key from https://opendata.bkk.hu). Default stop `BKK_F01878` = M3 Pöttyös utca, platform towards Újpest-Központ, and only headsigns containing "jpest" are shown (ASSUMPTION: stop ID from the BudapestMetroDisplay project's M3 list, github.com/denes44/BudapestMetroDisplay; check on first run: the screen shows the headsign). Minutes in big digits, green dot = real-time prediction. Refresh every 30 s. Any other stop works: stop IDs are on go.bkk.hu.
+- **Metro**: next 3 departures from the BKK FUTAR API (needs a free key from https://opendata.bkk.hu). Default stop `BKK_F01878` = M3 Pöttyös utca, platform towards Újpest-Központ, and only headsigns containing "jpest" are shown (checked 2026-12-20 against the BKK GTFS feed of 2026-12-19: stop F01878 trips run to "Újpest-központ", F01879 to Kőbánya-Kispest). Minutes in big digits, green dot = real-time prediction. Refresh every 30 s. Any other stop works: stop IDs are on go.bkk.hu.
 - **Stocks**: Finnhub quote API (free key from https://finnhub.io, 60 calls/min). Symbols under Settings > Stocks (default AAPL, MSFT, NVDA, SPY). Price, change %, and a sparkline of the clock's own samples (every 10 min) with the previous close dotted. Quotes every 5 min. Free tier covers US stocks; others may return nothing (CANDIDATE: verify for Budapest symbols like OTP).
 - **Air**: open-meteo air quality, European AQI (EEA bands good .. extremely poor) + PM2.5, every 30 min, no key.
 - **Countdown**: days to a yearly date (Settings > Countdown, default XMAS 12-24); HH:MM:SS on the last day, "TODAY!" on the day.
@@ -66,7 +66,7 @@ In movie/night mode the first touch only "peeks": the app shows for 15 s at the 
 App, face, theme and views are remembered after a restart.
 
 ## Buzzer (optional, v0.3)
-Passive piezo SFN-1207PA5.0 switched by a BC337-40 from GPIO14 (schematic rev K, optional, CANDIDATE until Tamás confirms). Sounds: timer alarm (repeats up to 1 min), start/stop/lap beeps, optional knob clicks. Settings > Sound: on/off, volume (duty cycle), knob clicks. Without the part fitted nothing changes.
+Passive piezo SFN-1207PA5.0 switched by a BC337-40 from GPIO14 (schematic rev K, DECIDED: Tamás approved 2026-12-20). Sounds: timer alarm (repeats up to 1 min), start/stop/lap beeps, optional knob clicks. Settings > Sound: on/off, volume (duty cycle), knob clicks. Without the part fitted nothing changes.
 
 ## Modes (automatic unless forced from knob or web page)
 - **Away**: nobody seen for 10 min (radar) -> off. Missed alerts replay when you come back.

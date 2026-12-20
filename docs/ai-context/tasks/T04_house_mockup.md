@@ -45,6 +45,9 @@
 ## v7 (2026-12-20)
 - Support-free shells (print on the back), open PSU + ties, optional terminal cover, inlet panel at the back, covers on the back edge, radar holder from Hi-Link STEP. Picture assembly guide (guide.py). D33e-D35e, A11.
 
+## v7.1 (2026-12-20)
+- Buzzer rails + sound holes in the left end wall (D36e).
+
 ## Open
 - Verify A05 dims with real parts; X09 PSU-inlet clearance; X10 chimney colour.
 - Test prints: diffuser coupon (O02), radar through roof slope (A04).

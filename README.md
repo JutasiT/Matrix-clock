@@ -14,7 +14,7 @@ A home clock built from three 16x16 WS2812B LED matrices (48x16 pixels) and an E
 - **Weather** from [open-meteo.com](https://open-meteo.com) (no API key): now, next 12 hours, forecast, "rain soon" alert.
 - **Indoor climate** (SHT40): temperature + humidity with a 12 h graph.
 - **More apps**: timer with progress bar, stopwatch, music visualizer (FFT of the microphone), Budapest metro departures (BKK), stock quotes (Finnhub), air quality, countdown, Game of Life. Metro and stocks need your own free API key, entered on the clock's web page.
-- **Optional buzzer** for the timer alarm and beeps.
+- **Buzzer** for the timer alarm and beeps.
 - **Two knobs on top**: knob 1 picks the app, knob 2 controls it (press, hold and turn shortcuts for movie, night and brightness).
 - **Smart modes**: away (radar sees nobody: display off), movie (dark room: dim, still clock), night (dim red), auto brightness from the light sensor.
 - **Event animations** when someone arrives or the light switches on/off.
@@ -48,9 +48,9 @@ A home clock built from three 16x16 WS2812B LED matrices (48x16 pixels) and an E
 | Temp / humidity | SHT40 module (sealed pocket in the left end wall, away from the PSU) |
 | Microphone | INMP441 I2S |
 | Controls | 2x EC11 rotary encoder with push button |
-| Sound (optional) | passive piezo buzzer + BC337 NPN |
+| Sound | passive piezo buzzer + BC337 NPN (holder in the left end) |
 
-Estimated cost in Hungary: about **42,090 Ft** plus shipping (exact figure in the BOM spreadsheet). Full list with shops and part codes: [hardware/BOM.md](hardware/BOM.md).
+Estimated cost in Hungary: about **42,340 Ft** plus shipping (exact figure in the BOM spreadsheet). Full list with shops and part codes: [hardware/BOM.md](hardware/BOM.md).
 
 ## Wiring
 One 5 V supply feeds all three panels (each gets its own power wires) and the ESP32. GPIO1 drives the LED data through a 330 Ω resistor into panel 1 (a bypass link -X2 sits where the optional Pixel Shifter level shifter can be fitted later); panels are chained left to right. A 1000 µF capacitor sits at the panel power distribution point.
@@ -60,7 +60,7 @@ One 5 V supply feeds all three panels (each gets its own power wires) and the ES
 | 1 | LED data | 4 / 5 / 6 | Mic SCK / WS / SD |
 | 2 / 3 | I2C SDA / SCL | 8 / 9 / 10 | Knob 1 A / B / press |
 | 44 / 43 | Radar UART RX / TX | 11 / 12 / 13 | Knob 2 A / B / press |
-| 7 | Radar OUT | 14 | Buzzer (optional) |
+| 7 | Radar OUT | 14 | Buzzer |
 
 Full schematic (4 sheets): [hardware/schematic/schematic_MC-EL-001_revK.pdf](hardware/schematic/schematic_MC-EL-001_revK.pdf).
 
