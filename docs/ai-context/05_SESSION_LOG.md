@@ -1,0 +1,86 @@
+# 05 Session log
+
+## 2026-12-20 - Concept talk-through (thread "Shape the clock concept and features")
+- Tamás: side by side, unsure about 4 panels; wants to discuss parts, addons (mic, light sensor), look, functions, control and calm vs attention modes before firmware/CAD.
+- Proposed concept (see T01). Open questions sent: Home Assistant? where it stands? 3 vs 4 panels? look direction?
+
+## 2026-12-20 - Concept follow-up
+- Tamás: no Home Assistant; clock stands under the TV; wants crisp square pixels with thin printed diffuser; picked candidate panel (AliExpress 1005007218748810).
+- Parts sourcing with Hungarian VAT/import costs moved to a separate thread.
+- Proposed movie-mode triggers without HA and IR remote control idea.
+
+## 2026-12-20 - Parts shopping list (thread "Find clock parts with Hungarian import costs")
+- Tamás: no Home Assistant, under the TV, wants printed grid diffuser; sent AliExpress matrix link (8,988 Ft).
+- Compared shops: TavIR 16x16 matrix 5,950 Ft gross beats AliExpress; rest from Hestore. Total ~34,800 Ft + shipping.
+- Documented 2026 import rules (EUR 3 duty, EUR 2 fee, Posta fees). Nothing bought.
+
+## 2026-12-20 - Wiring diagram
+- Made concept connection diagram (3 panels, ESP32, 5 V PSU, cap, level shifter, resistor, power injection, optional add-ons). GPIOs, PSU size, fuse rating left OPEN.
+- Later: Tamás already has an ESP32 and a level shifter (AliExpress links, pages not readable). Asked for model names; warned BSS138 shifters are too slow for WS2812B.
+
+## 2026-12-20 - Diagram/BOM sync
+- Tamás rule: always keep circuit diagram and BOM up to date. Synced both; fixed task ID clash.
+- Tamás chose add-ons: presence, light, 2 knobs, mic, integrated PSU. BOM and diagram updated. Mockup is drawn in a separate thread.
+- Tamás unsure about own shifter: keep SN74AHCT125N on the order.
+
+## 2026-12-20 - Fill shop carts (thread "Fill shop carts with clock parts")
+- Tamás asked to put BOM items in TavIR + Hestore carts. Blocked: Chrome extension and built-in browser not reachable; asked Tamás to open one. TavIR T39971 still 5,950 Ft, 19 in stock.
+- Mockup thread flagged fuse, mains cord, knob caps missing: added as OPEN rows to T02.
+
+## 2026-12-20 - House mockup (thread "Design the house clock mockup")
+- Tamás asked for a mockup with presence sensor, light sensor, 2 rotary knobs, integrated PSU and mic.
+- Made Design canvas https://claude.ai/artifact/7iY6cME2FAYAjNMjACjADv (T04). Checked BOM/diagram: already in sync (2x EC11, AC-01 inlet, fuse/cord/caps OPEN rows added by cart thread).
+- Raised: total height ~305 mm vs gap under TV (O05); light window should face the room, not the TV.
+
+## 2026-12-20 - Finished schematic
+- Tamás asked for a finalized drawing with borders and device tags. Made 4-sheet schematic rev A (status CANDIDATE, not checked). Knobs on top, no external USB (house thread).
+
+## 2026-12-20 - House v2 CAD (thread "Design the house clock mockup")
+- Tamás: v1 not ideal; no external USB, front only display, knobs on top; wants assembly drawing + STEP/STL; then a realistic image; has K1C, PETG in black/white/red/blue/orange.
+- Built CadQuery model (cad/v2/model.py), exported STEP/STL, assembly drawing, renders. Height now ~270 mm (was 305).
+- Fasteners sent to BOM thread. Open: real-part dims (A05, X09), radar/diffuser test prints, TV clearance (O05).
+
+## 2026-12-20 - Temp + humidity sensor
+- Tamás asked for temp/humidity. Chose SHT40-M on I2C, placed in a vented side pod away from PSU/LED heat. Schematic rev B, BOM updated. House + firmware threads informed by coordinator.
+- Tamás added a temp + humidity sensor (BOM/schematic by concept thread). CAD: sealed vented pocket in left end wall, model re-exported.
+- Concept thread chose SHT40-M (-B4). Pocket deepened to fit header + plug; size check on real module still open.
+
+## 2026-12-20 - ESP32 model
+- Tamás has ESP32-C3 SuperMini. Remapped GPIOs (rev C). Asked whether to keep it (no spare pins) or buy a bigger ESP32.
+- Tamás: no house roof. Made v3 with a flat top cap + front chamfer. Tamás gave ESP32 link (prod_10048018), not readable here: asked for name/size.
+- ESP32 identified (by concept thread) as ESP32-C3 SuperMini; added clip cradle to CAD.
+
+## 2026-12-20 - Pin name check
+- Tamás flagged knob pins S1/S2. Checked all component docs; rev D. Hestore product photos blocked from this environment, so module silkscreens for SHT40-M, INMP441-M and EC11 power pin remain to confirm.
+
+## 2026-12-20 - Firmware (thread "Build the clock firmware from proven examples")
+- Tamás asked to start the software and check existing projects first. Compared AWTRIX 3/NG, PixelIt, WLED, mkgeiger, Resinchem: recommend custom firmware borrowing their ideas.
+- Wrote v0.1 (firmware/), added indoor T/H page (SHT40) on Tamás's request, switched pins to ESP32-C3 SuperMini per schematic rev C. Compiles clean; not run on hardware. Asked: language, mic use, extra pages.
+
+## 2026-12-20 - Placement sync with house v4
+- House thread moved -B1, -B2, -K1. Schematic location notes and device list updated (rev D, no wiring change).
+- Tamás: no bevel, radar behind screen or in a small top bezel, light sensor up, one white smooth front with inner grid, shell top/sides/bottom one piece, not orange, orange knob caps, rounded corners; OK to superglue bigger pieces. Made CAD v4.
+
+## 2026-12-20 - Firmware v0.2 (same thread)
+- Tamás: wants seconds on the clock, knob 1 = mode/app, knob 2 = app control, less old-school indoor screen, more pixels (lit backgrounds, dark digits), LAN website with more control, OTA.
+- Built v0.2 accordingly; compiles for C3; previews rendered. Open: language, extra info pages, default app.
+
+## 2026-12-20 - Enclosure v5 (enclosure thread)
+- Tamás: columns on the back covers would be wobbly; mount backplates to the shell; wants more drawing pages showing where each component mounts.
+- Done: v5 CAD + 5-page drawing; BOM hardware updated. Open: measure real parts (A05), O05 height vs TV.
+
+## 2026-12-20 - Fasteners + ready-made level shifter
+- Tamás: owns small R/C, no metric screws, wants a pre-assembled level shifter. Priced v5 fasteners at Hestore; chose Adafruit Pixel Shifter; schematic rev E; told CAD thread.
+- Tamás asked for a detailed screen (h:m:s, day of month, week number, temp, sunrise, sunset): added as clock face 7 DETAIL.
+
+## 2026-12-20 - ESP32-S3
+- Tamás switched to S3. Picked Waveshare ESP32-S3-Zero (15 edge GPIOs + pads). Schematic rev F, BOM, firmware and CAD threads told.
+
+## 2026-12-20 - Enclosure v5.2 (enclosure thread)
+- Requests from the schematic thread (rev E/F): Pixel Shifter spot, insert size, PSU screws, ESP32-S3-Zero holder. Done; clash check clean.
+
+## 2026-12-20 - CAD v5.2
+- Enclosure thread: ESP32-S3-Zero holder done (CAD v5.2), C3 cradle removed. No schematic/BOM change needed.
+
+## 2026-12-20 - Firmware v0.2.1 (firmware thread)
+- S3 port done, random event animations added at Tamás's request, level-shifter question answered (keep it). Open: language, name days, power-on app.

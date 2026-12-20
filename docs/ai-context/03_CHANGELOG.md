@@ -1,0 +1,94 @@
+# 03 Changelog
+
+## 2026-12-20 (14)
+- BOM: 2x M3x6 DBKNY for PSU (CAD v5.1), foam tape for Pixel Shifter. Total ~43,480 Ft. X13 closed.
+
+## 2026-12-20 (13)
+- Switched to ESP32-S3: Waveshare ESP32-S3-Zero added to BOM (+3,062 Ft, total ~43,350 Ft). Schematic rev F (remap, radar fully wired, -R2 removed). D25-D27.
+
+## 2026-12-20 (12)
+- BOM: fasteners priced at Hestore (+4,747 Ft), R1/R2 owned, -C2 removed, level shifter -> Adafruit Pixel Shifter (DigiKey 1,929 Ft). Total ~40,290 Ft + shipping. Schematic rev E. D23, D24, A08, X13.
+
+## 2026-12-20 (11)
+- CAD v4 (cad/v4, zip cad/matrix_clock_v4_cad.zip): white one-face front, black rounded shell, orange knob caps, radar strip, light sensor up. Drawing v4 + renders, canvas updated. Wiring diagram labels for radar + light sensor. Hardware change sent to BOM thread, placement notes to concept thread. D24-D26, A08.
+
+## 2026-12-20 (11)
+- Schematic rev D placement notes per house v4: -B1 front strip above LEDs behind 0.8 mm skin, -B2 top window plug, -K1 middle backplate, -B4 left end wall pocket. No connection changes.
+
+## 2026-12-20 (10)
+- Schematic rev D: pin names per docs (knob S1/S2/KEY, LD2410C pin numbers, GY-302 VIN, INMP441 VDD). GPIO map unchanged. A05 updated, X11, X12.
+
+## 2026-12-20 (10)
+- CAD v3: ESP32-C3 SuperMini clip cradle on middle backplate; drawing B4 + flash warning; zip re-made. D23, A07, O06 closed.
+
+## 2026-12-20 (9)
+- CAD v3 (no roof): cad/v3 (STEP/STL, assembly_drawing_v3.pdf, renders), zip cad/matrix_clock_v3_cad.zip; v2 STEP/STL + v2 zip removed (v2 drawing/renders kept in cad/v2). Canvas top board now v3. Wiring diagram: light sensor label "behind top-front window". D22, O06.
+
+## 2026-12-20 (9)
+- ESP32 = ESP32-C3 SuperMini. Schematic rev C: GPIO remap (13/13 used), -R2 10k pull-up, radar TX only. BOM: ESP32 row, -R2 row. D22, A07, O06, O04 closed, X09, X10.
+
+## 2026-12-20 (8)
+- T/H pocket deepened to 16 mm (cavity 43x32x16) for SHT40-M (-B4) with header; drawing B9 renamed; CAD re-exported. A06 updated.
+
+## 2026-12-20 (8)
+- -B4 SHT40 location aligned with house CAD (sealed slotted pocket, low back of left end wall): schematic sheets 3-4, BOM row, D21.
+
+## 2026-12-20 (7)
+- CAD v2: vented temp/humidity pocket in left body (P01); STEP/STL, zip, drawing (left side view, B9) and renders re-exported. D21, A06.
+
+## 2026-12-20 (7)
+- Added -B4 SHT40-M temp/humidity sensor: BOM row (1,123 Ft, total ~34,250 Ft), schematic rev B (sheet 3, device list, GPIO21/22 shared). D20, D21, A06.
+
+## 2026-12-20 (6)
+- House v2 CAD (T04): CadQuery model, STEP + STL for 14 printed part types in cad/v2 (zip: cad/matrix_clock_v2_cad.zip), assembly drawing PDF/PNG, two realistic renders; mockup canvas got a v2 board. Added D18-D20, A05, X09-X10, O05 updated. Asked BOM owner thread to add fasteners/inserts/grommet; wiring unchanged.
+
+## 2026-12-20 (6)
+- Finished schematic MC-EL-001 rev A (artifact "Matrix clock schematic"). BOM: added 100 nF -C2 row and schematic tag map. T03 updated. D18, D19, A05.
+
+## 2026-12-20 (5)
+- New house mockup artifact (T04): front view, side section + back, example screens. Added D17, A04, O05, X08. No parts or wiring changed (BOM + diagram already had 2 knobs and fused IEC inlet).
+
+## 2026-12-20 (4)
+- Standing rule: keep diagram + BOM in sync. Renumbered wiring task T02 -> T03. Diagram labels updated to BOM parts; BOM got IR receiver + buzzer rows. Cross-check X05-X07. Diagram labels: LD2410C, GY-302 (BH1750), INMP441, EC11, 1000 uF 10 V.
+
+## 2026-12-20 (3)
+- Added concept wiring diagram: diagrams/wiring.html (artifact "Matrix clock wiring"). New task T02.
+
+## 2026-12-20 (2)
+- Recorded D07-D10, A02, O02: no HA, under TV, crisp grid + printed diffuser, movie-mode triggers.
+
+## 2026-12-20
+- Created ai-context folder with README, 00-05 and tasks/T01_concept.md.
+- Added tasks/T02_parts_shopping_list.md (prices, import rules). Updated 00, 01 (D07-D11, A02-A03, O02-O03, O01 closed), 02 (X01-X04), 05, README, T01.
+- T02: Tamás owns ESP32 + level shifter; ESP32 removed, total ~31,390 Ft. Added D12, D13, O04.
+- Wiring diagram artifact updated: owned ESP32, 74AHCT125 (no BSS138), LRS-50-5 supply size. Standing rule on diagram + BOM added to 00.
+- BOM (T02) + wiring diagram: 2 knobs, mic, integrated PSU with IEC inlet; IR/buzzer dropped. Total ~33,130 Ft. D14, D15.
+- SN74AHCT125N kept on order (D16). BOM + diagram status updated.
+
+## 2026-12-20 (5)
+- T02 current BOM: added OPEN rows for mains fuse, IEC C13 cord, knob caps (from house mockup thread). Encoders already qty 2, AC-01 inlet already listed. Cart filling blocked: no browser connected.
+
+## 2026-12-20 (6)
+- T02: house v2 hardware rows added (28 M3 inserts, M3x8/10/12 screws 16/12/12, 12 M3 nuts, 10 mm grommet); knob caps closed (printed); PETG owned. Source: cad/v2/assembly_drawing_v2.png.
+
+## 2026-12-20 (7) - firmware
+- New firmware v0.1 in firmware/ (README, sketch, screen preview, PC renderer). New task T05. D24, D25, A08, O07. Reference projects added to 04.
+- Pins follow schematic rev C/D (ESP32-C3 SuperMini). No parts or connections changed, so BOM and diagram untouched.
+
+## 2026-12-20 (7)
+- T02 hardware per house v4 (cad/v4/assembly_drawing_v4.pdf): 16 inserts, 16 M3x8, M3x10 dropped, 8 M3x12 + 8 nuts, CA glue for PETG added. Parts and wiring unchanged.
+
+## 2026-12-20 (8) - firmware v0.2
+- Apps on knob 1, app control on knob 2, 6 clock faces with seconds, sky/lit backgrounds, new indoor screen, timer app, music visualizer, full LAN control panel with OTA upload. D26, D27. T05, firmware/README.md, screens_preview_v0.2.png updated. No parts/connections changed.
+
+## 2026-12-20 (9) - enclosure v5
+- Back-cover columns removed; backplates screwed to the shell (D28). Multi-page assembly drawing (5 pages: overview, where everything mounts, middle section, top + ends, backplate mounting). CAD in cad/v5, zip cad/matrix_clock_v5_cad.zip. T02: +6 M3x16, nuts 8 -> 14. Wiring unchanged. Canvas board updated. X13 (duplicate IDs) logged.
+
+## 2026-12-20 (9) - firmware DETAIL face
+- New clock face DETAIL (time, week number, day, temp, sunrise/sunset) at Tamás's request. Weather fetch adds sunrise/sunset. T05, firmware README updated.
+
+## 2026-12-20 (10) - enclosure v5.2
+- Shifter fence, ESP32-S3-Zero holder (replaces C3 cradle), PSU pads + slotted floor holes (2x M3x6 ISO 7380, added to T02 by the BOM thread). Insert holes kept 4.0 mm for M3-INSERT-6. D29, A09. cad/v5 and zip regenerated; canvas updated. Wiring unchanged by CAD.
+
+## 2026-12-20 (11) - firmware v0.2.1
+- Ported to ESP32-S3-Zero (rev F pins), event animations (arrival, light on/off), web animation preview + setting. D30, D31, A10. T05, firmware README, event_animations.png. No parts/connections changed.
