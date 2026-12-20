@@ -4,13 +4,13 @@
 |---|---|
 | [BOM.md](BOM.md) | Parts list with schematic tags, shops and prices |
 | [BOM.xlsx](BOM.xlsx) | Same BOM as a spreadsheet tracker (generator in [bom-src/](bom-src/)) |
-| [schematic/schematic_MC-EL-001_revH.pdf](schematic/schematic_MC-EL-001_revH.pdf) | Build schematic MC-EL-001 rev H, 4 sheets (PDF) |
+| [schematic/schematic_MC-EL-001_revJ.pdf](schematic/schematic_MC-EL-001_revJ.pdf) | Build schematic MC-EL-001 rev J, 4 sheets (PDF) |
 | [schematic/schematic_sheet1.png](schematic/schematic_sheet1.png) ... `sheet4.png` | Same sheets as images |
 | [schematic/schematic.html](schematic/schematic.html) | Interactive source page (open in a browser) |
 | [schematic/schematic_generator.py](schematic/schematic_generator.py) | Python script that generates `schematic.html` |
 | [wiring-concept/wiring_concept.html](wiring-concept/wiring_concept.html) | Early concept sketch, **superseded** by the schematic, kept for history |
 
-## Schematic sheets (rev H)
+## Schematic sheets (rev J)
 1. Power supply 230 V AC / 5 V DC: earthed IEC inlet with T1A fuse and switch, 3 m Schuko cord, LRS-50-5, 5 V fuse, bulk capacitor, power injection to each panel.
 2. Controller and LED data chain: ESP32-S3-Zero GPIO1 -> bypass link -X2 (or the optional Pixel Shifter -K2) -> 330 Ω -> panel 1 -> 2 -> 3.
 3. Sensors and control knobs: LD2410C, BH1750, INMP441, SHT40, two EC11 knobs.

@@ -42,6 +42,9 @@
 ## v6 (2026-12-20)
 - Open-frame backplates, bottom vents, PSU on pads + lid ribs, mains box vents (floor in, back wall out, lid closed). STEP assembly named/coloured + GLB. Drawing 6 pages (p6 bottom + cooling). D30-D32, A10.
 
+## v7 (2026-12-20)
+- Support-free shells (print on the back), open PSU + ties, optional terminal cover, inlet panel at the back, covers on the back edge, radar holder from Hi-Link STEP. Picture assembly guide (guide.py). D33e-D35e, A11.
+
 ## Open
 - Verify A05 dims with real parts; X09 PSU-inlet clearance; X10 chimney colour.
 - Test prints: diffuser coupon (O02), radar through roof slope (A04).

@@ -9,7 +9,7 @@ d.rectangle([20,20,SW-20,SH-20],outline="black",width=4)
 ex=Image.fromarray(np.load("/tmp/dv_exploded.npy")); J=json.load(open("/tmp/dv_exploded.json"))
 OX,OY=40,90; sh.paste(ex,(OX,OY))
 d.text((50,40),"EXPLODED VIEW (front left, above) - front pieces from the front, the rest from the back",font=f(30,True),fill="black")
-num={'shell_left':'1','shell_middle':'2','shell_right':'3','front_left':'4','front_middle':'5','front_right':'6','backplate':'7','backcover_left':'8','backcover_middle':'9','backcover_right':'10','mains_lid':'11','light_window':'12','knob':'13','LED panel':'B1'}
+num={'shell_left':'1','shell_middle':'2','shell_right':'3','front_left':'4','front_middle':'5','front_right':'6','backplate':'7','backcover_left':'8','backcover_middle':'9','backcover_right':'10','terminal_cover':'11','light_window':'12','knob':'13','LED panel':'B1'}
 cx,cy=850,575
 placed=[]
 for n,(px,py) in J['proj'].items():
@@ -44,7 +44,7 @@ def ortho(kind,x0,y0,scale,title,dims):
             for p in (p1,p2): d.line([p[0]+5,p[1],xx+10,p[1]],fill="black",width=1)
             d.text((xx+10,(p1[1]+p2[1])/2),txt,font=f(22),fill="black",anchor="lm")
 ortho("front",60,1370,0.62,"FRONT (one white face)",lambda E:[(E['xl'],E['xr'],"492",True,40),(E['zb'],E['zt'],"211",False,25)])
-ortho("side",1000,1370,0.62,"RIGHT (IEC inlet)",lambda E:[(E['yf'],E['yb'],"120",True,40),(E['zb'],E['zt'],"211",False,25)])
+ortho("side",1000,1370,0.62,"RIGHT (cover on the back edge)",lambda E:[(E['yf'],E['yb'],"123",True,40),(E['zb'],E['zt'],"211",False,25)])
 det=Image.fromarray(np.load("/tmp/dv_detail.npy")); a_=np.asarray(det); ys,xs=np.where(a_.min(axis=2)<250)
 det=det.crop((xs.min()-8,ys.min()-8,xs.max()+8,ys.max()+8)); det.thumbnail((360,420))
 sh.paste(det,(1380,1400)); d.text((1380,1355),"DETAIL: (5) from behind",font=f(26,True),fill="black")
@@ -53,17 +53,17 @@ d.text((1380,1400+det.height+8),"grid inside, radar rails on top",font=f(20),fil
 TX=1780; TY=60
 d.text((TX,TY),"PRINTED PARTS - PETG, all fit the K1C (220x220x250)",font=f(26,True),fill="black")
 rows=[("No","Part","Qty","Colour","Max size mm","Print"),
-("1","Shell left + SHT40 pocket","1","black","166x120x190","front down"),
-("2","Shell middle (mic, light)","1","black","160x120x190","front down"),
-("3","Shell right + mains box","1","black","166x120x190","front down, 4 walls"),
+("1","Shell left + SHT40 pocket","1","black","166x120x190","back down"),
+("2","Shell middle (mic, light)","1","black","160x120x190","back down"),
+("3","Shell right + PSU + inlet panel","1","black","166x120x190","back down"),
 ("4","Front left (skin+grid)","1","white","162x11x184","face down"),
 ("5","Front middle + radar strip","1","white","160x11x184","face down"),
 ("6","Front right","1","white","162x11x184","face down"),
 ("7","Backplate (no. 2: ESP32 holder)","3","black","160x7x184","flat"),
-("8","Back cover left","1","black","161x3x183","flat"),
-("9","Back cover middle","1","black","159x3x183","flat"),
-("10","Back cover right","1","black","161x3x142","flat"),
-("11","Mains lid","1","red","140x100x3","flat"),
+("8","Back cover left","1","black","166x3x190","flat"),
+("9","Back cover middle","1","black","160x3x190","flat"),
+("10","Back cover right","1","black","166x3x190","flat"),
+("11","Terminal cover (OPTIONAL)","1","red","38x86x16","open side down"),
 ("12","Light window plug","1","white","12x12x4","flange down"),
 ("13","Knob cap (EC11 D-shaft)","2","orange","30x30x18","top down")]
 cw=[60,330,55,100,190,250]; y=TY+50
@@ -76,8 +76,8 @@ for ri,r in enumerate(rows):
 y+=20
 d.text((TX,y),"BOUGHT PARTS (see BOM, T02)",font=f(26,True),fill="black"); y+=42
 bought=["B1  3x 16x16 WS2812B panel - between front (4-6) and backplate (7)",
-"B2  Mean Well LRS-50-5 - floor of mains box in (3), lid (11) on top",
-"B3  IEC C14 inlet, switch + fuse (AC-01) - snaps into right end wall",
+"B2  Mean Well LRS-50-5 - open on pads in (3), 2 cable ties",
+"B3  AC-01 inlet (C14, switch, fuse) - back wall of (3), 2x M3x12",
 "B4  ESP32-S3-Zero - holder on backplate 7/2, USB-C faces left",
 "B5  2x EC11 encoder - nut on the top of (1) and (3), cap (13) on it",
 "B6  LD2410C radar - rails in the top strip of (5), behind 0.8 mm skin",
@@ -88,24 +88,24 @@ bought=["B1  3x 16x16 WS2812B panel - between front (4-6) and backplate (7)",
 for b in bought: d.text((TX,y),b,font=f(20),fill="black"); y+=32
 y+=16
 d.text((TX,y),"HARDWARE",font=f(26,True),fill="black"); y+=42
-for b in ["16x M3 heat-set insert (own), hole 4.0 x 9 ASSUMPTION (covers 12, lid 4)","16x M3x8 screw (back covers 12, mains lid 4)","Superglue/CA for the shell and front seams",
-          "8x M3x12 screw + 8x M3 nut (shell joint ribs, align + hold)","6x M3x16 screw + 6x M3 nut (backplates to shell, page 5)","1x grommet 10 mm (5 V cable out of mains lid)"]:
+for b in ["11x M3 heat-set insert (own), hole 4.0 x 9 ASSUMPTION (back covers)","11x M3x8 screw (back covers)","Superglue/CA for the shell and front seams",
+          "10x M3x12 screw + 10x M3 nut (8 shell joint ribs, 2 IEC inlet flange)","6x M3x16 screw + 6x M3 nut (backplates to shell, page 5)","2x cable tie, max 4.8 mm wide (PSU hold-down)"]:
     d.text((TX,y),b,font=f(20),fill="black"); y+=32
 y+=16
 d.text((TX,y),"ASSEMBLY ORDER",font=f(26,True),fill="black"); y+=42
 for b in ["1  Bolt shells 1-2-3 at the ribs, then glue the seams.","2  Glue fronts 4-5-6 edge to edge, slide in from the back to the lip.",
-"3  Radar into (5); panels (B1) behind the front, then backplates (7).","4  PSU into its corner fences in (3), inlet, wire, lid (11) holds it. 230 V.",
+"3  Radar into (5); panels (B1) behind the front, then backplates (7).","4  PSU on its pads in (3), 2 cable ties; inlet into the back panel. 230 V.",
 "5  Fit encoders + caps, mic, light sensor + plug (12) in the top.","6  Wire everything to the ESP32 (holder on backplate 7/2).",
-"7  Backplates: 2x M3x16 each into the shell blocks. Covers 8-10 are lids.",
+"7  Backplates: 2x M3x16 each. Covers 8-10 screw onto the back edge.",
 "!  First USB flash: PSU OFF. Never USB and the 5 V rail at the same time."]:
     d.text((TX,y),b,font=f(20),fill="black"); y+=32
 # title block
 d.rectangle([1780,SH-250,SW-40,SH-40],outline="black",width=3)
-d.text((1800,SH-235),"Matrix clock - v6 assembly, page 1 of 6",font=f(34,True),fill="black")
-d.text((1800,SH-185),"Units mm. Model: cad/v6/model.py (CadQuery), STEP + STL in cad/v6.",font=f(20),fill="black")
-d.text((1800,SH-155),"ASSUMPTIONS: 10 mm LED pitch, LRS-50-5 99x82x30, IEC cutout 47.5x27.5,",font=f(20),fill="black")
+d.text((1800,SH-235),"Matrix clock - v7 assembly, page 1 of 6",font=f(34,True),fill="black")
+d.text((1800,SH-185),"Units mm. Model: cad/v7/model.py (CadQuery), STEP + STL in cad/v7.",font=f(20),fill="black")
+d.text((1800,SH-155),"ASSUMPTIONS: 10 mm LED pitch, LRS-50-5 99x82x30, IEC cutout 47.5x26.8 (flange holes 50?),",font=f(20),fill="black")
 d.text((1800,SH-127),"EC11 6 mm D-shaft, insert hole 4.0, ESP32-S3-Zero 23.5x18. Measure first.",font=f(20),fill="black")
 d.text((1800,SH-95),"Rounded corners R12. White front: colour-change to black after 0.8 mm = crisper.",font=f(20),fill="black")
-d.text((1800,SH-65),"Rev v6 - 2026-12-20 - concept drawing, not checked against real parts",font=f(20),fill="black")
-sh.save("/mnt/project-files/cad/v6/assembly_drawing_v6_p1.png")
+d.text((1800,SH-65),"Rev v7 - 2026-12-20 - concept drawing, not checked against real parts",font=f(20),fill="black")
+sh.save("/mnt/project-files/cad/v7/assembly_drawing_v7_p1.png")
 sh.resize((1400,990)).save("/tmp/prev.png")

@@ -6,7 +6,7 @@ F='Arial'
 wb=Workbook(); ws=wb.active; ws.title='BOM'
 H=['#','Tag','Part','Shop','Part code','Qty','Unit net (Ft)','Unit gross (Ft)','Line gross (Ft)','Buy status','Decision','Link','Notes','Updates (Tamás)']
 ws['A1']='Matrix clock - Bill of materials'; ws['A1'].font=Font(name=F,size=14,bold=True)
-ws['A2']='Schematic MC-EL-001 rev H · prices checked 2026-12-20 · Hungarian VAT'; ws['A2'].font=Font(name=F,size=10,italic=True)
+ws['A2']='Schematic MC-EL-001 rev J · prices checked 2026-12-20 · Hungarian VAT'; ws['A2'].font=Font(name=F,size=10,italic=True)
 ws['L2']='VAT rate'; ws['M2']=0.27; ws['M2'].number_format='0%'; ws['M2'].font=Font(name=F,color='0000FF'); ws['L2'].font=Font(name=F,bold=True)
 ws['M2'].comment=Comment('Hungarian VAT 27%. Hestore lists net prices; gross = net x (1+VAT).','Claude')
 HR=4
@@ -26,16 +26,22 @@ rows=[
 ('-B3','INMP441-M I2S microphone','Hestore','100.431.82',1,None,2473,'To buy','DECIDED','','-S variant (pins soldered) 100.528.07, 2,814 Ft'),
 ('-S1, -S2','EC11B-RTM rotary encoder module','Hestore','100.489.80',2,622,None,'To buy','DECIDED','',''),
 ('-B4','SHT40-M temperature + humidity module','Hestore','100.480.37',1,884,None,'To buy','DECIDED','','Pocket in left end wall'),
-('','Screw kit NINDEJIN 1060 pcs M2-M5 socket cap ("Socket 1060pcs")','AliExpress','4000039275203',1,None,7510.62,'To buy','CANDIDATE','https://www.aliexpress.com/item/4000039275203.html','Price incl. VAT, free shipping; check pieces per size on lid'),
+('','M3x8 socket cap screw "M 3 x 8 HBKNY" (back covers, CAD v7)','Hestore','100.351.71',11,21.00,None,'To buy','CANDIDATE','','Cheapest option (added to Hestore order, no extra shipping). Cart price 2026-12-20'),
+('','M3x12 socket cap screw "M 3 x 12 HBKNY" (8 joint ribs + 2 AC-01 flange)','Hestore','100.351.41',10,56.96,None,'To buy','CANDIDATE','',''),
+('','M3x16 socket cap screw "M 3 x 16 HBKNY" (backplates)','Hestore','100.351.42',6,51.19,None,'To buy','CANDIDATE','',''),
+('','M3 hex nut "M 3 HTL" galvanized','Hestore','100.231.19',16,10.14,None,'To buy','CANDIDATE','','Consider 2-4 spares of each'),
+('','Alt.: screw kit M2-M5 1500 pcs, socket cap 8/12/16/20 mm, nuts, washers, keys','Allegro (ships from PL)','offer 19077292053',1,None,6440,'Alternative','CANDIDATE','https://allegro.hu/termek/1500-darabos-imbuszcsavar-keszlet-m2-m3-m4-m5-alatetekkel-es-imbuszkulcsokkal-ee0e0235-8c5e-412d-b4b7-c9ea0bbf731c','Not chosen: 5,650 Ft + 790 Ft shipping, ~8 days. Set to To buy if you want a kit'),
+('','Alt.: NINDEJIN 1060 pcs M2-M5 socket cap kit','AliExpress','4000039275203',1,None,7510.62,'Alternative','CANDIDATE','https://www.aliexpress.com/item/4000039275203.html','Not chosen: incl. VAT, free shipping, Jan 04-12'),
 ('-K2','Adafruit Pixel Shifter #6066 level shifter','DigiKey HU','Adafruit 6066',1,1518.71,None,'Optional - later','DECIDED','https://www.digikey.hu/en/products/detail/adafruit-industries-llc/6066/25660597','Fit only if panels flicker; remove -X2 first'),
 ('-X2','Data bypass link (wire or 2-pin jumper)','-','',1,None,None,'Owned','CANDIDATE','',''),
 ('-R1','330 Ω resistor','-','',1,None,None,'Owned','DECIDED','',''),
-('','M3 heat-set inserts','-','',16,None,None,'Owned','DECIDED','','Size OPEN: tell me OD x length'),
+('','M3 heat-set inserts','-','',11,None,None,'Owned','DECIDED','','Size OPEN: tell me OD x length'),
 ('','PETG filament (black, white, orange, red)','-','',1,None,None,'Owned','DECIDED','',''),
 ('-F2','5 V fuse + holder','not chosen','',1,None,None,'Not priced','OPEN','','Rating OPEN'),
 ('','Wires, earth lug, connectors','not chosen','',1,None,None,'Not priced','OPEN','',''),
 ('','Double-sided foam tape ~1 mm (shifter mount)','not chosen','',1,None,None,'Not priced','CANDIDATE','',''),
-('','Cable grommet 10 mm','not chosen','',1,None,None,'Not priced','CANDIDATE','',''),
+('','Cable tie, max 4.8 mm wide, ≥150 mm (holds PSU)','not chosen','',2,None,None,'Not priced','CANDIDATE','','CAD v7'),
+('','Cable grommet 10 mm','not chosen','',1,None,None,'Removed','DECIDED','','Not needed in CAD v7 (open PSU)'),
 ('','CA superglue for PETG','not chosen','',1,None,None,'Not priced','CANDIDATE','',''),
 ('','M3x6 DBKNY (PSU screws)','Hestore','100.361.37',2,51.37,None,'Removed','DECIDED','','CAD v6 holds PSU without screws'),
 ]
@@ -55,7 +61,7 @@ for n,row in enumerate(rows,1):
     if link: ws.cell(r,12).hyperlink=link; ws.cell(r,12).font=Font(name=F,size=10,color='0563C1',underline='single')
     ws.cell(r,14).fill=PatternFill('solid',fgColor='FFF2CC')
 last=r
-dv1=DataValidation(type='list',formula1='"To buy,Owned,Optional - later,Not priced,Removed,Ordered,Received"',allow_blank=True)
+dv1=DataValidation(type='list',formula1='"To buy,Owned,Optional - later,Not priced,Removed,Ordered,Received,Alternative"',allow_blank=True)
 dv2=DataValidation(type='list',formula1='"DECIDED,CANDIDATE,ASSUMPTION,OPEN"',allow_blank=True)
 ws.add_data_validation(dv1); ws.add_data_validation(dv2)
 dv1.add(f'J{HR+1}:J{last+20}'); dv2.add(f'K{HR+1}:K{last+20}')
@@ -64,12 +70,12 @@ def lab(rr,text,formula):
     ws.cell(rr,8,text).font=Font(name=F,bold=True,size=10); c=ws.cell(rr,9,formula); c.font=Font(name=F,bold=True,size=10); c.number_format='#,##0" Ft"'
 lab(t,'To buy total',f'=SUMIFS(I{HR+1}:I{last},J{HR+1}:J{last},"To buy")+SUMIFS(I{HR+1}:I{last},J{HR+1}:J{last},"Ordered")+SUMIFS(I{HR+1}:I{last},J{HR+1}:J{last},"Received")')
 lab(t+1,'Optional later',f'=SUMIFS(I{HR+1}:I{last},J{HR+1}:J{last},"Optional - later")')
-ws.cell(t+2,8,'Plus shipping (TavIR, Hestore); AliExpress free').font=Font(name=F,italic=True,size=9)
+ws.cell(t+2,8,'Plus shipping (TavIR, Hestore); no extra shipping for loose screws').font=Font(name=F,italic=True,size=9)
 widths=[4,10,46,12,15,6,12,13,13,15,13,22,40,30]
 for i,w in enumerate(widths,1): ws.column_dimensions[chr(64+i)].width=w
 ws.freeze_panes=f'C{HR+1}'; ws.auto_filter.ref=f'A{HR}:N{last}'
 lg=wb.create_sheet('Legend')
-L=[('How to use',''),('Updates (Tamás)','Yellow column: your notes. Claude keeps it when updating the file.'),('Buy status','Dropdown: To buy, Owned, Optional - later, Not priced, Removed, Ordered, Received. Totals count To buy + Ordered + Received.'),('Decision','Dropdown: DECIDED / CANDIDATE / ASSUMPTION / OPEN.'),('Blue numbers','Inputs (price from shop page 2026-12-20, qty). Black = formulas.'),('Unit gross','Hestore lists net; gross = net x (1 + VAT rate in M2). TavIR / AliExpress prices are already gross.'),('Tags','IEC 81346-2 tags from schematic MC-EL-001 rev H: https://claude.ai/artifact/V4rzEFXm3hBkBjvKofwYk2'),('Source of truth','Kept in sync with ai-context/tasks/T02_parts_shopping_list.md.')]
+L=[('How to use',''),('Updates (Tamás)','Yellow column: your notes. Claude keeps it when updating the file.'),('Buy status','Dropdown: To buy, Owned, Optional - later, Not priced, Removed, Ordered, Received, Alternative (not chosen). Totals count To buy + Ordered + Received.'),('Decision','Dropdown: DECIDED / CANDIDATE / ASSUMPTION / OPEN.'),('Blue numbers','Inputs (price from shop page 2026-12-20, qty). Black = formulas.'),('Unit gross','Hestore lists net; gross = net x (1 + VAT rate in M2). TavIR / AliExpress prices are already gross.'),('Tags','IEC 81346-2 tags from schematic MC-EL-001 rev J: https://claude.ai/artifact/V4rzEFXm3hBkBjvKofwYk2'),('Source of truth','Kept in sync with ai-context/tasks/T02_parts_shopping_list.md.')]
 for i,(a,b) in enumerate(L,1):
     lg.cell(i,1,a).font=Font(name=F,bold=True); lg.cell(i,2,b).font=Font(name=F)
 lg.column_dimensions['A'].width=18; lg.column_dimensions['B'].width=110

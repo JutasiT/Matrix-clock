@@ -1,7 +1,7 @@
 # Bill of materials (BOM)
 
 Current build: 3x 16x16 WS2812B panels (48x16 px), Waveshare ESP32-S3-Zero, built-in Mean Well LRS-50-5 supply.
-Tags match schematic MC-EL-001 rev H ([schematic/](schematic/)). Prices are gross (incl. 27 % Hungarian VAT), checked 2026-12-20; nothing bought yet.
+Tags match schematic MC-EL-001 rev J ([schematic/](schematic/)). Prices are gross (incl. 27 % Hungarian VAT), checked 2026-12-20; nothing bought yet.
 Spreadsheet tracker with dropdowns: [BOM.xlsx](BOM.xlsx) (generator: [bom-src/make_bom.py](bom-src/make_bom.py)). Full working list with sources, alternatives and Hungarian import notes: [docs/ai-context/tasks/T02_parts_shopping_list.md](../docs/ai-context/tasks/T02_parts_shopping_list.md).
 
 Status: **DECIDED** = chosen, **CANDIDATE** = proposed, not final, **OPEN** = not chosen or not priced yet.
@@ -27,19 +27,25 @@ Status: **DECIDED** = chosen, **CANDIDATE** = proposed, not final, **OPEN** = no
 | -B4 | SHT40-M temperature + humidity, I2C 0x44 | Hestore 100.480.37 | 1 | 1,123 Ft | DECIDED sensor / CANDIDATE module |
 | -S1, -S2 | EC11B-RTM rotary encoder module with push button | Hestore 100.489.80 | 2 | 1,580 Ft | DECIDED |
 
-## Mechanical hardware
+## Mechanical hardware (enclosure v7)
 
-| Part | Shop / code | Qty | Price | Use |
+Quantities match the v7 assembly guide and [BOM.xlsx](BOM.xlsx).
+
+| Part | Shop / code | Qty (v7) | Use | Status |
 |---|---|---|---|---|
-| M3 heat-set inserts (M3 x 4.6 OD x 6 mm in the CAD) | owned | 16 | - | back covers + mains lid; set the CAD insert hole to your inserts |
-| Screw kit NINDEJIN "Socket 1060pcs" M2-M5 socket cap screws (12.9, black) | AliExpress 4000039275203 | 1 | 7,511 Ft | covers, lid, shell ribs (M3x12), backplates (M3x16) |
-| Loose M3 screws + nuts (fallback if the kit is not ordered): M3x8 x16, M3x12 x8, M3x16 x6, M3 nut x14 | Hestore 100.351.71 / .41 / .42 / 100.231.19 | - | ~1,576 Ft | same |
-| Double-sided foam tape ~1 mm | - | 1 | - | optional Pixel Shifter mount |
-| Cable grommet 10 mm | - | 1 | - | 5 V wires out of mains box |
-| CA superglue for PETG | - | 1 | - | shell + front seams |
-| PETG filament: black (shell), white (front), orange (knob caps) | owned | - | - | printed parts |
+| M3 heat-set inserts (M3 x 4.6 OD x 6 mm in the CAD) | owned | 11 | back covers; set the CAD insert hole to your inserts | DECIDED |
+| M3x8 socket cap screw (HBKNY) | Hestore 100.351.71 | 11 | back covers | CANDIDATE |
+| M3x12 socket cap screw (HBKNY) | Hestore 100.351.41 | 10 | shell joint ribs (8), IEC inlet (2) | CANDIDATE |
+| M3x16 socket cap screw (HBKNY) | Hestore 100.351.42 | 6 | backplates | CANDIDATE |
+| M3 hex nut, galvanized (HTL) | Hestore 100.231.19 | 16 | ribs (8), backplates (6), IEC inlet (2) | CANDIDATE |
+| Cable ties | - | 2 | hold the PSU on its pads | CANDIDATE |
+| Self-adhesive feet, at least 3 mm high | - | 4 | bottom corners, off the vent slots | CANDIDATE |
+| Alternative: M2-M5 socket cap screw kit (Allegro 1500 pcs, or NINDEJIN 1060 pcs on AliExpress 4000039275203) | - | 1 | instead of loose Hestore screws | not chosen |
+| Double-sided foam tape ~1 mm | - | 1 | optional Pixel Shifter mount | CANDIDATE |
+| CA superglue for PETG | - | 1 | shell + front seams | CANDIDATE |
+| PETG filament: black (shell), white (front), orange (knob caps) | owned | - | printed parts | DECIDED |
 | 5 V fuse, wire, earth lug, connectors | - | - | - | OPEN |
 
-The PSU needs no screws in v6: it sits on pads and is held down by ribs on the mains lid.
+Add 2-4 spare screws and nuts of each size. The PSU needs no screws: it sits on pads, held by 2 cable ties; the optional clip-on cover P11 goes over its 230 V terminals.
 
-**Total: about 49,300 Ft + shipping** (TavIR + Hestore + AliExpress screw kit; no DigiKey order while the level shifter is left out).
+**Total: about 42,090 Ft + shipping** (sum of the "To buy" rows in [BOM.xlsx](BOM.xlsx), loose Hestore screws instead of a kit). TavIR + Hestore; no DigiKey order while the level shifter is left out.

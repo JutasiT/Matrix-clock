@@ -140,3 +140,10 @@
 
 ## 2026-12-20 - Firmware simulator on the site (GitHub thread)
 - Firmware thread built a WebAssembly simulator; added to repo (firmware/web_simulator) and site (/simulator/) in PR 3.
+
+## 2026-12-20 - Enclosure v7 + guide (enclosure thread)
+- Tamás: inlet must be screwed and at the back; shells print on their back (no hanging columns/walls); sealed PSU not wanted (he assembles it himself); wants an IKEA/LEGO-style guide. All done. Open: measure AC-01 flange, PSU terminal end, inserts.
+- CAD v7 sync: BOM hardware counts, schematic rev J mains note.
+
+## 2026-12-20 - CAD v7 to GitHub (GitHub thread)
+- CAD thread delivered v7; schematic now rev J; BOM xlsx switched back to loose Hestore screws (v7 counts). All added to PR 3 with the simulator.

@@ -68,7 +68,7 @@ class Sh:
         x0,y0,x1,y1=1000,1010,IX1,IY1
         o.append(f'<rect x="{x0}" y="{y0}" width="{x1-x0}" height="{y1-y0}" class="tb"/>')
         cells=[(x0,y0,250,46,'Project','Matrix clock'),(x0+250,y0,390,46,'Sheet title',s.title),
-               (x0,y0+46,250,46,'Drawing no.','MC-EL-001'),(x0+250,y0+46,130,46,'Sheet',f'{s.no} / {total}'),(x0+380,y0+46,90,46,'Rev','H'),(x0+470,y0+46,170,46,'Date','2026-12-20'),
+               (x0,y0+46,250,46,'Drawing no.','MC-EL-001'),(x0+250,y0+46,130,46,'Sheet',f'{s.no} / {total}'),(x0+380,y0+46,90,46,'Rev','J'),(x0+470,y0+46,170,46,'Date','2026-12-20'),
                (x0,y0+92,250,46,'Drawn / checked','Claude / not checked'),(x0+250,y0+92,390,46,'Status','CANDIDATE, not released for build')]
         for x,y,w,h,k,v in cells:
             o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" class="tc"/>')
@@ -88,7 +88,7 @@ K1X=480; gp={} # gpio -> y on sheet2
 # ---------- SHEET 1 ----------
 s1=Sh(1,'Power supply 230 V AC / 5 V DC')
 s1.a('<rect x="80" y="110" width="720" height="560" class="zone"/>')
-s1.T(92,135,'230 V AC compartment: closed PETG/ASA box, own lid, strain relief (mains, keep separate from 5 V side)',13,cls='warn')
+s1.T(92,135,'230 V: open PSU at right end, optional terminal cover; power on only with back covers on',13,cls='warn')
 # incoming cord
 for y,n in ((300,'L'),(360,'N'),(420,'PE')):
     s1.L(100,y,190,y); s1.T(100,y-8,n,14,b=True)
@@ -246,10 +246,10 @@ for i,t in enumerate(notes3): s3.T(80,800+i*22,t,13 if i else 15,b=(i==0))
 # ---------- SHEET 4 ----------
 s4=Sh(4,'Device list and GPIO map')
 devs=[('-W1','Mains cord','Schuko–C13 3x1 mm² 3 m','AK-PC-06C','behind house','1'),
-('-X1','Mains inlet','AC-01 C14 inlet, switch + fuse holder','AC-01','mains compartment','1'),
+('-X1','Mains inlet','AC-01 C14 inlet, switch + fuse holder','AC-01','back panel, right shell','1'),
 ('-F1','Mains fuse','5x20 T1A glass','5x20 T 1A','in -X1','1'),
 ('-Q1','Mains switch','part of AC-01','AC-01','in -X1','1'),
-('-T1','AC/DC power supply','Mean Well LRS-50-5, 5 V 10 A','LRS-50-5','mains compartment','1'),
+('-T1','AC/DC power supply','Mean Well LRS-50-5, 5 V 10 A','LRS-50-5','right end, pads + 2 cable ties','1'),
 ('-F2','5 V fuse','rating + holder OPEN','5 V fuse row','5 V side','1'),
 ('-C1','Bulk capacitor','1000 µF 10 V low-ESR','1000 µF','5 V distribution','1'),
 ('-K1','Controller','Waveshare ESP32-S3-Zero','S3-Zero','middle backplate','2'),
@@ -322,7 +322,7 @@ svg text{{fill:#111}} svg .sub{{fill:#4a4f58}} svg .wn{{fill:#0b4f8a}} svg .warn
 .key{{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:0 0 16px}}.key i{{display:inline-block;width:26px;height:4px;vertical-align:middle;margin-right:6px}}
 </style></head><body><main>
 <h1>Matrix clock schematic</h1>
-<p>Rev H, 2026-12-20: level shifter -K2 optional (not fitted), -X2 bypass link added; space and wiring kept for fitting -K2 later. Rev G: mains cord and -F1 chosen, Class I earthing confirmed. Rev F: -K1 is now an ESP32-S3-Zero, GPIOs remapped, radar fully wired, -R2 removed. Rev E: -K2 is now a ready-made Adafruit Pixel Shifter board, -C2 removed. Rev D, locations per house v4 (pin names checked against component docs: knob S1/S2/KEY, radar pin numbers, VIN/VDD; GPIOs unchanged since rev C). Four sheets, matching the current parts list. Status is CANDIDATE: the fuse ratings and the module pinouts must be confirmed before building.</p>
+<p>Rev J, 2026-12-20: mains side per CAD v7 (open PSU, optional terminal cover, AC-01 in printed back panel); earth unchanged. Rev H: level shifter -K2 optional (not fitted), -X2 bypass link added; space and wiring kept for fitting -K2 later. Rev G: mains cord and -F1 chosen, Class I earthing confirmed. Rev F: -K1 is now an ESP32-S3-Zero, GPIOs remapped, radar fully wired, -R2 removed. Rev E: -K2 is now a ready-made Adafruit Pixel Shifter board, -C2 removed. Rev D, locations per house v4 (pin names checked against component docs: knob S1/S2/KEY, radar pin numbers, VIN/VDD; GPIOs unchanged since rev C). Four sheets, matching the current parts list. Status is CANDIDATE: the fuse ratings and the module pinouts must be confirmed before building.</p>
 <div class="key"><span><i style="background:#c1121f"></i>+5 V</span><span><i style="background:#d97706"></i>3V3</span><span><i style="background:#111"></i>0 V, signals, mains</span><span><i style="background:#0b4f8a"></i>wire numbers</span><span>Flags point to the sheet and zone where the wire continues, for example /2.C3.</span></div>
 <nav>{nav}</nav>
 {body}
