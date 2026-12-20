@@ -1,0 +1,13 @@
+This repository uses two licenses:
+
+1. Firmware and software (everything under firmware/, plus the Python
+   scripts in cad/scripts/ and hardware/schematic/schematic_generator.py):
+   MIT License, full text in LICENSE-MIT.
+
+2. Hardware design and documentation (CAD models, STEP/STL files, drawings,
+   renders, schematic and wiring diagrams, BOM, docs/ and the README):
+   Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0),
+   summary in LICENSE-CC-BY-SA-4.0.md,
+   full legal code at https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Copyright (c) 2026 JutasiT
