@@ -30,13 +30,13 @@ Status: **DECIDED** = chosen, **CANDIDATE** = proposed, not final, **OPEN** = no
 
 ## Mechanical hardware (enclosure v8)
 
-Quantities counted from the v8 assembly guide (each of the 3 display units: 2x M3x8 into front inserts, 2x M3x16 + nuts at the top, 2x M3x10 into inserts in the backplate feet; shells glued at the joint ribs). **The spreadsheet [BOM.xlsx](BOM.xlsx) still has the v7 counts and no M3x10 row until it is updated.**
+Quantities counted from the v8 assembly guide (each of the 3 display units: 2x M3x8 into front inserts, 2x M3x16 + nuts at the top, 2x M3x10 into inserts in the backplate feet; shells glued at the joint ribs). Same counts as [BOM.xlsx](BOM.xlsx).
 
 | Part | Shop / code | Qty (v8) | Use | Status |
 |---|---|---|---|---|
 | M3 heat-set inserts (M3 x 4.6 OD x 6 mm in the CAD) | owned | 23 | back covers (11), front top strips (6), backplate feet (6) | DECIDED |
 | M3x8 socket cap screw (HBKNY) | Hestore 100.351.71 | 17 | back covers (11), backplate to front (6) | CANDIDATE |
-| M3x10 socket cap screw | - | 6 | backplate feet, from below | CANDIDATE, not priced |
+| M3x10 socket cap screw (HBKNY) | Hestore 100.351.40 | 10 (6 needed; 10+ is cheaper) | backplate feet, from below | CANDIDATE |
 | M3x12 socket cap screw (HBKNY) | Hestore 100.351.41 | 2 | IEC inlet | CANDIDATE |
 | M3x16 socket cap screw (HBKNY) | Hestore 100.351.42 | 6 | display units, top, from the back | CANDIDATE |
 | M3 hex nut, galvanized (HTL) | Hestore 100.231.19 | 8 | display units top (6, glued in), IEC inlet (2) | CANDIDATE |
@@ -50,4 +50,4 @@ Quantities counted from the v8 assembly guide (each of the 3 display units: 2x M
 
 Add 2-4 spare screws and nuts of each size. The PSU needs no screws: it sits on pads, held by 2 cable ties; the optional clip-on cover P11 goes over its 230 V terminals.
 
-**Total: about 42,340 Ft + shipping** (sum of the "To buy" rows in [BOM.xlsx](BOM.xlsx), v7 screw counts; the v8 screw changes move it by less than 500 Ft). TavIR + Hestore; no DigiKey order while the level shifter is left out.
+**Total: about 42,090 Ft + shipping** (sum of the "To buy" rows in [BOM.xlsx](BOM.xlsx), loose Hestore screws). TavIR + Hestore; no DigiKey order while the level shifter is left out.

@@ -50,7 +50,7 @@ A home clock built from three 16x16 WS2812B LED matrices (48x16 pixels) and an E
 | Controls | 2x EC11 rotary encoder with push button |
 | Sound | passive piezo buzzer + BC337 NPN (holder in the left end) |
 
-Estimated cost in Hungary: about **42,340 Ft** plus shipping (exact figure in the BOM spreadsheet). Full list with shops and part codes: [hardware/BOM.md](hardware/BOM.md).
+Estimated cost in Hungary: about **42,090 Ft** plus shipping (exact figure in the BOM spreadsheet). Full list with shops and part codes: [hardware/BOM.md](hardware/BOM.md).
 
 ## Wiring
 One 5 V supply feeds all three panels (each gets its own power wires) and the ESP32. GPIO1 drives the LED data through a 330 Ω resistor into panel 1 (a bypass link -X2 sits where the optional Pixel Shifter level shifter can be fitted later); panels are chained left to right. A 1000 µF capacitor sits at the panel power distribution point.
