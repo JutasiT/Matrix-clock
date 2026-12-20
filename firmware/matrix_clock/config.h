@@ -4,7 +4,7 @@
 #pragma once
 #include <Arduino.h>
 
-#define FW_VERSION "0.2.1"
+#define FW_VERSION "0.3.0"
 #define HOSTNAME   "matrixclock"          // http://matrixclock.local
 
 // ---------------------------------------------------------------- display
@@ -44,6 +44,7 @@
 #define PIN_KNOB_R_A    11   // knob 2 S1/A: app control, hold = brightness
 #define PIN_KNOB_R_B    12   // knob 2 S2/B
 #define PIN_KNOB_R_SW   13   // knob 2 KEY
+#define PIN_BUZZER      14   // CANDIDATE (spare pad): passive buzzer via NPN; harmless if not fitted
 
 #elif CONFIG_IDF_TARGET_ESP32C3
 // ---- (previous board) ESP32-C3 SuperMini (Tamas's board, Hestore prod_10048018)
@@ -68,6 +69,7 @@
 #define PIN_KNOB_R_A     6   // knob 2 S1/A, "CLK" (wire 213): turn = brightness, press = dismiss, hold = timer
 #define PIN_KNOB_R_B     7   // knob 2 S2/B, "DT"  (wire 214)
 #define PIN_KNOB_R_SW   10   // knob 2 KEY, "SW"  (wire 215)
+#define PIN_BUZZER      -1   // no free GPIO on the C3
 
 #else
 // ---- classic ESP32-WROOM-32 (fallback if the board changes; schematic Rev A map)
@@ -87,6 +89,7 @@
 #define PIN_KNOB_R_A     4
 #define PIN_KNOB_R_B    13
 #define PIN_KNOB_R_SW   14
+#define PIN_BUZZER      15
 #endif
 // Knob modules are powered from 3V3 (their pull-ups must never see 5 V).
 
@@ -97,6 +100,7 @@
 #define HAVE_LIGHT  1
 #define HAVE_MIC    1
 #define HAVE_KNOBS  1
+#define HAVE_BUZZER 1    // optional passive buzzer on PIN_BUZZER (timer alarm, stopwatch, clicks)
 #define HAVE_CLIMATE 1   // indoor temp/humidity on I2C: SHT40 per schematic Rev C; SHT3x / AHT20 also auto-detected
 
 // ---------------------------------------------------------------- timing

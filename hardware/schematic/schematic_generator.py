@@ -68,7 +68,7 @@ class Sh:
         x0,y0,x1,y1=1000,1010,IX1,IY1
         o.append(f'<rect x="{x0}" y="{y0}" width="{x1-x0}" height="{y1-y0}" class="tb"/>')
         cells=[(x0,y0,250,46,'Project','Matrix clock'),(x0+250,y0,390,46,'Sheet title',s.title),
-               (x0,y0+46,250,46,'Drawing no.','MC-EL-001'),(x0+250,y0+46,130,46,'Sheet',f'{s.no} / {total}'),(x0+380,y0+46,90,46,'Rev','J'),(x0+470,y0+46,170,46,'Date','2026-12-20'),
+               (x0,y0+46,250,46,'Drawing no.','MC-EL-001'),(x0+250,y0+46,130,46,'Sheet',f'{s.no} / {total}'),(x0+380,y0+46,90,46,'Rev','K'),(x0+470,y0+46,170,46,'Date','2026-12-20'),
                (x0,y0+92,250,46,'Drawn / checked','Claude / not checked'),(x0+250,y0+92,390,46,'Status','CANDIDATE, not released for build')]
         for x,y,w,h,k,v in cells:
             o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" class="tc"/>')
@@ -152,7 +152,7 @@ s2.L(300,140,300,320,c='pw'); s2.dot(300,140); s2.T(300,340,'5V',12,'middle'); s
 s2.L(360,200,360,320); s2.dot(360,200); s2.T(360,340,'GND',12,'middle'); s2.wn(348,260,'202',rot=-90)
 s2.L(440,320,440,260); s2.T(440,340,'3V3',12,'middle'); s2.flag(440,260,'3V3',f'→ {zr(3,*S3_33)}')
 LEDG=1
-pins=[(1,'LED DATA','-X2 → -R1 (-K2 DAT if fitted)',None),(2,'I2C SDA','-B2, -B4','B2s'),(3,'I2C SCL','-B2, -B4','B2c'),
+pins=[(1,'LED DATA','-X2 → -R1',None),(2,'I2C SDA','-B2, -B4','B2s'),(3,'I2C SCL','-B2, -B4','B2c'),
       (44,'UART RX','-B1 Tx','B1t'),(43,'UART TX','-B1 Rx','B1r'),(7,'RADAR OUT','-B1','B1o'),
       (4,'I2S SCK','-B3','B3k'),(5,'I2S WS','-B3','B3w'),(6,'I2S SD','-B3','B3d'),
       (8,'KNOB1 S1 (A)','-S1','S1c'),(9,'KNOB1 S2 (B)','-S1','S1d'),(10,'KNOB1 KEY','-S1','S1s'),
@@ -200,7 +200,7 @@ s2.T(1500,590,'-P3 DOUT: not connected',12,'middle',cls='sub')
 s2.T(1140,600,f'Panel power: {zr(1,1000,620)}, {zr(1,1170,620)}, {zr(1,1340,620)}',12,cls='sub')
 notes2=['Notes',
 '1. -K1 Waveshare ESP32-S3-Zero: all 15 edge pins used (GPIO1–13, 43, 44).',
-'    Spare: front pads GPIO14, 15, 16; back pads GPIO17, 18, 38–42 (GPIO45 strapping: keep low).',
+'    GPIO14: optional buzzer (/3). Spare: pads GPIO15, 16; back pads GPIO17, 18, 38–42 (GPIO45 strapping: keep low).',
 '2. Not used: GPIO0 (BOOT), 19/20 (USB), 21 (onboard RGB LED), 26–37 (flash/PSRAM).',
 '3. 5V pad = USB VBUS, no diode: never plug USB in while -T1 is on (back-feeds the PC).',
 '    Flash with -T1 switched off, then update over Wi-Fi (OTA).',
@@ -242,6 +242,22 @@ notes3=['Notes',
 '5. -B4 SHT40 (I2C 0x44, Sensirion datasheet) shares the I2C bus with -B2. Sits in a pocket sealed from the warm inside air.',
 '6. Locations (house v4 enclosure, CANDIDATE):',]+[f'      {a}: {b}' for a,b in loc]
 for i,t in enumerate(notes3): s3.T(80,800+i*22,t,13 if i else 15,b=(i==0))
+# optional buzzer -B5 (rev K, pending Tamas OK)
+s3.a('<rect x="1010" y="745" width="625" height="235" class="bx dsh"/>')
+s3.T(1022,767,'OPTIONAL buzzer (CANDIDATE, pending OK): passive piezo, PWM tones',13,b=True)
+s3.flag(1100,800,'+5V',f'from {zr(1,*S1_5V)}',right=False); s3.L(1100,800,1330,800,1330,815,c='pw'); s3.dot(1270,800); s3.wn(1160,792,'330')
+s3.a('<rect x="1310" y="815" width="40" height="50" class="bx"/>'); s3.T(1330,846,'P',14,'middle',b=True)
+s3.T(1362,836,'-B5',15,b=True,cls='tag'); s3.T(1362,854,'SFN-1207PA5.0',12,cls='sub')
+s3.L(1270,800,1270,815,c='pw'); s3.a('<rect x="1261" y="815" width="18" height="50" class="bx"/>'); s3.L(1270,865,1270,880)
+s3.T(1252,836,'-R4',15,'end',b=True,cls='tag'); s3.T(1252,854,'1 kΩ (bleed)',12,'end',cls='sub')
+s3.L(1330,865,1330,895); s3.L(1270,880,1330,880); s3.dot(1330,880); s3.wn(1345,885,'331')
+s3.L(1315,895,1315,935); s3.L(1315,905,1330,895); s3.L(1315,925,1330,935,1330,950)
+s3.a('<polygon points="1330,935 1320,933 1326,926" class="fd"/>'); s3.gnd(1330,950)
+s3.T(1345,915,'-Q2',15,b=True,cls='tag'); s3.T(1345,933,'BC337-40 NPN',12,cls='sub')
+s3.L(1264,915,1315,915); s3.res(1240,915,'-R3','1 kΩ'); s3.L(1120,915,1216,915); s3.wn(1170,907,'332'); s3.wn(1290,907,'333')
+s3.flag(1120,915,'GPIO14','← -K1 pad',right=False)
+s3.T(1460,880,'No diode needed: piezo,',12,cls='sub'); s3.T(1460,898,'not magnetic. -R4 discharges',12,cls='sub'); s3.T(1460,916,'the piezo between pulses.',12,cls='sub')
+
 
 # ---------- SHEET 4 ----------
 s4=Sh(4,'Device list and GPIO map')
@@ -261,7 +277,8 @@ devs=[('-W1','Mains cord','Schuko–C13 3x1 mm² 3 m','AK-PC-06C','behind house'
 ('-B2','Light sensor','GY-302 (BH1750)','GY-302','top window plug','3'),
 ('-B3','Microphone','INMP441 module','INMP441-M','front plinth','3'),
 ('-S1, -S2','Rotary knobs','EC11B-RTM module ×2','EC11B-RTM ×2','top of house','3'),
-('-B4','Temp + humidity','SHT40-M module (Sensirion SHT40)','SHT40-M','left end wall pocket','3')]
+('-B4','Temp + humidity','SHT40-M module (Sensirion SHT40)','SHT40-M','left end wall pocket','3'),
+('-B5, -Q2','Buzzer (OPTIONAL)','SFN-1207PA5.0 piezo + BC337-40','buzzer rows','OPEN (CAD)','3')]
 cols=[('Tag',80),('Function',250),('Part',460),('BOM line',830),('Location',1010),('Sheet',1230)]
 y=110; s4.T(80,y-20,'Device list',20,b=True)
 for n,x in cols: s4.T(x,y,n,14,b=True)
@@ -270,7 +287,7 @@ for r in devs:
     y+=30
     for (n,x),v in zip(cols,r): s4.T(x,y,v,14,b=(n=='Tag'))
     s4.L(80,y+10,1300,y+10,c='thin')
-gy=y+80; s4.T(80,gy-20,'GPIO map (ESP32-S3-Zero edge pins; spares on pads 14–18, 38–42)',20,b=True)
+gy=y+80; s4.T(80,gy-20,'GPIO map (ESP32-S3-Zero edge pins; GPIO14 buzzer; spares 15–18, 38–42)',20,b=True)
 gc=[('GPIO',80),('Signal',170),('Connects to',400),('Wire',560)]
 half=(len(pins)+1)//2
 for k,off in ((0,0),(1,720)):
@@ -322,7 +339,7 @@ svg text{{fill:#111}} svg .sub{{fill:#4a4f58}} svg .wn{{fill:#0b4f8a}} svg .warn
 .key{{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:0 0 16px}}.key i{{display:inline-block;width:26px;height:4px;vertical-align:middle;margin-right:6px}}
 </style></head><body><main>
 <h1>Matrix clock schematic</h1>
-<p>Rev J, 2026-12-20: mains side per CAD v7 (open PSU, optional terminal cover, AC-01 in printed back panel); earth unchanged. Rev H: level shifter -K2 optional (not fitted), -X2 bypass link added; space and wiring kept for fitting -K2 later. Rev G: mains cord and -F1 chosen, Class I earthing confirmed. Rev F: -K1 is now an ESP32-S3-Zero, GPIOs remapped, radar fully wired, -R2 removed. Rev E: -K2 is now a ready-made Adafruit Pixel Shifter board, -C2 removed. Rev D, locations per house v4 (pin names checked against component docs: knob S1/S2/KEY, radar pin numbers, VIN/VDD; GPIOs unchanged since rev C). Four sheets, matching the current parts list. Status is CANDIDATE: the fuse ratings and the module pinouts must be confirmed before building.</p>
+<p>Rev K, 2026-12-20: optional passive piezo buzzer -B5 on GPIO14 via NPN -Q2 (sheet 3), pending Tamás OK. Rev J: mains side per CAD v7 (open PSU, optional terminal cover, AC-01 in printed back panel); earth unchanged. Rev H: level shifter -K2 optional (not fitted), -X2 bypass link added; space and wiring kept for fitting -K2 later. Rev G: mains cord and -F1 chosen, Class I earthing confirmed. Rev F: -K1 is now an ESP32-S3-Zero, GPIOs remapped, radar fully wired, -R2 removed. Rev E: -K2 is now a ready-made Adafruit Pixel Shifter board, -C2 removed. Rev D, locations per house v4 (pin names checked against component docs: knob S1/S2/KEY, radar pin numbers, VIN/VDD; GPIOs unchanged since rev C). Four sheets, matching the current parts list. Status is CANDIDATE: the fuse ratings and the module pinouts must be confirmed before building.</p>
 <div class="key"><span><i style="background:#c1121f"></i>+5 V</span><span><i style="background:#d97706"></i>3V3</span><span><i style="background:#111"></i>0 V, signals, mains</span><span><i style="background:#0b4f8a"></i>wire numbers</span><span>Flags point to the sheet and zone where the wire continues, for example /2.C3.</span></div>
 <nav>{nav}</nav>
 {body}

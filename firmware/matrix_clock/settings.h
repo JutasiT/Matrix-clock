@@ -64,6 +64,30 @@ struct Settings {
   uint8_t pgIndoor   = 5;         // indoor temperature + humidity
   float   tempOffset = 0.0f;      // correction for self-heating inside the house (measure, then set)
   bool    rainAlert   = true;     // subtle "rain soon" alert
+
+  // sound (optional buzzer)
+  bool    sound    = true;
+  uint8_t buzVol   = 2;           // 0 off, 1 quiet, 2 medium, 3 loud
+  bool    keyClick = false;       // tiny click on every knob detent
+
+  // which apps knob 1 visits (bit per App, see app.h); all on by default
+  uint32_t appMask = 0xFFFFFFFF;
+
+  // public transport (BKK FUTAR API, free key from opendata.bkk.hu)
+  String  bkkKey;
+  String  bkkStop   = "BKK_F01878";   // M3 Pottyos utca, platform towards Ujpest-Kozpont (ASSUMPTION, see README)
+  String  bkkFilter = "jpest";        // only departures whose headsign contains this ("" = all)
+  String  bkkLabel  = "M3";
+
+  // stocks (Finnhub, free key from finnhub.io); comma separated symbols
+  String  fhKey;
+  String  stocks = "AAPL,MSFT,NVDA,SPY";
+
+  // countdown app
+  String  cdName = "XMAS";
+  uint8_t cdMonth = 12, cdDay = 24;
+
+  uint8_t lifeSpeed = 2;          // Game of Life: 0 slow .. 4 fast
 };
 
 extern Settings cfg;

@@ -5,6 +5,7 @@
 #include "display.h"
 #include "sensors.h"
 #include "weather.h"
+#include "online.h"
 #include "faces.h"
 #include "anim.h"
 #include <WiFi.h>
@@ -78,7 +79,7 @@ details summary{cursor:pointer;color:var(--acc);padding:6px 0}
 
 <script>
 const W=%W%,H=%H%;
-const APPS=['Clock','Weather','Indoor','Timer','Music','Auto'];
+const APPS=['Clock','Weather','Indoor','Timer','Stopwatch','Music','Metro','Stocks','Air','Countdown','Life','Auto'];
 const FACES=['Classic','Full','Cut-out','Fill','Orbit','Info','Detail'],THEMES=['Custom','Ice','Mint','Berry','Rainbow'];
 const WV=['Now','12 hours','Forecast'],IV=['Now','12 h graph'],MS=['Bars','Mirror','Waterfall'],MP=['Classic','Ocean','Sunset','Rainbow'];
 const MODES=['auto','active','movie','night','off'];
@@ -89,6 +90,11 @@ const F=[
 ['Automatic modes'],["awayDelayS","Off after nobody seen (s)","n"],["autoMovie","Auto movie mode","b"],["movieLuxOn","Movie below lux","n"],["movieLuxOff","Leave movie above lux","n"],
 ["autoNight","Auto night mode","b"],["nightStartT","Night from","h"],["nightEndT","Night until","h"],["micPresence","Sound counts as presence","b"],["animations","Animations (arrive, lights on/off)","b"],["rainAlert","Rain soon alert","b"],
 ['Auto app carousel (seconds, 0 = skip)'],["pgClock","Clock","n"],["pgWeather","Weather now","n"],["pgForecast","Weather 12 h","n"],["pgIndoor","Indoor","n"],["pgDate","Info (date)","n"],
+['Apps on the left knob'],["am1","Weather","b"],["am2","Indoor","b"],["am3","Timer","b"],["am4","Stopwatch","b"],["am5","Music","b"],["am6","Metro / transit","b"],["am7","Stocks","b"],["am8","Air quality","b"],["am9","Countdown","b"],["am10","Game of Life","b"],["am11","Auto carousel","b"],
+['Sound (optional buzzer)'],["sound","Sound on","b"],["buzVol","Volume","s",["Off","Quiet","Medium","Loud"]],["keyClick","Click on knob turns","b"],
+['Metro / transit (BKK FUTAR)'],["bkkKey","API key (free, opendata.bkk.hu; blank = keep, - = remove)","p"],["bkkStop","Stop ID","t"],["bkkFilter","Only headsigns containing","t"],["bkkLabel","Badge text","t"],
+['Stocks (Finnhub)'],["fhKey","API key (free, finnhub.io; blank = keep, - = remove)","p"],["stocks","Symbols, comma separated","t"],
+['Countdown'],["cdName","Name","t"],["cdMonth","Month","n"],["cdDay","Day","n"],
 ['Indoor sensor'],["tempOffset","Temperature correction (C)","n"],
 ['Panel layout (use the test pattern)'],["colMajor","Pixels run in columns","b"],["serpentine","Zigzag wiring","b"],["flipX","Flip X","b"],["flipY","Flip Y","b"],["chainRev","Data enters right panel","b"],["altFlip","Every 2nd panel rotated","b"]];
 const hex=v=>'#'+(v>>>0).toString(16).padStart(6,'0');
@@ -100,16 +106,17 @@ function view(k,v){post('/api/view?'+k+'='+v)}
 function btns(list,cur,fn){return list.map((n,i)=>'<button class="'+(i==cur?'on':'')+'" onclick="'+fn+'('+i+')">'+n+'</button>').join('')}
 async function load(){S=await (await fetch('/api/settings')).json();let h='';
  F.forEach((r,ix)=>{if(r.length==1){h+='<details><summary>'+r[0]+'</summary>';return}
-  const [k,l,t,o]=r;let v=S[k];if(t=='h')v=hm(S[k.slice(0,-1)]);
+  const [k,l,t,o]=r;let v=S[k];if(t=='h')v=hm(S[k.slice(0,-1)]);if(k.startsWith('am'))v=(S.appMask>>>(+k.slice(2)))&1;
   h+='<label>'+l+(t=='b'?'<input type=checkbox name='+k+(v?' checked':'')+'>':t=='c'?'<input type=color name='+k+' value='+hex(v)+'>':
   t=='s'?'<select name='+k+'>'+o.map((x,i)=>'<option value='+i+(i==v?' selected':'')+'>'+x+'</option>').join('')+'</select>':
   '<input name='+k+(t=='p'?' type=password':t=='h'?' type=time':'')+' value="'+(v??'')+'">')+'</label>';
   const nx=F[ix+1];if(!nx||nx.length==1)h+='</details>'});
  sf.innerHTML=h;bo.value=S.briOffset;bov.textContent=S.briOffset}
-async function save(){const p=new URLSearchParams();for(const r of F){if(r.length==1)continue;const [k,l,t]=r;const e=sf.elements[k];
+async function save(){const p=new URLSearchParams();let am=1;for(const r of F){if(r.length==1)continue;const [k,l,t]=r;const e=sf.elements[k];
+ if(k.startsWith('am')){if(e.checked)am|=1<<(+k.slice(2));continue}
  if(t=='h'){const [a,b]=e.value.split(':');p.append(k.slice(0,-1),(+a)*60+(+b));continue}
  p.append(k,t=='b'?(e.checked?1:0):t=='c'?parseInt(e.value.slice(1),16):e.value)}
- const r=await fetch('/api/settings',{method:'POST',body:p});alert(await r.text());load()}
+ p.append('appMask',am>>>0);const r=await fetch('/api/settings',{method:'POST',body:p});alert(await r.text());load()}
 function send(){if(!msg.value)return;post('/api/notify?text='+encodeURIComponent(msg.value)+'&color='+mcol.value.slice(1)+'&sticky='+(mst.checked?1:0));msg.value=''}
 function vb(k,list,cur){return '<div class="row">'+list.map((n,i)=>'<button class="'+(i==cur?'on':'')+'" onclick="view(\''+k+'\','+i+')">'+n+'</button>').join('')+'</div>'}
 const h2=t=>'<h2 style="margin-top:12px">'+t+'</h2>';
@@ -119,10 +126,16 @@ function extraHtml(s){
  if(s.app==2)return h2('View')+vb('iView',IV,s.iView);
  if(s.app==3)return h2('Timer')+'<div class="row">'+[1,3,5,10,15,30,60].map(m=>'<button onclick="post(\'/api/timer?min='+m+'\')">'+m+' min</button>').join('')+
   '<button onclick="post(\'/api/timer?action=pause\')">Start / pause</button><button onclick="post(\'/api/timer?action=stop\')">Stop</button></div>';
- if(s.app==4)return h2('Style')+vb('mStyle',MS,s.mStyle)+h2('Palette')+vb('mPal',MP,s.mPal);
+ if(s.app==4)return h2('Stopwatch')+'<div class="row"><button onclick="post(\'/api/sw?action=start\')">Start / stop</button><button onclick="post(\'/api/sw?action=lap\')">Lap</button><button onclick="post(\'/api/sw?action=reset\')">Reset</button></div>';
+ if(s.app==5)return h2('Style')+vb('mStyle',MS,s.mStyle)+h2('Palette')+vb('mPal',MP,s.mPal);
+ if(s.app==6)return '<p class="note">Next 3 departures. Needs a free BKK API key (Settings &gt; Metro). Knob 2 press = refresh.</p>';
+ if(s.app==7)return '<p class="note">Turn knob 2 for the next symbol. Needs a free Finnhub key (Settings &gt; Stocks).</p>';
+ if(s.app==8)return '<p class="note">European air quality index and PM2.5 from open-meteo, every 30 min.</p>';
+ if(s.app==9)return '<p class="note">Days until the date under Settings &gt; Countdown.</p>';
+ if(s.app==10)return '<p class="note">Conway\'s Game of Life. Knob 2: turn = speed, press = new random start.</p>';
  return '<p class="note">Rotates clock, weather, indoor and date. Durations are under Settings.</p>'}
 async function tick(){try{const s=await (await fetch('/api/state')).json();
- const key=[s.app,s.face,s.theme,s.wView,s.iView,s.mStyle,s.mPal].join();
+ const key=[s.app,s.sw,s.face,s.theme,s.wView,s.iView,s.mStyle,s.mPal].join();
  if(key!=last.key){apps.innerHTML=btns(APPS,s.app,'selApp');extra.innerHTML=extraHtml(s);last.key=key}
  modes.innerHTML=MODES.map(m=>'<button class="'+(s.force==m?'on':'')+'" onclick="post(\'/api/mode?m='+m+'\')">'+m+'</button>').join('');
  detail.textContent=s.detail;ver.textContent='v'+s.fw;
@@ -130,7 +143,7 @@ async function tick(){try{const s=await (await fetch('/api/state')).json();
  ' · light '+(s.lux<0?'n/a':s.lux.toFixed(1)+' lx')+' · sound '+s.db.toFixed(0)+' dB'+
  (s.tin!=null?' · inside '+s.tin.toFixed(1)+'°C '+(s.hin??0).toFixed(0)+'%':'')+
  '<br>Outside '+(s.wOk?s.wTemp.toFixed(1)+'°C':'no weather yet')+' · brightness '+s.bri+' · alerts '+s.alerts+
- (s.timer?' · timer '+Math.floor(s.timer/60)+':'+String(s.timer%60).padStart(2,'0')+(s.tPaused?' (paused)':''):'');
+ (s.swMs?' · stopwatch '+(s.swMs/1000).toFixed(1)+' s':'')+(s.timer?' · timer '+Math.floor(s.timer/60)+':'+String(s.timer%60).padStart(2,'0')+(s.tPaused?' (paused)':''):'');
  sys.textContent=s.ip+' · '+s.climate+' sensor · free heap '+s.heap+' B · up '+Math.floor(s.up/3600)+' h';
  const fr=await (await fetch('/api/frame')).text();const c=cv.getContext('2d');const px=cv.width/W;
  c.fillStyle='#000';c.fillRect(0,0,cv.width,cv.height);
@@ -168,7 +181,15 @@ static void handleSettingsPost() {
   NUM(awayDelayS, 10, 65000) NUM(movieLuxOn, 0, 5000) NUM(movieLuxOff, 0, 5000)
   NUM(nightStart, 0, 1439) NUM(nightEnd, 0, 1439)
   NUM(pgClock, 0, 255) NUM(pgWeather, 0, 255) NUM(pgForecast, 0, 255) NUM(pgIndoor, 0, 255) NUM(pgDate, 0, 255)
-  NUM(tempOffset, -20, 20)
+  NUM(tempOffset, -20, 20) NUM(buzVol, 0, 3) NUM(cdMonth, 1, 12) NUM(cdDay, 1, 31)
+  if (server.hasArg("appMask")) cfg.appMask = strtoul(server.arg("appMask").c_str(), nullptr, 10) | 1;
+#define STR(n) if (server.hasArg(#n)) { cfg.n = server.arg(#n); cfg.n.trim(); }
+  STR(bkkStop) STR(bkkFilter) STR(bkkLabel) STR(stocks) STR(cdName)
+#undef STR
+  if (server.hasArg("bkkKey") && server.arg("bkkKey").length()) cfg.bkkKey = server.arg("bkkKey") == "-" ? "" : server.arg("bkkKey");
+  if (server.hasArg("fhKey") && server.arg("fhKey").length()) cfg.fhKey = server.arg("fhKey") == "-" ? "" : server.arg("fhKey");
+  cfg.cdName.toUpperCase(); cfg.bkkLabel.toUpperCase();
+  BOOL(sound) BOOL(keyClick)
   BOOL(autoMovie) BOOL(autoNight) BOOL(micPresence) BOOL(animations) BOOL(rainAlert)
   BOOL(colMajor) BOOL(serpentine) BOOL(flipX) BOOL(flipY) BOOL(chainRev) BOOL(altFlip)
   COL(colTime) COL(colText) COL(colMovie) COL(colNight)
@@ -177,6 +198,7 @@ static void handleSettingsPost() {
 #undef COL
   settingsSave();
   weatherRefreshNow();
+  onlineRefreshNow();
   if (wifiChanged) {
     ok("Saved. Restarting to join the new Wi-Fi...");
     delay(500);
@@ -202,6 +224,9 @@ static void handleSettingsGet() {
   d["rainAlert"] = cfg.rainAlert;
   d["colMajor"] = cfg.colMajor; d["serpentine"] = cfg.serpentine; d["flipX"] = cfg.flipX; d["flipY"] = cfg.flipY;
   d["chainRev"] = cfg.chainRev; d["altFlip"] = cfg.altFlip;
+  d["sound"] = cfg.sound; d["buzVol"] = cfg.buzVol; d["keyClick"] = cfg.keyClick; d["appMask"] = cfg.appMask;
+  d["bkkKey"] = ""; d["bkkStop"] = cfg.bkkStop; d["bkkFilter"] = cfg.bkkFilter; d["bkkLabel"] = cfg.bkkLabel;
+  d["fhKey"] = ""; d["stocks"] = cfg.stocks; d["cdName"] = cfg.cdName; d["cdMonth"] = cfg.cdMonth; d["cdDay"] = cfg.cdDay;
   String s;
   serializeJson(d, s);
   server.send(200, "application/json", s);
@@ -229,6 +254,7 @@ static void handleState() {
   d["alerts"] = appAlertCount();
   d["timer"] = appTimerLeft();
   d["tPaused"] = appTimerPaused();
+  d["swMs"] = appSwMs(); d["sw"] = appSwRunning();
   d["ip"] = WiFi.isConnected() ? WiFi.localIP().toString() : WiFi.softAPIP().toString();
   d["fw"] = FW_VERSION;
   d["heap"] = ESP.getFreeHeap();
@@ -299,6 +325,11 @@ void webBegin() {
       if (m > 0 && m <= 180) cfg.timerMin = m;
       appStartTimer(m * 60UL);
     }
+    ok();
+  });
+  server.on("/api/sw", HTTP_POST, [] {
+    String a = server.arg("action");
+    if (a == "start") appSwStartStop(); else if (a == "lap") appSwLap(); else if (a == "reset") appSwReset();
     ok();
   });
   // e.g. curl -X POST "http://matrixclock.local/api/notify?text=Washer%20done&color=00ff00&sticky=1"

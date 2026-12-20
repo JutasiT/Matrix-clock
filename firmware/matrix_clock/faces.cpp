@@ -416,22 +416,48 @@ void renderIndoor(Frame& f, uint8_t view, uint32_t now) {
 }
 
 // ------------------------------------------------------------------ timer
+// Timer: H:MM:SS / MM:SS on top, progress bar (remaining time) at the bottom.
+static void fmtDuration(char* b, size_t n, uint32_t s) {
+  if (s >= 3600) snprintf(b, n, "%u:%02u:%02u", (unsigned)(s / 3600), (unsigned)((s / 60) % 60), (unsigned)(s % 60));
+  else snprintf(b, n, "%02u:%02u", (unsigned)(s / 60), (unsigned)(s % 60));
+}
+
 void renderTimer(Frame& f, uint32_t left, uint32_t total, bool running, bool paused, uint32_t now) {
   f.clear();
-  mask.clear();
-  int a = left >= 3600 ? left / 3600 : left / 60;
-  int bb = left >= 3600 ? (left / 60) % 60 : left % 60;
-  maskBig((MATRIX_W - 39) / 2, a, bb, -1);
-  float frac = total ? (float)left / total : 1.0f;
-  int edge = running || paused ? lroundf(frac * MATRIX_W) : 0;
-  CRGB col = running || paused ? hsv((uint8_t)(frac * 96), 230, 255) : CRGB(255, 160, 40);
-  bool blinkOff = paused && ((now / 500) & 1);
-  compose(f, [&](int x, int) { return blinkOff ? dim(col, 60) : (x < edge ? CRGB(0, 0, 0) : col); },
-          [&](int x, int y) { return x < edge ? dim(col, 60 + scale8(sin8(x * 8 + y * 8 + now / 10), 40)) : CRGB(0, 0, 0); });
-  if (!running && !paused) {   // setting: hint arrows at the sides
-    uint8_t v = 80 + scale8(sin8(now / 6), 120);
-    f.set(0, 7, CRGB(v, v / 2, 0)); f.set(0, 8, CRGB(v, v / 2, 0));
-    f.set(MATRIX_W - 1, 7, CRGB(v, v / 2, 0)); f.set(MATRIX_W - 1, 8, CRGB(v, v / 2, 0));
+  bool active = running || paused;
+  float frac = (active && total) ? (float)left / total : 1.0f;
+  char b[24];
+  fmtDuration(b, sizeof(b), left);
+  CRGB col = !active ? CRGB(255, 160, 40)
+           : (left <= 10 && running) ? CRGB(255, 40, 30)
+           : hsv((uint8_t)(frac * 96), 220, 255);                // green -> yellow -> red
+  bool blinkOff = (paused && ((now / 500) & 1)) || (running && left <= 10 && ((now / 250) & 1) && left > 0);
+  int w = time6x10Width(b), x = (MATRIX_W - w) / 2;
+  if (!blinkOff) drawTime6x10(f, x, 0, b, col);
+  else drawTime6x10(f, x, 0, b, dim(col, 50));
+
+  // progress bar, rows 12..15: lit part = time left, with a moving shimmer
+  const int y0 = 12, h = 4;
+  float exact = frac * MATRIX_W;
+  if (active && running && total) {   // smooth between seconds
+    exact = constrain(((float)left - (now % 1000) / 1000.0f) / total * MATRIX_W, 0.0f, (float)MATRIX_W);
+  }
+  int full = (int)exact;
+  for (int xx = 0; xx < MATRIX_W; xx++) {
+    CRGB c;
+    if (!active) c = dim(col, 25 + scale8(sin8(xx * 6 - now / 8), 40));               // setting: soft wave
+    else if (xx < full) c = dim(col, 120 + scale8(sin8(xx * 10 - now / 6), 90));
+    else if (xx == full) c = dim(col, (uint8_t)((exact - full) * 230));
+    else c = CRGB(10, 10, 12);
+    for (int yy = 0; yy < h; yy++) f.set(xx, y0 + yy, (yy == 0 || yy == h - 1) ? dim(c, 150) : c);
+  }
+  // quarter marks
+  for (int q = 1; q < 4; q++) f.set(q * MATRIX_W / 4, y0 + h - 1, CRGB(0, 0, 0));
+  if (!active) {   // setting: arrows left/right of the digits = "turn me"
+    uint8_t v = 80 + scale8(sin8(now / 6), 150);
+    CRGB a(v, v / 2, 0);
+    f.set(x - 4, 4, a); f.set(x - 3, 3, a); f.set(x - 3, 5, a);
+    f.set(x + w + 3, 4, a); f.set(x + w + 2, 3, a); f.set(x + w + 2, 5, a);
   }
 }
 

@@ -1,5 +1,14 @@
 # 03 Changelog
 
+## 2026-12-20 (20)
+- GitHub PR 4: firmware v0.3.0 (new apps, optional buzzer), rebuilt web simulator, schematic rev K (optional buzzer -B5 on GPIO14), BOM.xlsx/BOM.md with optional buzzer rows, README/site updated.
+
+## 2026-12-20 (23)
+- Schematic rev K: optional buzzer -B5/-Q2/-R3/-R4 on GPIO14 (sheet 3), GPIO map + device list. Export diagrams/export_revK/. BOM md + xlsx: buzzer rows optional-later (+256 Ft if approved). D35.
+
+## 2026-12-20 (22)
+- Exported schematic rev J: diagrams/export_revJ/ (A3 PDF, 4 pages + sheet1-4 PNG 1368x968).
+
 ## 2026-12-20 (19)
 - GitHub PR 3 extended: cad/ now v7 (assembly STEP zipped, 70 MB raw; GLB 12 MB; 19-page picture assembly guide), schematic rev J exports, BOM.xlsx + BOM.md with v7 hardware counts (loose Hestore screws, total ~42,090 Ft), README mains-safety text updated for open PSU + terminal cover, site gets Assembly guide page.
 
@@ -165,3 +174,6 @@
 ## 2026-12-20 (12) - enclosure v6.1 / v7 + assembly guide
 - v6.1: inlet at the back (screwed), radar holder from Hi-Link STEP. v7: support-free shells, open PSU with ties, optional terminal cover, inlet panel, covers on the back edge (D33e-D35e, A11). 19-page picture assembly guide. CAD in cad/v7, zip cad/matrix_clock_v7_cad.zip. Hardware change sent to the BOM/schematic thread; status.json updated.
 - CAD v7 screw counts noted in pending Hestore cart edits (11/10/6 + 16 nuts).
+
+## 2026-12-20 (14) - firmware v0.3.0
+- Timer MM:SS + progress bar, stopwatch, metro/stocks/air/countdown/life apps, buzzer support (GPIO14, schematic rev K optional part), app mask, web settings for keys. D33, A11, A12. T05, firmware README, simulator rebuilt.

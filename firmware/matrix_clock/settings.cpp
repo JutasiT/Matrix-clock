@@ -18,7 +18,11 @@ static Preferences prefs;
   X(UChar, pgClock) X(UChar, pgWeather) X(UChar, pgForecast)         \
   X(UChar, pgDate) X(UChar, pgIndoor) X(Float, tempOffset) X(Bool, rainAlert) \
   X(UChar, app) X(UChar, face) X(UChar, theme) X(UChar, wView) X(UChar, iView) \
-  X(UChar, mStyle) X(UChar, mPal) X(UChar, timerMin)
+  X(UChar, mStyle) X(UChar, mPal) X(UChar, timerMin) \
+  X(Bool, sound) X(UChar, buzVol) X(Bool, keyClick) X(UInt, appMask) \
+  X(UChar, cdMonth) X(UChar, cdDay) X(UChar, lifeSpeed)
+
+#define STRINGS(X) X(bkkKey) X(bkkStop) X(bkkFilter) X(bkkLabel) X(fhKey) X(stocks) X(cdName)
 
 // NVS keys are limited to 15 characters; all names above are shorter.
 
@@ -29,6 +33,9 @@ void settingsLoad() {
   cfg.pass = prefs.getString("pass", d.pass);
   cfg.tz   = prefs.getString("tz", d.tz);
   cfg.otaPass = prefs.getString("otaPass", d.otaPass);
+#define LOADS(n) cfg.n = prefs.getString(#n, d.n);
+  STRINGS(LOADS)
+#undef LOADS
 #define LOAD(T, n) cfg.n = prefs.get##T(#n, d.n);
   FIELDS(LOAD)
 #undef LOAD
@@ -41,6 +48,9 @@ void settingsSave() {
   prefs.putString("pass", cfg.pass);
   prefs.putString("tz", cfg.tz);
   prefs.putString("otaPass", cfg.otaPass);
+#define SAVES(n) prefs.putString(#n, cfg.n);
+  STRINGS(SAVES)
+#undef SAVES
 #define SAVE(T, n) prefs.put##T(#n, cfg.n);
   FIELDS(SAVE)
 #undef SAVE

@@ -28,4 +28,15 @@ void renderIndoor(Frame& f, uint8_t view, uint32_t now);
 void renderTimer(Frame& f, uint32_t leftS, uint32_t totalS, bool running, bool paused, uint32_t now);
 void renderMusic(Frame& f, uint8_t style, uint8_t pal, uint32_t now);
 
-void indoorHistoryTick();     // call often; samples every 15 min
+void indoorHistoryTick();
+
+// faces_more.cpp: stopwatch, departures, stocks, air quality, countdown, Game of Life
+#define LIFE_SPEEDS 5
+void renderStopwatch(Frame& f, uint32_t ms, bool running, int laps, uint32_t lapMs, bool showLap, uint32_t now);
+void renderMetro(Frame& f, uint32_t now);
+void renderStocks(Frame& f, int idx, uint32_t now);
+int  stocksCount();
+void renderAir(Frame& f, uint32_t now);
+void renderCountdown(Frame& f, uint32_t now);
+void renderLife(Frame& f, uint32_t now);
+void lifeReseed();     // call often; samples every 15 min

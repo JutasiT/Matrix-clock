@@ -1,7 +1,7 @@
 # Bill of materials (BOM)
 
 Current build: 3x 16x16 WS2812B panels (48x16 px), Waveshare ESP32-S3-Zero, built-in Mean Well LRS-50-5 supply.
-Tags match schematic MC-EL-001 rev J ([schematic/](schematic/)). Prices are gross (incl. 27 % Hungarian VAT), checked 2026-12-20; nothing bought yet.
+Tags match schematic MC-EL-001 rev K ([schematic/](schematic/)). Prices are gross (incl. 27 % Hungarian VAT), checked 2026-12-20; nothing bought yet.
 Spreadsheet tracker with dropdowns: [BOM.xlsx](BOM.xlsx) (generator: [bom-src/make_bom.py](bom-src/make_bom.py)). Full working list with sources, alternatives and Hungarian import notes: [docs/ai-context/tasks/T02_parts_shopping_list.md](../docs/ai-context/tasks/T02_parts_shopping_list.md).
 
 Status: **DECIDED** = chosen, **CANDIDATE** = proposed, not final, **OPEN** = not chosen or not priced yet.
@@ -24,6 +24,7 @@ Status: **DECIDED** = chosen, **CANDIDATE** = proposed, not final, **OPEN** = no
 | -B1 | Hi-Link LD2410C 24 GHz mmWave presence radar | Hestore prod_10046482 | 1 | 2,527 Ft | DECIDED |
 | -B2 | GY-302 (BH1750) ambient light sensor, I2C | Hestore 100.479.98 | 1 | 809 Ft | DECIDED |
 | -B3 | INMP441-M I2S MEMS microphone | Hestore 100.431.82 | 1 | 2,473 Ft | DECIDED |
+| -B5, -Q2, -R3, -R4 | *Optional:* passive piezo buzzer SFN-1207PA5.0 + BC337-40 NPN + 2x 1 kΩ (owned), on GPIO14 | Hestore 100.423.84 / 100.207.96 | 1 / 1 / 2 | 198 + 58 Ft | CANDIDATE, pending Tamás OK (not in total) |
 | -B4 | SHT40-M temperature + humidity, I2C 0x44 | Hestore 100.480.37 | 1 | 1,123 Ft | DECIDED sensor / CANDIDATE module |
 | -S1, -S2 | EC11B-RTM rotary encoder module with push button | Hestore 100.489.80 | 2 | 1,580 Ft | DECIDED |
 

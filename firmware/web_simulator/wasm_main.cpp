@@ -3,12 +3,14 @@
 // by the small stand-ins below, driven from the web page.
 // Build: see build.sh
 #include <emscripten/emscripten.h>
+#define SIM 1
 #include "../matrix_clock/gfx.cpp"
 #include "../matrix_clock/settings.h"
 #include "../matrix_clock/sensors.h"
 #include "../matrix_clock/display.h"
 #include "../matrix_clock/knobs.h"
 #include "../matrix_clock/weather.h"
+#include "../matrix_clock/online.h"
 
 uint32_t g_ms = 1000; SerialStub Serial; Settings cfg; SensorState sens;
 
@@ -65,6 +67,40 @@ const char* weatherText(int c, uint8_t lang) {
 static double clockBase = 1797771937; static uint32_t clockBaseMs = 1000; static double speed = 1;
 time_t time(time_t*) { return (time_t)(clockBase + (g_ms - clockBaseMs) / 1000.0 * speed); }
 
+// ---- online data: demo values (the real clock downloads them)
+static int simAqi = 32;
+void onlineRefreshNow() {}
+void asciiUpper(const char* in, char* out, size_t n) { strncpy(out, in, n); out[n - 1] = 0; }
+Departures departuresGet() {
+  Departures d; d.ok = true; d.n = 3; strcpy(d.headsign, "UJPEST-KOZPONT");
+  time_t now = time(nullptr);
+  // a train every 4 or 6 minutes
+  time_t base = now - now % 600;
+  static const int offs[] = {75, 315, 675, 915, 1275, 1515};
+  int k = 0;
+  for (int i = 0; i < 6 && k < 3; i++) if (base + offs[i] > now) { d.when[k] = base + offs[i]; d.live[k] = (k != 2); k++; }
+  return d;
+}
+Stocks stocksGet() {
+  static Stocks st; static bool init = false;
+  if (!init) {
+    init = true;
+    const char* sym[] = {"AAPL", "MSFT", "NVDA", "OTP"};
+    const float base[] = {231.4f, 452.8f, 138.2f, 24850.0f};
+    st.n = 4;
+    for (int i = 0; i < 4; i++) {
+      Stock& s = st.s[i]; strcpy(s.sym, sym[i]); s.ok = true; s.prevClose = base[i];
+      float p = base[i];
+      for (int k = 0; k < STOCK_HIST; k++) { p *= 1 + ((rand() % 1000) / 1000.0f - (i == 2 ? 0.53f : 0.47f)) * 0.006f; s.hist[k] = p; }
+      s.histN = STOCK_HIST; s.price = p; s.change = p - base[i]; s.pct = s.change / base[i] * 100;
+    }
+  }
+  return st;
+}
+Air airGet() { Air a; a.ok = true; a.eaqi = simAqi; a.pm25 = simAqi * 0.4f; a.pm10 = simAqi * 0.7f; return a; }
+
+#include "../matrix_clock/buzzer.cpp"
+#include "../matrix_clock/faces_more.cpp"
 #include "../matrix_clock/audio.cpp"
 #include "../matrix_clock/faces.cpp"
 #include "../matrix_clock/anim.cpp"
@@ -140,5 +176,10 @@ EMSCRIPTEN_KEEPALIVE int sim_app() { return cfg.app; }
 EMSCRIPTEN_KEEPALIVE const char* sim_app_name() { return appName(cfg.app); }
 EMSCRIPTEN_KEEPALIVE const char* sim_detail() { return appDetail(); }
 EMSCRIPTEN_KEEPALIVE const char* sim_mode_name() { return modeName(appMode()); }
+EMSCRIPTEN_KEEPALIVE int sim_buzzer() { return buzzerFreq(); }
+EMSCRIPTEN_KEEPALIVE void sim_aqi(int v) { simAqi = v; }
+EMSCRIPTEN_KEEPALIVE void sim_app_select(int a) { appSelect(a); }
+EMSCRIPTEN_KEEPALIVE int sim_app_count() { return A_COUNT; }
+EMSCRIPTEN_KEEPALIVE const char* sim_app_name_i(int a) { return appName(a); }
 EMSCRIPTEN_KEEPALIVE const char* sim_version() { return FW_VERSION; }
 }
