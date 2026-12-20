@@ -47,6 +47,6 @@ CRGB palette(uint8_t pal, uint8_t t, uint32_t now);
 CRGB dim(CRGB c, uint8_t v);                            // scale copy
 
 // HH:MM:SS style string in the 3x5 font at 2x (6x10), tight spacing so
-// "12:34:56" fits in 47 px. Only digits, ':' and ' '.
+// "12:34:56" fits in 47 px. Only digits, ':', '.' and ' '.
 int  time6x10Width(const char* s);
 void drawTime6x10(Frame& f, int x, int y, const char* s, CRGB c);

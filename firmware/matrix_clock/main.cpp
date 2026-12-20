@@ -10,6 +10,8 @@
 #include "sensors.h"
 #include "knobs.h"
 #include "weather.h"
+#include "online.h"
+#include "buzzer.h"
 #include "app.h"
 #include "web.h"
 
@@ -52,6 +54,7 @@ void setup() {
   displayBegin();
   sensorsBegin();
   knobsBegin();
+  buzzerBegin();
   startWifi();
 
   // NTP with the Budapest time zone (DST handled by the POSIX TZ string)
@@ -67,6 +70,7 @@ void setup() {
   }
   webBegin();
   weatherBegin();
+  onlineBegin();
   appBegin();
 }
 

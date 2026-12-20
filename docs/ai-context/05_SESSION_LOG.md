@@ -147,3 +147,12 @@
 
 ## 2026-12-20 - CAD v7 to GitHub (GitHub thread)
 - CAD thread delivered v7; schematic now rev J; BOM xlsx switched back to loose Hestore screws (v7 counts). All added to PR 3 with the simulator.
+- 2026-12-20 17:55: status page Links now come from status.json 'links' (simulator, guide v7, rev J PDF on the site). CAD v7 picked up live. Rev J export files are not in diagrams/ (only on GitHub), so in-page schematic sheets/PDF still show export_revH until a diagrams/export_revJ folder exists.
+- Rev J export written to diagrams/export_revJ/ for the status page; PC sync + GitHub threads told.
+- Firmware thread asked for buzzer: chose Hestore passive piezo + BC337 on GPIO14; rev K schematic + BOM. Awaiting Tamás OK.
+
+## 2026-12-20 - Firmware v0.3.0 (firmware thread)
+- New apps + timer/stopwatch per Tamás. Buzzer coordinated with schematic thread (rev K, optional). Keys needed: BKK, Finnhub.
+
+## 2026-12-20 - Firmware v0.3.0 to GitHub (GitHub thread)
+- Firmware thread asked to sync v0.3.0 + simulator; schematic rev K and BOM had also changed. Opened PR 4. No API keys in code (BKK/Finnhub keys entered on the device).

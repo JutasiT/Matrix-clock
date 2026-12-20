@@ -73,6 +73,11 @@
   </div>
 
   <div class="grid">
+    <section class="card" style="grid-column: 1 / -1">
+      <h2>Apps (same as turning the left knob)</h2>
+      <div class="row" id="appRow"></div>
+      <div class="note" id="appHelp"></div>
+    </section>
     <section class="card">
       <h2>Room</h2>
       <div class="row"><label>Someone there</label>
@@ -97,6 +102,8 @@
           <option value="73">Snow</option><option value="95">Thunderstorm</option>
         </select></div>
       <div class="row sl"><label>Outside temp</label><input type="range" id="otemp" min="-200" max="380" value="35"><span class="val" id="otempV"></span></div>
+      <div class="row sl"><label>Air quality</label><input type="range" id="aqi" min="0" max="120" value="32"><span class="val" id="aqiV"></span></div>
+      <div class="note">Metro departures, stock prices and air quality are demo data here. The clock downloads the real ones (BKK, Finnhub, open-meteo).</div>
     </section>
 
     <section class="card">
@@ -128,6 +135,7 @@
 
     <section class="card">
       <h2>Display</h2>
+      <div class="row"><label class="switch"><input type="checkbox" id="soundOn"> Buzzer sound (timer alarm, stopwatch beeps)</label></div>
       <div class="row"><label class="switch"><input type="checkbox" id="realBri"> Show true brightness</label></div>
       <div class="row"><label class="switch"><input type="checkbox" id="diffuser" checked> Square pixels (printed grid)</label></div>
       <div class="note">Off: everything is shown bright enough to see on a screen. On: dimmed the way the clock dims it (movie and night mode get very dark).</div>
@@ -157,6 +165,9 @@
     animations: M.cwrap('sim_animations', null, ['number']),
     appName: M.cwrap('sim_app_name', 'number', []), detail: M.cwrap('sim_detail', 'number', []),
     modeName: M.cwrap('sim_mode_name', 'number', []), version: M.cwrap('sim_version', 'number', []),
+    buzzer: M.cwrap('sim_buzzer', 'number', []), aqi: M.cwrap('sim_aqi', null, ['number']),
+    appSelect: M.cwrap('sim_app_select', null, ['number']), appCount: M.cwrap('sim_app_count', 'number', []),
+    appNameI: M.cwrap('sim_app_name_i', 'number', ['number']), app: M.cwrap('sim_app', 'number', []),
   };
   // "local wall clock" as seconds, treated as UTC inside the sim
   const localEpoch = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), d.getMinutes(), d.getSeconds()) / 1000;
@@ -200,6 +211,8 @@
       (str(f.detail()) ? ` · <b>${str(f.detail())}</b>` : '') + ` · Clock time <b>${hh}:${mm}</b> · LED brightness <b>${f.bri()}</b>/255`;
     if (!manualTime) tod.value = c.getUTCHours() * 60 + c.getUTCMinutes(), todLabel();
     syncForce();
+    syncApps();
+    sound();
     requestAnimationFrame(loop);
   }
 
@@ -291,6 +304,51 @@
 
   // ---------- message
   $('msgSend').onclick = () => f.notify($('msg').value.toUpperCase(), parseInt($('msgCol').value.slice(1), 16), $('msgSticky').checked ? 1 : 0);
+
+  // ---------- apps
+  const HELP = {
+    CLOCK: 'Right knob: turn = clock face (7 faces), press = colour theme.',
+    WEATHER: 'Right knob: turn = view (now / 12 hours / forecast), press = refresh.',
+    INDOOR: 'Right knob: turn = view (now / 12 h graph).',
+    TIMER: 'Right knob: turn = set minutes, press = start / pause, hold = stop. While running, turning adds or removes minutes.',
+    STOPWATCH: 'Right knob: press = start / stop, turn while running = lap, hold = reset.',
+    MUSIC: 'Right knob: turn = style, press = palette. Press "Play music" below.',
+    METRO: 'Next three M3 trains from Pöttyös utca to Újpest (demo times here). Green dot = real-time. Press = refresh.',
+    STOCKS: 'Turn the right knob for the next symbol; changes by itself every 6 s (demo prices here).',
+    AIR: 'European air quality index (EAQI) and PM2.5. Try the air quality slider.',
+    COUNTDOWN: 'Days until a date you set on the web page (default: Christmas Eve).',
+    LIFE: "Conway's Game of Life. Right knob: turn = speed, press = new random start.",
+    AUTO: 'Rotates clock, weather, indoor and date by itself.',
+  };
+  const appBtns = [];
+  for (let i = 0; i < f.appCount(); i++) {
+    const b = document.createElement('button'); b.textContent = str(f.appNameI(i)); b.onclick = () => f.appSelect(i);
+    $('appRow').appendChild(b); appBtns.push(b);
+  }
+  let lastApp = -1;
+  function syncApps() {
+    const a = f.app(); if (a === lastApp) return; lastApp = a;
+    appBtns.forEach((b, i) => b.classList.toggle('on', i === a));
+    $('appHelp').textContent = HELP[str(f.appNameI(a))] || '';
+  }
+  function aqiSet() { $('aqiV').textContent = $('aqi').value; f.aqi(+$('aqi').value); }
+  $('aqi').oninput = aqiSet; aqiSet();
+
+  // ---------- buzzer -> Web Audio (square wave, like the piezo)
+  let ac = null, osc = null, gain = null, lastHz = 0;
+  $('soundOn').onchange = () => {
+    if ($('soundOn').checked && !ac) {
+      ac = new AudioContext(); osc = ac.createOscillator(); gain = ac.createGain();
+      osc.type = 'square'; gain.gain.value = 0; osc.connect(gain).connect(ac.destination); osc.start();
+    }
+  };
+  function sound() {
+    if (!ac) return;
+    const hz = $('soundOn').checked ? f.buzzer() : 0;
+    if (hz === lastHz) return; lastHz = hz;
+    if (hz) { osc.frequency.setValueAtTime(hz, ac.currentTime); gain.gain.setTargetAtTime(0.05, ac.currentTime, 0.002); }
+    else gain.gain.setTargetAtTime(0, ac.currentTime, 0.003);
+  }
 
   requestAnimationFrame(loop);
 })();

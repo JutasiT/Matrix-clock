@@ -56,3 +56,4 @@ footer{max-width:1180px;margin:40px auto;padding:0 24px;color:var(--soft);font-s
 .card.sim{grid-column:span 2}
 @media(max-width:560px){.card.sim{grid-column:auto}}
 .hint{color:var(--soft);font-size:14px;align-self:center}
+.gallery figure.full{grid-column:1/-1}

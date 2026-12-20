@@ -31,7 +31,7 @@ Component datasheets: /mnt/project-files/datasheets/ (README.md index; PC docs\d
 |----|------|--------|
 | T01 | [Concept: panels, parts, addons, look, functions, modes](tasks/T01_concept.md) | OPEN (in discussion) |
 | - | [BOM spreadsheet](../bom/Matrix_clock_BOM.xlsx) | tracker, synced with T02 |
-| T03 | [Wiring diagram and schematic](tasks/T03_wiring_diagram.md) | OPEN (schematic rev J) |
+| T03 | [Wiring diagram and schematic](tasks/T03_wiring_diagram.md) | OPEN (schematic rev K) |
 | T04 | [Enclosure design + CAD](tasks/T04_house_mockup.md) - https://claude.ai/artifact/7iY6cME2FAYAjNMjACjADv | OPEN (v7 CAD + drawing + picture assembly guide in cad/v7; awaiting feedback) |
-| T05 | [Firmware](tasks/T05_firmware.md) - firmware/README.md | OPEN (v0.2.1 compiles for ESP32-S3-Zero, not run on hardware) |
+| T05 | [Firmware](tasks/T05_firmware.md) - firmware/README.md | OPEN (v0.3.0 compiles for ESP32-S3-Zero, not run on hardware; needs BKK + Finnhub keys) |
 | T02 | [Parts shopping list with Hungarian costs](tasks/T02_parts_shopping_list.md) | OPEN (list ready, nothing bought) |

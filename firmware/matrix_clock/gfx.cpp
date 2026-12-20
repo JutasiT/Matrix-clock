@@ -208,13 +208,16 @@ CRGB palette(uint8_t pal, uint8_t t, uint32_t now) {
 
 int time6x10Width(const char* s) {
   int w = 0;
-  for (const char* p = s; *p; p++) w += (*p == ':') ? 3 : 7;
+  for (const char* p = s; *p; p++) w += (*p == ':' || *p == '.') ? 3 : 7;
   return w > 0 ? w - 1 : 0;
 }
 
 void drawTime6x10(Frame& f, int x, int y, const char* s, CRGB c) {
   for (const char* p = s; *p; p++) {
-    if (*p == ':') {
+    if (*p == '.') {
+      f.rect(x, y + 8, 2, 2, c);
+      x += 3;
+    } else if (*p == ':') {
       f.rect(x, y + 2, 2, 2, c);
       f.rect(x, y + 6, 2, 2, c);
       x += 3;

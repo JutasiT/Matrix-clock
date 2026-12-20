@@ -4,7 +4,8 @@
 
 enum Mode : uint8_t { M_AWAY, M_ACTIVE, M_MOVIE, M_NIGHT };
 enum Force : uint8_t { F_AUTO, F_ACTIVE, F_MOVIE, F_NIGHT, F_OFF };
-enum App : uint8_t { A_CLOCK, A_WEATHER, A_INDOOR, A_TIMER, A_MUSIC, A_AUTO, A_COUNT };
+enum App : uint8_t { A_CLOCK, A_WEATHER, A_INDOOR, A_TIMER, A_STOPWATCH, A_MUSIC, A_METRO, A_STOCKS, A_AIR,
+                     A_COUNTDOWN, A_LIFE, A_AUTO, A_COUNT };
 
 void appBegin();
 void appLoop();                       // call as often as possible
@@ -32,6 +33,13 @@ uint32_t appTimerLeft();              // seconds
 uint32_t appTimerTotal();
 bool appTimerRunning();
 bool appTimerPaused();
+
+// stopwatch
+void appSwStartStop();
+void appSwLap();
+void appSwReset();
+uint32_t appSwMs();                   // elapsed
+bool appSwRunning();
 
 void appTestPattern(bool on);
 bool appTestPatternOn();

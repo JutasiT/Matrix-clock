@@ -20,7 +20,7 @@ No customs, no import fees, and at today's prices the Hungarian matrix is cheape
 | 8 | I2S mic INMP441 (optional), -S = pins pre-soldered | Hestore INMP441-M / INMP441-M-S | 100.431.82 / 100.528.07 | 2,473 / 2,814 Ft | 1 | 2,473 Ft | hestore search "INMP441" |
 | 9 | Rotary encoder with push button, module | Hestore EC11B-RTM | 100.489.80 | 790 Ft (622 net) | 1 | 790 Ft | hestore search "encoder" |
 | 11 | IR receiver 38 kHz (optional, TV remote control of modes) | not chosen | - | not priced | 1 | OPEN | added to match wiring diagram |
-| 12 | Piezo buzzer + small NPN transistor (optional, timers) | not chosen | - | not priced | 1 | OPEN | added to match wiring diagram |
+| 12 | Piezo buzzer: see CURRENT BOM (rev K) | - | - | - | - | - | moved | - |
 | 10 | 330 ohm resistor, wire, connectors, fuse | any | - | not priced | - | OPEN | - |
 
 Total parts 1-9: about 34,800 Ft (32,330 Ft without the mic), plus shipping from 2 shops (OPEN: check at checkout, not found on the sites).
@@ -64,10 +64,11 @@ Chosen: presence sensor, light sensor, TWO rotary knobs, integrated PSU, mic. (I
 | Cable tie, max 4.8 mm wide, >=150 mm (holds PSU, CAD v7) | 2 | not priced | CANDIDATE |
 | CA superglue suitable for PETG (shell + front seams) | 1 | not priced | CANDIDATE |
 | PETG filament (black, white, orange, red) | - | owned | DECIDED (Tamás's stock) |
+| OPTIONAL (pending Tamás OK): buzzer -B5 passive piezo SFN-1207PA5.0 (80 dB @ 5 V, 12.5 mm, 4 kHz), Hestore 100.423.84, 156 Ft net + -Q2 BC337-40 NPN, Hestore 100.207.96, 45.44 Ft net; -R3/-R4 1 kOhm owned. GPIO14 (firmware PIN_BUZZER 14) | 1+1 | 256 Ft | CANDIDATE |
 | 330 ohm (-R1) | 1 | owned | DECIDED (Tamás has small R/C) |
 | 5 V fuse, wire, earth lug, connectors | - | not priced | OPEN |
 
-Schematic tags (MC-EL-001 rev J): -W1 cord, -X1 AC-01 inlet (-F1 mains fuse, -Q1 switch), -T1 LRS-50-5, -F2 5 V fuse, -C1 1000 uF, -K1 ESP32-S3-Zero, -K2 Adafruit Pixel Shifter (optional, not fitted), -X2 bypass link, -R1 330 ohm, -P1..-P3 matrices, -B1 LD2410C, -B2 GY-302, -B3 INMP441, -S1/-S2 EC11B-RTM, -B4 SHT40-M.
+Schematic tags (MC-EL-001 rev K): -W1 cord, -X1 AC-01 inlet (-F1 mains fuse, -Q1 switch), -T1 LRS-50-5, -F2 5 V fuse, -C1 1000 uF, -K1 ESP32-S3-Zero, -K2 Adafruit Pixel Shifter (optional, not fitted), -X2 bypass link, -R1 330 ohm, -P1..-P3 matrices, -B1 LD2410C, -B2 GY-302, -B3 INMP441, -S1/-S2 EC11B-RTM, -B4 SHT40-M, -B5/-Q2/-R3/-R4 optional buzzer.
 
 Total: about 47,270 Ft + shipping (before 2026-12-20 screw kit change: inserts -1,881 owned; Hestore loose M3 screws/nuts -~1,576 at cart prices; kit +7,511 Ft => about 51,300 Ft; Pixel Shifter dropped -1,929 Ft => about 49,400 Ft; M3x6 dropped -130 Ft => about 49,270 Ft; kit replaced by Hestore loose screws -5,935 => about 42,050 Ft; CAD v7 hardware +37 => about 42,086 Ft (xlsx) + shipping, no DigiKey order, CANDIDATE) (TavIR + Hestore + DigiKey). Changes 2026-12-20: SHT40-M +1,123; SN74AHCT125N -638; Pixel Shifter +1,929; fasteners +4,747; ESP32-S3-Zero +3,062; PSU screws +130; mains cord +3,567; fuses +225. Hestore screw prices assumed per piece (ASSUMPTION; check cart). Consider 2-4 spare screws/nuts.
 Carts filled 2026-12-20 (Claude desktop built-in browser, nothing ordered, not logged in): TavIR 3x T39971 = 17,850 Ft gross (+ shipping 1,200-1,500 Ft). Hestore 12 lines = 22,754 Ft gross, all in stock (+ shipping); inserts owned, loose M3 screws/nuts removed, 2x M3x6 DBKNY kept. AliExpress (guest cart): NINDEJIN Socket 1060pcs kit 7,510.62 Ft incl. VAT, free shipping, delivery Jan 04-12. Pixel Shifter not needed for now (optional, later), so no DigiKey order. All carts complete: 48,115 Ft + TavIR/Hestore shipping. TODO Tamás (browser disconnected, Claude could not edit carts): in Hestore remove 2x M3x6 DBKNY (100.361.37) and add (CAD v7 counts) 11x M3x8 HBKNY (100.351.71), 10x M3x12 HBKNY (100.351.41), 6x M3x16 HBKNY (100.351.42), 16x M3 HTL (100.231.19); cable ties (2, <=4.8 mm wide, >=150 mm) not chosen yet; remove NINDEJIN kit from AliExpress cart (cheapest option chosen).

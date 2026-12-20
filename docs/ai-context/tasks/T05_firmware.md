@@ -33,3 +33,8 @@
 - 2026-12-20: Radar code checked against Hi-Link LD2410C protocol V1.07 (datasheets/08_Radar_LD2410C): 256000 8N1, header F4F3F2F1 / tail F8F7F6F5, 0xAA..0x55 0x00, data type 0x01/0x02 and byte offsets all match the ld2410 library. Presence now uses target state 1-3 only (states 4-6 are noise-calibration states).
 
 - 2026-12-20: Browser simulator (D32) in firmware/web_simulator: site/ = index.html + firmware.js + firmware.wasm; rebuild with build.sh (Emscripten, emsdk cloned from GitHub, works here). Re-run build.sh after every firmware change and re-publish site/. Tested in headless Chrome, no page errors.
+
+## v0.3.0 (2026-12-20)
+- Tamás asked: timer with seconds + progress bar, stopwatch, buzzer?, stock market app, next 3 M3 departures Pöttyös utca -> Újpest, other ideas. Done (D33, A11, A12): timer redesign, stopwatch, metro, stocks, air quality, countdown, Game of Life, app visibility mask, buzzer sounds (GPIO14, part added by schematic thread as optional rev K).
+- Compiles: S3 68 %, C3 76 %. Simulator rebuilt (demo data for online apps, Web Audio buzzer). Preview: firmware/new_apps_preview.png.
+- OPEN: Tamás to register free BKK + Finnhub keys and enter them on the web page; confirm buzzer; first live test of go.bkk.hu / finnhub.io / air-quality-api.open-meteo.com on the clock.

@@ -7,6 +7,8 @@
 #include "weather.h"
 #include "faces.h"
 #include "anim.h"
+#include "buzzer.h"
+#include "online.h"
 
 // ------------------------------------------------------------------ state
 static Mode  mode = M_ACTIVE;
@@ -67,8 +69,11 @@ const char* forceName(Force f) {
   return n[f];
 }
 const char* appName(uint8_t a) {
-  static const char* en[A_COUNT] = {"CLOCK", "WEATHER", "INDOOR", "TIMER", "MUSIC", "AUTO"};
-  static const char* hu[A_COUNT] = {"ORA", "IDOJARAS", "BENT", "IDOZITO", "ZENE", "AUTO"};
+  static const char* en[A_COUNT] = {"CLOCK", "WEATHER", "INDOOR", "TIMER", "STOPWATCH", "MUSIC", "METRO", "STOCKS",
+                                     "AIR", "COUNTDOWN", "LIFE", "AUTO"};
+  static const char* hu[A_COUNT] = {"ORA", "IDOJARAS", "BENT", "IDOZITO", "STOPPER", "ZENE", "METRO", "TOZSDE",
+                                     "LEVEGO", "SZAMLALO", "ELET", "AUTO"};
+  if (a == A_METRO && cfg.bkkLabel.length() && cfg.bkkLabel != "M3") return "TRANSIT";
   return (cfg.lang ? hu : en)[a % A_COUNT];
 }
 
@@ -99,7 +104,7 @@ void appNotify(const char* text, uint32_t color, bool sticky) {
   a.shown = false;
 }
 
-void appDismiss() { nAlerts = 0; playing = -1; }
+void appDismiss() { nAlerts = 0; playing = -1; buzzerStop(); }
 int appAlertCount() { return nAlerts; }
 
 static void expireAlerts() {
@@ -140,6 +145,28 @@ static void timerAdjust(int minutes) {
   else timerEndMs = millis() + left * 1000UL;
   timerTotalS = max<uint32_t>(timerTotalS, left);
 }
+
+// ------------------------------------------------------------------ stopwatch
+static uint32_t swStart = 0, swAccum = 0, swLastLap = 0, swLapShowUntil = 0, swLapMs = 0;
+static bool swRun = false;
+static int swLaps = 0;
+uint32_t appSwMs() { return swAccum + (swRun ? millis() - swStart : 0); }
+bool appSwRunning() { return swRun; }
+void appSwStartStop() {
+  if (swRun) { swAccum += millis() - swStart; swRun = false; buzzerPlay(SND_STOP); }
+  else { swStart = millis(); swRun = true; buzzerPlay(SND_START); }
+}
+void appSwLap() {
+  if (!swRun) return;
+  uint32_t t = appSwMs();
+  swLapMs = t - swLastLap; swLastLap = t; swLaps++;
+  swLapShowUntil = millis() + 2500;
+  buzzerPlay(SND_LAP);
+}
+void appSwReset() { swRun = false; swAccum = 0; swLastLap = 0; swLaps = 0; swLapShowUntil = 0; buzzerPlay(SND_BEEP); }
+
+static uint8_t stockIdx = 0;
+static uint32_t stockShown = 0;
 
 // ------------------------------------------------------------------ modes
 static Mode autoMode() {
@@ -254,6 +281,15 @@ static void renderApp(Frame& f, uint32_t now) {
       break;
     }
     case A_MUSIC:   renderMusic(f, cfg.mStyle, cfg.mPal, now); break;
+    case A_STOPWATCH: renderStopwatch(f, appSwMs(), swRun, swLaps, swLapMs, now < swLapShowUntil, now); break;
+    case A_METRO:   renderMetro(f, now); break;
+    case A_STOCKS:
+      if (now - stockShown > 6000) { stockShown = now; if (stockShown > 6000) stockIdx++; }   // next symbol every 6 s
+      renderStocks(f, stockIdx, now);
+      break;
+    case A_AIR:     renderAir(f, now); break;
+    case A_COUNTDOWN: renderCountdown(f, now); break;
+    case A_LIFE:    renderLife(f, now); break;
     default:
       switch (item) {
         case C_CLOCK:  renderClockFace(f, cfg.face, cfg.theme, now); break;
@@ -283,6 +319,12 @@ const char* appDetail() {
     case A_INDOOR:  snprintf(b, sizeof(b), "%s", indoorViewName(cfg.iView)); break;
     case A_TIMER:   snprintf(b, sizeof(b), "%s", appTimerRunning() ? "RUNNING" : appTimerPaused() ? "PAUSED" : "SET"); break;
     case A_MUSIC:   snprintf(b, sizeof(b), "%s / PALETTE %d", musicStyleName(cfg.mStyle), cfg.mPal + 1); break;
+    case A_STOPWATCH: snprintf(b, sizeof(b), "%s / %d LAPS", swRun ? "RUNNING" : appSwMs() ? "STOPPED" : "READY", swLaps); break;
+    case A_METRO:   snprintf(b, sizeof(b), "%s", cfg.bkkStop.c_str()); break;
+    case A_STOCKS:  { Stocks st = stocksGet(); snprintf(b, sizeof(b), "%s", st.n ? st.s[stockIdx % st.n].sym : "-"); break; }
+    case A_AIR:     snprintf(b, sizeof(b), "EUROPEAN AQI"); break;
+    case A_COUNTDOWN: snprintf(b, sizeof(b), "%s %02d-%02d", cfg.cdName.c_str(), cfg.cdMonth, cfg.cdDay); break;
+    case A_LIFE:    snprintf(b, sizeof(b), "SPEED %d", cfg.lifeSpeed + 1); break;
     default:        snprintf(b, sizeof(b), "CAROUSEL"); break;
   }
   return b;
@@ -313,6 +355,13 @@ void appControlTurn(int steps) {
         cfg.timerMin = constrain(m, 1, 180);
       }
       break;
+    case A_STOPWATCH: if (swRun) appSwLap(); else if (appSwMs()) appSwReset(); break;
+    case A_STOCKS:  stockIdx += steps > 0 ? 1 : -1; stockShown = millis(); startSlide(); break;
+    case A_LIFE:
+      cfg.lifeSpeed = constrain(cfg.lifeSpeed + (steps > 0 ? 1 : -1), 0, LIFE_SPEEDS - 1);
+      { char o[12]; snprintf(o, sizeof(o), "SPEED %d", cfg.lifeSpeed + 1); appOsd(o); osdUntil = millis() + 600; }
+      break;
+    case A_METRO: case A_AIR: case A_COUNTDOWN: break;
     default: stepItem(steps > 0 ? 1 : -1); break;
   }
   appSaveSoon();
@@ -327,10 +376,14 @@ void appControlPress() {
     case A_WEATHER: weatherRefreshNow(); appOsd(cfg.lang ? "FRISSITES" : "UPDATING"); break;
     case A_INDOOR:  cfg.iView = (cfg.iView + 1) % INDOOR_VIEWS; startSlide(); break;
     case A_TIMER:
-      if (appTimerRunning() || appTimerPaused()) appTimerPause();
-      else appStartTimer(cfg.timerMin * 60UL);
+      if (appTimerRunning() || appTimerPaused()) { appTimerPause(); buzzerPlay(appTimerRunning() ? SND_START : SND_STOP); }
+      else { appStartTimer(cfg.timerMin * 60UL); buzzerPlay(SND_START); }
       break;
     case A_MUSIC:   cfg.mPal = (cfg.mPal + 1) % MUSIC_PALS; break;
+    case A_STOPWATCH: appSwStartStop(); break;
+    case A_METRO: case A_STOCKS: case A_AIR: onlineRefreshNow(); appOsd(cfg.lang ? "FRISSITES" : "UPDATING"); break;
+    case A_COUNTDOWN: break;
+    case A_LIFE:    lifeReseed(); break;
     default:        stepItem(1); break;
   }
   appSaveSoon();
@@ -347,10 +400,25 @@ static void showBrightness() {
   osdUntil = briUiUntil;
 }
 
+static uint8_t nextEnabledApp(uint8_t a, int dir) {
+  for (int i = 0; i < A_COUNT; i++) {
+    a = (a + A_COUNT + dir) % A_COUNT;
+    if (a == A_CLOCK || (cfg.appMask & (1UL << a))) return a;
+  }
+  return A_CLOCK;
+}
+
 static void handleKnobs() {
   KnobInput k = knobsPoll();
   if (k.ev == K_NONE) return;
   uint32_t now = millis();
+
+  if (buzzerAlarmOn()) {                       // ringing: any touch silences it (and clears TIME UP)
+    buzzerStop();
+    appDismiss();
+    return;
+  }
+  if (cfg.keyClick && (k.ev == K_LEFT_TURN || k.ev == K_RIGHT_TURN) && mode == M_ACTIVE) buzzerPlay(SND_CLICK);
 
   if (mode == M_AWAY) {                        // any touch wakes it up
     sens.lastPresentMs = now;
@@ -384,7 +452,7 @@ static void handleKnobs() {
 
   switch (k.ev) {
     case K_LEFT_TURN:
-      appSelect((cfg.app + A_COUNT + (k.steps > 0 ? 1 : -1)) % A_COUNT);
+      appSelect(nextEnabledApp(cfg.app, k.steps > 0 ? 1 : -1));
       break;
     case K_LEFT_PRESS:
       appSetForce(mode == M_MOVIE ? F_ACTIVE : F_MOVIE);
@@ -400,7 +468,10 @@ static void handleKnobs() {
       else appControlPress();
       break;
     case K_RIGHT_LONG:
-      if (cfg.app == A_TIMER && (appTimerRunning() || appTimerPaused())) {
+      if (cfg.app == A_STOPWATCH && (swRun || appSwMs())) {
+        appSwReset();
+        appOsd(cfg.lang ? "NULLAZVA" : "RESET");
+      } else if (cfg.app == A_TIMER && (appTimerRunning() || appTimerPaused())) {
         appStartTimer(0);
         appOsd(cfg.lang ? "LEALLITVA" : "STOPPED");
       } else {
@@ -515,6 +586,7 @@ void appLoop() {
   static uint32_t lastFrame = 0;
   uint32_t now = millis();
   handleKnobs();
+  buzzerLoop();
   if (now - lastFrame < FRAME_MS) return;
   lastFrame = now;
 
@@ -527,6 +599,7 @@ void appLoop() {
   if (timerEndMs && (int32_t)(now - timerEndMs) >= 0) {
     timerEndMs = 0;
     appNotify(cfg.lang ? "LEJART AZ IDO" : "TIME UP", 0xFF8C00, true);
+    buzzerPlay(SND_ALARM);
   }
 
   Frame& f = out;

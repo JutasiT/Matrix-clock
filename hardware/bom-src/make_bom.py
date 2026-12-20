@@ -6,7 +6,7 @@ F='Arial'
 wb=Workbook(); ws=wb.active; ws.title='BOM'
 H=['#','Tag','Part','Shop','Part code','Qty','Unit net (Ft)','Unit gross (Ft)','Line gross (Ft)','Buy status','Decision','Link','Notes','Updates (Tamás)']
 ws['A1']='Matrix clock - Bill of materials'; ws['A1'].font=Font(name=F,size=14,bold=True)
-ws['A2']='Schematic MC-EL-001 rev J · prices checked 2026-12-20 · Hungarian VAT'; ws['A2'].font=Font(name=F,size=10,italic=True)
+ws['A2']='Schematic MC-EL-001 rev K · prices checked 2026-12-20 · Hungarian VAT'; ws['A2'].font=Font(name=F,size=10,italic=True)
 ws['L2']='VAT rate'; ws['M2']=0.27; ws['M2'].number_format='0%'; ws['M2'].font=Font(name=F,color='0000FF'); ws['L2'].font=Font(name=F,bold=True)
 ws['M2'].comment=Comment('Hungarian VAT 27%. Hestore lists net prices; gross = net x (1+VAT).','Claude')
 HR=4
@@ -33,6 +33,9 @@ rows=[
 ('','Alt.: screw kit M2-M5 1500 pcs, socket cap 8/12/16/20 mm, nuts, washers, keys','Allegro (ships from PL)','offer 19077292053',1,None,6440,'Alternative','CANDIDATE','https://allegro.hu/termek/1500-darabos-imbuszcsavar-keszlet-m2-m3-m4-m5-alatetekkel-es-imbuszkulcsokkal-ee0e0235-8c5e-412d-b4b7-c9ea0bbf731c','Not chosen: 5,650 Ft + 790 Ft shipping, ~8 days. Set to To buy if you want a kit'),
 ('','Alt.: NINDEJIN 1060 pcs M2-M5 socket cap kit','AliExpress','4000039275203',1,None,7510.62,'Alternative','CANDIDATE','https://www.aliexpress.com/item/4000039275203.html','Not chosen: incl. VAT, free shipping, Jan 04-12'),
 ('-K2','Adafruit Pixel Shifter #6066 level shifter','DigiKey HU','Adafruit 6066',1,1518.71,None,'Optional - later','DECIDED','https://www.digikey.hu/en/products/detail/adafruit-industries-llc/6066/25660597','Fit only if panels flicker; remove -X2 first'),
+('-B5','Passive piezo buzzer SFN-1207PA5.0, 80 dB @ 5 V, 12.5 mm, 4 kHz','Hestore','100.423.84',1,156,None,'Optional - later','CANDIDATE','','Pending Tamás OK; GPIO14 via -Q2 (timer alarm, stopwatch, knob clicks)'),
+('-Q2','NPN transistor BC337-40, TO-92','Hestore','100.207.96',1,45.44,None,'Optional - later','CANDIDATE','','Buzzer driver'),
+('-R3, -R4','1 kΩ resistors (base + piezo bleed)','-','',2,None,None,'Owned','CANDIDATE','','From your small-parts stock'),
 ('-X2','Data bypass link (wire or 2-pin jumper)','-','',1,None,None,'Owned','CANDIDATE','',''),
 ('-R1','330 Ω resistor','-','',1,None,None,'Owned','DECIDED','',''),
 ('','M3 heat-set inserts','-','',11,None,None,'Owned','DECIDED','','Size OPEN: tell me OD x length'),
@@ -75,7 +78,7 @@ widths=[4,10,46,12,15,6,12,13,13,15,13,22,40,30]
 for i,w in enumerate(widths,1): ws.column_dimensions[chr(64+i)].width=w
 ws.freeze_panes=f'C{HR+1}'; ws.auto_filter.ref=f'A{HR}:N{last}'
 lg=wb.create_sheet('Legend')
-L=[('How to use',''),('Updates (Tamás)','Yellow column: your notes. Claude keeps it when updating the file.'),('Buy status','Dropdown: To buy, Owned, Optional - later, Not priced, Removed, Ordered, Received, Alternative (not chosen). Totals count To buy + Ordered + Received.'),('Decision','Dropdown: DECIDED / CANDIDATE / ASSUMPTION / OPEN.'),('Blue numbers','Inputs (price from shop page 2026-12-20, qty). Black = formulas.'),('Unit gross','Hestore lists net; gross = net x (1 + VAT rate in M2). TavIR / AliExpress prices are already gross.'),('Tags','IEC 81346-2 tags from schematic MC-EL-001 rev J: https://claude.ai/artifact/V4rzEFXm3hBkBjvKofwYk2'),('Source of truth','Kept in sync with ai-context/tasks/T02_parts_shopping_list.md.')]
+L=[('How to use',''),('Updates (Tamás)','Yellow column: your notes. Claude keeps it when updating the file.'),('Buy status','Dropdown: To buy, Owned, Optional - later, Not priced, Removed, Ordered, Received, Alternative (not chosen). Totals count To buy + Ordered + Received.'),('Decision','Dropdown: DECIDED / CANDIDATE / ASSUMPTION / OPEN.'),('Blue numbers','Inputs (price from shop page 2026-12-20, qty). Black = formulas.'),('Unit gross','Hestore lists net; gross = net x (1 + VAT rate in M2). TavIR / AliExpress prices are already gross.'),('Tags','IEC 81346-2 tags from schematic MC-EL-001 rev K: https://claude.ai/artifact/V4rzEFXm3hBkBjvKofwYk2'),('Source of truth','Kept in sync with ai-context/tasks/T02_parts_shopping_list.md.')]
 for i,(a,b) in enumerate(L,1):
     lg.cell(i,1,a).font=Font(name=F,bold=True); lg.cell(i,2,b).font=Font(name=F)
 lg.column_dimensions['A'].width=18; lg.column_dimensions['B'].width=110
