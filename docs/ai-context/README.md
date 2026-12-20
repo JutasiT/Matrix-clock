@@ -16,6 +16,9 @@ Wiring diagram: https://claude.ai/artifact/PgGZeEjCxwu8HCXjc6kNt8 (keep in sync 
 ## Standing rule
 Keep the circuit diagram (now the schematic artifact "Matrix clock schematic", slug e349eb4f-d001-4445-a0a7-3eeeb65cbfab, generator diagrams/schematic_generator.py; the older concept sketch is artifact "Matrix clock wiring", slug b7a4a601-9967-4756-94b4-f2f9e224c2f1, is the source of truth; diagrams/wiring.html is an older local copy, re-read the artifact before editing) and the BOM (tasks/T02_parts_shopping_list.md) up to date whenever a change touches them (Tamás, 2026-12-20).
 
+## GitHub
+Repo: https://github.com/JutasiT/Matrix-clock (PR #1 adds everything). When files here change, copy them to the repo too (firmware/ = firmware/, diagrams/ -> hardware/schematic/, cad/v5/ -> cad/, ai-context/ -> docs/ai-context/, BOM -> also hardware/BOM.md).
+
 ## Open tasks
 | ID | Task | Status |
 |----|------|--------|

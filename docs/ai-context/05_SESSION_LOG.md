@@ -84,3 +84,7 @@
 
 ## 2026-12-20 - Firmware v0.2.1 (firmware thread)
 - S3 port done, random event animations added at Tamás's request, level-shifter question answered (keep it). Open: language, name days, power-on app.
+
+## 2026-12-20 - GitHub repo (thread "Publish the clock project to GitHub")
+- Tamás created https://github.com/JutasiT/Matrix-clock and asked to upload and fill out everything. Chose license: MIT code + CC BY-SA 4.0 hardware/docs.
+- Done: repo layout firmware/ hardware/ cad/ docs/, full README with mains safety warning, PR #1 opened. Repo description/topics could not be set from here (proxy blocks settings writes): Tamás sets them by hand. Older CAD v2-v4 left out of the repo.

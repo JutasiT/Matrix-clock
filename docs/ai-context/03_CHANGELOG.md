@@ -1,5 +1,8 @@
 # 03 Changelog
 
+## 2026-12-20 (15)
+- Published the project to GitHub https://github.com/JutasiT/Matrix-clock (PR #1, branch claude/project-thread-lkg4je): README, firmware v0.2.1, hardware/ (BOM.md, schematic rev F as PDF + 4 PNG + HTML + generator, superseded wiring concept), cad/ (v5.2 STL/STEP/drawing/renders/scripts), docs/ai-context copy, MIT + CC BY-SA 4.0 licenses, .gitignore. D32.
+
 ## 2026-12-20 (14)
 - BOM: 2x M3x6 DBKNY for PSU (CAD v5.1), foam tape for Pixel Shifter. Total ~43,480 Ft. X13 closed.
 
