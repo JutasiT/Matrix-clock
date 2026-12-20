@@ -55,3 +55,6 @@
 
 ## v7.2 (2026-12-20)
 - Assembly order fix only (D37e): slide front + LED panel + backplate sideways into each shell piece before joining. Guide now 17 pages. STEP/STL unchanged.
+
+## v7.3 (2026-12-20)
+- No glue at shell joints or front seams (D38e); panels serviceable by unbolting a joint. Open: check front seams stay tight on the first print.

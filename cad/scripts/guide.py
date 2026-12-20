@@ -424,7 +424,7 @@ def s_join(sh, d, n, t):
     im, P = render(new, FR + BP, view=BACK, off=off)
     Q = place(sh, im, P, (600, 150, 1820, 1450))
     move_arrows(d, Q, [SH[0], SH[2]], off, (1.0, 0.2))
-    parts_box(sh, d, [('hw', g_screw, (12, "8x M3x12")), ('hw', g_nut, ("8x M3",)), ('hw', g_glue, ("CA: shell + front seams",))])
+    parts_box(sh, d, [('hw', g_screw, (12, "8x M3x12")), ('hw', g_nut, ("8x M3",)), ('hw', g_text, ("no glue at the joints: unbolt to service",))])
 
 def s_bpscrews(sh, d, n, t):
     im, P = render([], SH + BP, view=BACK)

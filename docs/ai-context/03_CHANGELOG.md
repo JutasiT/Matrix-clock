@@ -193,3 +193,6 @@
 
 ## 2026-12-20 (14) - enclosure v7.2 (assembly order only)
 - Front stack now slides in sideways per shell piece before joining (D37e). Guide reworked (17 pages: steps 3 slide-in, 4 join, 5 backplate screws), drawing p1 + p5 order text, zip regenerated. No part geometry change.
+
+## 2026-12-20 (15) - enclosure v7.3 (no glue at joints)
+- Shells and fronts no longer glued at the joints so LED panels can be removed (D38e). Guide step 4, drawing p1 + p5 text, zip. STEP/STL unchanged.

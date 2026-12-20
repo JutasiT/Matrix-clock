@@ -1,7 +1,7 @@
-# Enclosure CAD (v7.2)
+# Enclosure CAD (v7.3)
 
 Parametric CadQuery model of the clock housing. Outer size about **492 x 123 x 190 mm** (211 mm high with the knobs).
-Designed for a Creality K1C (220 x 220 mm bed) in PETG: the long parts are split in three at the LED panel seams, then bolted and superglued.
+Designed for a Creality K1C (220 x 220 mm bed) in PETG: the long parts are split in three at the LED panel seams and bolted together (no glue at the joints, so it can be taken apart for service).
 
 ![Front render](renders/render_front.jpg)
 ![Top render](renders/render_top.jpg)
@@ -19,7 +19,7 @@ Designed for a Creality K1C (220 x 220 mm bed) in PETG: the long parts are split
 | Part | Qty | Colour | Notes |
 |---|---|---|---|
 | P01 / P02 / P03 shell left / middle / right | 1 each | black | print lying on the back, no supports. P01 has the SHT40 pocket and the buzzer holder, P03 holds the PSU and the IEC inlet panel |
-| P04 / P05 / P06 front left / middle / right | 1 each | white | skin + inner grid; pieces meet on grid walls, glue |
+| P04 / P05 / P06 front left / middle / right | 1 each | white | skin + inner grid; pieces meet on grid walls, not glued (removable) |
 | P07 backplate 1 / 2 / 3 | 1 each | any | open frames that carry the LED panels; backplate 2 holds the ESP32-S3-Zero (and the optional Pixel Shifter) |
 | P08 / P09 / P10 back cover left / middle / right | 1 each | black | sit on the back edge of the shell, M3 inserts |
 | P11 terminal cover | 1 | black | optional clip-on cover over the PSU's 230 V terminals (strongly recommended) |
@@ -28,7 +28,8 @@ Designed for a Creality K1C (220 x 220 mm bed) in PETG: the long parts are split
 
 Files: [stl/](stl/) for slicing, [step/](step/) for editing (one file per part; the full named and coloured assembly is zipped, `ASSEMBLY_matrix_clock_v7.step.zip`, 70 MB unpacked), and [ASSEMBLY_matrix_clock_v7.glb](ASSEMBLY_matrix_clock_v7.glb) for a quick 3D look.
 
-## What changed in v7 / v7.1 / v7.2
+## What changed in v7 / v7.1 / v7.2 / v7.3
+- v7.3: no glue at the shell joints or front seams, so the panels can be taken out (shells only bolted).
 - v7.2: new assembly order: front, LED panel and backplate slide in sideways into each shell piece before the shells are joined (guide and drawing updated, parts unchanged).
 - v7.1: buzzer holder on the left shell (P01).
 - Shells print lying on their back with no supports.

@@ -208,7 +208,7 @@ items = [("Shell top wall", (sx, 30, 188.5)), ("Screw block on the shell\nM3x16 
 callouts(sh, d, (0, 0), PD, items, X0 - 30, X0 + c.width + 30, top=280, bottom=1850, fs=21)
 d.text((1900, 400), "Order", font=font(28, True), fill="black")
 steps = ["1  Glue the M3 nuts into the hex pockets of each backplate.", "2  Before the shells are joined, slide into each piece", "    SIDEWAYS from its open joint side: white front,",
-         "    LED panel, backplate (bottom edge in front of the rib).", "    The 1-17 mm zone behind the lip is free of blocks.", "3  Join the shells; glue the front seams at the same time.",
+         "    LED panel, backplate (bottom edge in front of the rib).", "    The 1-17 mm zone behind the lip is free of blocks.", "3  Bolt the shells together. No glue: the fronts are", "    clamped, so a panel can come out again later.",
          "4  M3x16 from the back through each block into the nut.", "    Snug, don't crush the panel.", "", "Why the columns were there:",
          "In v4 the back covers had 4 long posts that pushed the", "backplates forward to clamp the display. They were", "100 mm long and would wobble when printed, and you had",
          "to fit the cover to hold the display. Now the shell", "holds the backplates directly, and the covers", "are plain plates on the back edge."]

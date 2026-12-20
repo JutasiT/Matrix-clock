@@ -43,7 +43,7 @@ Quantities match the v7 assembly guide and [BOM.xlsx](BOM.xlsx).
 | Self-adhesive feet, at least 3 mm high | - | 4 | bottom corners, off the vent slots | CANDIDATE |
 | Alternative: M2-M5 socket cap screw kit (Allegro 1500 pcs, or NINDEJIN 1060 pcs on AliExpress 4000039275203) | - | 1 | instead of loose Hestore screws | not chosen |
 | Double-sided foam tape ~1 mm | - | 1 | optional Pixel Shifter mount | CANDIDATE |
-| CA superglue for PETG | - | 1 | shell + front seams | CANDIDATE |
+| CA glue | - | 1 | M3 nuts in backplate pockets, sensor mounts, SHT40 pocket seal (no glue at shell joints or front seams since v7.3) | CANDIDATE |
 | PETG filament: black (shell), white (front), orange (knob caps) | owned | - | printed parts | DECIDED |
 | 5 V fuse, wire, earth lug, connectors | - | - | - | OPEN |
 

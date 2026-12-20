@@ -98,7 +98,7 @@ def shell(i):
     s = s.cut(inner_env(LIP, D + 1))                       # hollow, back open
     s = s.cut(inner_env(-1, LIP + 0.01, grow=-LIP))        # front opening inside the 1 mm lip
     cuts = []
-    # joint ribs: run down to the bed; bolt M3 + nut through both ribs AND glue the seam
+    # joint ribs: run down to the bed; bolt M3 + nut through both ribs, NO glue (v7.3: serviceable)
     for jx in JOINTS:
         side = (jx - 4, jx) if jx == x1 else ((jx, jx + 4) if jx == x0 else None)
         if side:

@@ -164,3 +164,6 @@
 
 ## 2026-12-20 - Front insertion fix (enclosure thread)
 - Tamás: front can't go in from the back. Verified a sideways route is clear in CAD; rewrote the guide and drawing assembly order. No STL change.
+
+## 2026-12-20 - Serviceable panels (enclosure thread)
+- Tamás wants to be able to take panels out: dropped all glue at the joints, documented the service route.
