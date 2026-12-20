@@ -136,7 +136,7 @@ def shell(i):
         for k in range(5):                       # slots long in y: only 2.5 mm bridges when printed on the back
             zz = 16 + k * 5.5
             cuts.append(box(-1, END + 0.1, 77, 103, zz, zz + 2.5))
-        cuts.append(cyl(2.5, 4, (END + 15, 100, 40), (1, 0, 0)))
+
         # buzzer: slides in from the back between two rails (walls along y: print upright), 45 deg front stop, glue
         r = BUZ_D / 2 + 0.3
         for za, zb in ((BUZ_Z - r - 1.6, BUZ_Z - r), (BUZ_Z + r, BUZ_Z + r + 1.6)):
@@ -161,6 +161,8 @@ def shell(i):
         # inlet panel: 3 mm plate lying on the bed, joined to the bottom and end walls
         s = s.fuse(box(IEC_PX0, W - END + 0.1, D - 3, D, PL - 0.1, IEC_PZ1))
     s = s.cut(comp(cuts))
+    if i == 0:   # v8: SHT40 wire slot open to the back (separate cut: it touches the pocket cut)
+        s = s.cut(box(END + 16.05, END + 18.2, 94, D + 0.1, 37.5, 42.5))
     if i == 2:   # inlet cutout + 2 flange screws (M3x12 from outside, nut inside; right nut sits in a pocket in the end wall)
         s = s.cut(box(IEC_XC - IEC_W / 2, IEC_XC + IEC_W / 2, D - 4, D + 1, IEC_Z - IEC_H / 2, IEC_Z + IEC_H / 2))
         for hx in (IEC_XC - IEC_SCREW / 2, IEC_XC + IEC_SCREW / 2):
@@ -236,7 +238,7 @@ def backplate(i):
     bottom edge sits in front of a rib on the shell bottom wall. No posts any more."""
     x0 = X_LED0 + i * PANEL
     s = box(x0 + 0.25, x0 + PANEL - 0.25, Y_BP, Y_BP_END, BP_Z0, BP_Z1)
-    cuts = [box(x0 + PANEL / 2 - 15, x0 + PANEL / 2 + 15, Y_BP - 1, Y_BP_END + 1, Z_LED1 + 3, Z_LED1 + 15)]   # cable slot in the strip zone
+    cuts = [box(x0 + PANEL / 2 - 15, x0 + PANEL / 2 + 15, Y_BP - 1, Y_BP_END + 1, Z_LED1 + 1, Z_LED1 + 15)]   # cable slot in the strip zone (v8: lowered so the radar header wires go straight back)
     for sx in bp_screw_x(i):
         cuts.append(cyl(M3_CLEAR, 5, (sx, Y_BP - 1, BP_SCREW_Z), (0, 1, 0)))
         hexp = cq.Workplane("XZ", origin=(sx, Y_BP + 1.3, BP_SCREW_Z)).polygon(6, 6.4).extrude(1.4).val()   # M3 nut pocket, 1.3 deep

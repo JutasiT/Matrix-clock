@@ -278,7 +278,7 @@ def s_sht(sh, d, n, t):
     im, P = render(new, [SH[0]], view=BACK, off=off, fp=(14, 80, 90), scale=95)
     Q = place(sh, im, P, (600, 150, 1820, 1450))
     move_arrows(d, Q, new, off, (0.9, 0.1))
-    parts_box(sh, d, [('part', "SHT40-M", 1, "temp/hum"), ('part', "Buzzer_SFN-1207", 1, "buzzer"), ('hw', g_glue, ("glue / seal",))])
+    parts_box(sh, d, [('part', "SHT40-M", 1, "temp/hum"), ('part', "Buzzer_SFN-1207", 1, "buzzer"), ('hw', g_glue, ("solder wires first, then slide in · hot glue",))])
 
 @step
 def s_mains(sh, d, n, t):

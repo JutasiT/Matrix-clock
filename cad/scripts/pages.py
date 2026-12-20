@@ -189,7 +189,7 @@ d.text((X0, Y0 + c.height + 20), "Top view, front edge at the bottom. All featur
 im, P = scene(["shell_left"], bought=True, bfilter=["SHT40"], clip=((0, 0, 30), (0, 0, -1)), cam=((60, 60, 30), (60, 60, 3000), (0, 1, 0), 1.6), W=1200, H=1000)
 _, c, _, _ = place(sh, im, P, (120, 920), (1000, 680))
 d.text((120, 860), "LEFT END, cut at z = 30 (from above)", font=font(26, True), fill="black")
-d.text((120, 1615), "SHT40-M in a pocket sealed from the warm inside.\n5 slots to room air in the end wall. Back cover\ncloses the pocket. Seal the wire hole with glue.", font=font(22), fill="black")
+d.text((120, 1615), "SHT40-M slides into a pocket sealed from the warm inside,\nwires already soldered: they run in a slot open to the back.\n5 slots to room air in the end wall. Back cover closes it.\nSeal the wire slot with a dab of hot glue.", font=font(22), fill="black")
 im, P = scene(["shell_right"], bought=True, bfilter=["PSU", "IEC"], clip=((0, 0, 38), (0, 0, -1)), cam=((410, 60, 30), (410, 60, 3000), (0, 1, 0), 1.6), W=1200, H=1000)
 _, c, _, _ = place(sh, im, P, (1300, 920), (1300, 680))
 d.text((1300, 860), "RIGHT END, PSU area cut at z = 38 (from above)", font=font(26, True), fill="black")

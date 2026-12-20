@@ -61,3 +61,6 @@
 
 ## v8 (2026-12-20) - CURRENT
 - Display units go in from the front, locked from the back/below (D39e). Files in cad/v8 + cad/matrix_clock_v8_cad.zip. Open: test-fit one unit; check the front stays flat at the bottom edge.
+
+## v8.1 (2026-12-20)
+- Wire paths fixed (D40e). OPEN: EC11 anti-rotation tab hole once the encoder is measured.

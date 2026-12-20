@@ -175,3 +175,6 @@
 
 ## 2026-12-20 - CAD v8 to GitHub (GitHub thread)
 - Added v8 to PR 5 (kept repo layout: cad/ holds only the current version). Found that BOM.xlsx/T02 still have v7 screw counts and no M3x10: flagged to coordinator.
+
+## 2026-12-20 - Wire room per module (enclosure thread)
+- Checked wire exits and fixing for every module; fixed SHT40 and radar paths (D40e).

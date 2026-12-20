@@ -1,4 +1,4 @@
-# Enclosure CAD (v8)
+# Enclosure CAD (v8.1)
 
 Parametric CadQuery model of the clock housing. Outer size about **492 x 123 x 190 mm** (211 mm high with the knobs).
 Designed for a Creality K1C (220 x 220 mm bed) in PETG: the shell is split in three at the LED panel seams and glued at the joint ribs. Each LED panel sits in its own **display unit** (white front + LED panel + backplate) that goes in from the front and is locked from the back, so a panel can be taken out without opening the shell.
@@ -28,7 +28,8 @@ Designed for a Creality K1C (220 x 220 mm bed) in PETG: the shell is split in th
 
 Files: [stl/](stl/) for slicing, [step/](step/) for editing (one file per part; the full named and coloured assembly is zipped, `ASSEMBLY_matrix_clock_v8.step.zip`, 70 MB unpacked), and [ASSEMBLY_matrix_clock_v8.glb](ASSEMBLY_matrix_clock_v8.glb) for a quick 3D look.
 
-## What changed in v8
+## What changed in v8 / v8.1
+- v8.1: SHT40 wire hole is now a slot; radar cable slot in the backplates moved lower.
 - Display units (white front + LED panel + backplate) go in from the FRONT until the backplate meets the shell blocks, then are locked from the back (2x M3x16, top) and from below (2x M3x10 into the backplate feet). No screws visible at the front. The shell has no front lip any more (1 mm recess instead).
 - Shells glued at the joint ribs (no bolts there). Service: back cover off, unplug, 4 screws, unit out the front.
 

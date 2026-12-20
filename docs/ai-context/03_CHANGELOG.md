@@ -207,3 +207,6 @@
 ## 2026-12-20 (16) - enclosure v8 (display units from the front)
 - D39e. New cad/v8: shell lip removed, front bosses + inserts, backplate feet + 2 clearance holes, floor holes for M3x10, shell joint bolts removed (glued), old bottom rib removed. Hardware: 23 inserts, 17x M3x8, 6x M3x10, 2x M3x12 + 2 nuts (IEC), 6x M3x16 + 6 nuts. Guide 17 steps (new 4 unit, 5 push in, 6 lock), drawing page 5 redone, renders. Overhang count same as v7, clash clean.
 - CAD v8 screw counts in pending Hestore cart edits (17/10/2/6 + 8 nuts).
+
+## 2026-12-20 (17) - enclosure v8.1 wire paths
+- D40e: SHT40 wire slot, lower radar cable slot in the backplates. Drawing p4 text, guide step SHT text, zip.
