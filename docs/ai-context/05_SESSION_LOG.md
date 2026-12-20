@@ -131,3 +131,12 @@
 
 ## 2026-12-20 - Project website (GitHub thread)
 - Tamás asked for one place to check BOM, schematic, 3D model etc., hosted on GitHub. Built a static GitHub Pages site in site/, deployed by an Actions workflow on push to main. Enabling Pages is blocked from the cloud proxy: Tamás sets Settings > Pages > Source = GitHub Actions. When repo files change, the site updates itself on the next push to main.
+- Tamás asked for links to everything + a GitHub-hosted place. Status page now has: 3D viewer (model-viewer 4.3.1 loading newest cad/vN/*.glb), schematic sheet + drawing page viewers, Save buttons (files.download) and GitHub links for BOM, schematic PDF, CAD PDF/GLB/zip, firmware, notes, and every datasheet (listed live from datasheets/). Banner links the GitHub Pages site https://jutasit.github.io/Matrix-clock/ from status.json site_url (live after PR 2 merge + Pages source = GitHub Actions; GitHub thread builds it).
+- 2026-12-20 16:25: Pages set to GitHub Actions by Tamás; build re-run, deploy succeeded: https://jutasit.github.io/Matrix-clock/ live.
+- 2026-12-20 17:25: PR 2 merged, GitHub Pages site live; status.json updated.
+
+## 2026-12-20 - Browser simulator (firmware thread)
+- Tamás asked for a simulator on the project page with usable knobs. Built firmware/web_simulator (WebAssembly of the real code), tested headless, sent to the GitHub thread for Pages.
+
+## 2026-12-20 - Firmware simulator on the site (GitHub thread)
+- Firmware thread built a WebAssembly simulator; added to repo (firmware/web_simulator) and site (/simulator/) in PR 3.

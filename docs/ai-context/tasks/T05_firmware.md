@@ -31,3 +31,5 @@
 - Level shifter question answered: keep it (WS2812B VIH 0.7xVDD = 3.5 V at 5 V vs 3.3 V from the S3; Worldsemi WS2812B datasheet).
 
 - 2026-12-20: Radar code checked against Hi-Link LD2410C protocol V1.07 (datasheets/08_Radar_LD2410C): 256000 8N1, header F4F3F2F1 / tail F8F7F6F5, 0xAA..0x55 0x00, data type 0x01/0x02 and byte offsets all match the ld2410 library. Presence now uses target state 1-3 only (states 4-6 are noise-calibration states).
+
+- 2026-12-20: Browser simulator (D32) in firmware/web_simulator: site/ = index.html + firmware.js + firmware.wasm; rebuild with build.sh (Emscripten, emsdk cloned from GitHub, works here). Re-run build.sh after every firmware change and re-publish site/. Tested in headless Chrome, no page errors.

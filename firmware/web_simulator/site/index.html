@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="data:,">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrix clock simulator</title>
+<style>
+  :root { --bg:#111317; --card:#1a1d23; --line:#2a2e36; --text:#e7e9ee; --dim:#9aa1ad; --accent:#ff8a1f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1060px; margin: 0 auto; padding: 20px 16px 60px; }
+  header { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom: 6px; }
+  h1 { font-size: 22px; margin: 0; }
+  .sub { color: var(--dim); font-size: 13px; }
+  a { color: var(--accent); }
+  /* the clock */
+  .stage { display:flex; flex-direction:column; align-items:center; margin: 18px 0 8px; }
+  .knobs { display:flex; justify-content:space-between; width: min(100%, 760px); padding: 0 12%; margin-bottom: -6px; position: relative; z-index: 2; }
+  .knobwrap { display:flex; flex-direction:column; align-items:center; gap: 4px; user-select:none; }
+  .knobwrap .lbl { font-size: 12px; color: var(--dim); }
+  .knob { width: 74px; height: 74px; border-radius: 50%; cursor: grab; touch-action: none; position: relative;
+          background: radial-gradient(circle at 35% 30%, #ffb366, #ff7a00 55%, #c45500); box-shadow: 0 4px 10px #0008, inset 0 -3px 6px #0005; }
+  .knob::before { content:""; position:absolute; inset: 9px; border-radius:50%;
+          background: repeating-conic-gradient(#0000 0 8deg, #0002 8deg 10deg); }
+  .knob .mark { position:absolute; left: 50%; top: 6px; width: 4px; height: 18px; margin-left:-2px; border-radius: 2px; background:#fff; }
+  .knob.pressed { transform: scale(.94); filter: brightness(.9); }
+  .knob:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .house { background: #0c0c0d; border-radius: 22px; padding: 18px; width: min(100%, 760px);
+           box-shadow: 0 14px 40px #000a, inset 0 0 0 1px #2a2a2e; }
+  canvas { display:block; width:100%; height:auto; border-radius: 6px; background:#000; image-rendering: pixelated; }
+  .status { margin-top: 10px; font-size: 14px; color: var(--dim); text-align:center; min-height: 1.4em; }
+  .status b { color: var(--text); font-weight: 600; }
+  .help { font-size: 13px; color: var(--dim); text-align:center; margin-top: 2px; }
+  /* controls */
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .card h2 { font-size: 15px; margin: 0 0 10px; }
+  .row { display:flex; align-items:center; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
+  .row.sl { flex-wrap: nowrap; }
+  .row label { min-width: 96px; color: var(--dim); font-size: 14px; }
+  .row input[type=range] { flex: 1; min-width: 60px; accent-color: var(--accent); }
+  .val { min-width: 62px; text-align: right; font-variant-numeric: tabular-nums; }
+  button { background:#262a32; color: var(--text); border:1px solid #363b45; border-radius: 8px; padding: 6px 11px; font: inherit; font-size: 14px; cursor: pointer; }
+  button:hover { background:#2f343e; }
+  button.on { background: var(--accent); border-color: var(--accent); color:#1a0e00; font-weight: 600; }
+  select, input[type=text] { background:#262a32; color: var(--text); border:1px solid #363b45; border-radius: 8px; padding: 6px 8px; font: inherit; font-size: 14px; }
+  input[type=text] { flex: 1; min-width: 120px; }
+  .note { font-size: 12.5px; color: var(--dim); margin-top: 8px; }
+  .switch { display:flex; align-items:center; gap: 8px; cursor:pointer; }
+  .switch input { width: 18px; height: 18px; accent-color: var(--accent); }
+  kbd { background:#262a32; border:1px solid #3a3f49; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: 12px; }
+  #err { display:none; background:#5a1d1d; padding: 10px 14px; border-radius: 8px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Matrix clock simulator</h1>
+    <span class="sub">Runs the real firmware code (<span id="ver">…</span>) in your browser, compiled to WebAssembly. Only the hardware is simulated.</span>
+  </header>
+
+  <div class="stage">
+    <div class="knobs">
+      <div class="knobwrap"><div class="knob" id="k1" tabindex="0" aria-label="Left knob: choose app"><div class="mark"></div></div><span class="lbl">Left knob: app</span></div>
+      <div class="knobwrap"><div class="knob" id="k2" tabindex="0" aria-label="Right knob: app control"><div class="mark"></div></div><span class="lbl">Right knob: control</span></div>
+    </div>
+    <div class="house"><canvas id="cv" width="960" height="320"></canvas></div>
+    <div class="status" id="status">Loading firmware…</div>
+    <div class="help">Turn a knob: drag it around, or scroll on it. Click = press, hold ½ s = long press.
+      Keys: left knob <kbd>A</kbd><kbd>D</kbd> turn, <kbd>S</kbd> press (hold for long); right knob <kbd>J</kbd><kbd>L</kbd> turn, <kbd>K</kbd> press.</div>
+    <div id="err"></div>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Room</h2>
+      <div class="row"><label>Someone there</label>
+        <button id="presOn" class="on">Present</button><button id="presOff">Leave room</button></div>
+      <div class="row sl"><label>Room light</label><input type="range" id="lux" min="0" max="1000" value="680"><span class="val" id="luxV"></span></div>
+      <div class="row"><label></label><button id="lightsOn">Switch lights on</button><button id="lightsOff">Switch lights off</button></div>
+      <div class="row sl"><label>Indoor temp</label><input type="range" id="temp" min="100" max="320" value="224"><span class="val" id="tempV"></span></div>
+      <div class="row sl"><label>Humidity</label><input type="range" id="hum" min="10" max="90" value="45"><span class="val" id="humV"></span></div>
+      <div class="note">"Leave room" goes to away mode after 3 s here (10 min on the real clock). Dark room + someone there = movie mode after about a minute. Light on/off animations wait 20 s between each other.</div>
+    </section>
+
+    <section class="card">
+      <h2>Sound (microphone)</h2>
+      <div class="row"><label>Music</label><button id="musicBtn">Play music</button></div>
+      <div class="row sl"><label>Volume</label><input type="range" id="vol" min="0" max="100" value="60"><span class="val" id="volV"></span></div>
+      <div class="note">The music is synthetic (kick drum, bass, melody, hi-hat) and feeds the real FFT code. Open the Music app with the left knob.</div>
+      <h2 style="margin-top:16px">Outside weather</h2>
+      <div class="row"><label>Sky</label>
+        <select id="wcode">
+          <option value="0">Clear</option><option value="2" selected>Partly cloudy</option><option value="3">Overcast</option>
+          <option value="45">Fog</option><option value="63">Rain</option><option value="81">Showers</option>
+          <option value="73">Snow</option><option value="95">Thunderstorm</option>
+        </select></div>
+      <div class="row sl"><label>Outside temp</label><input type="range" id="otemp" min="-200" max="380" value="35"><span class="val" id="otempV"></span></div>
+    </section>
+
+    <section class="card">
+      <h2>Time</h2>
+      <div class="row"><label>Clock</label><button id="tReal" class="on">Real time</button><button id="tSet">Set time</button></div>
+      <div class="row sl"><label>Time of day</label><input type="range" id="tod" min="0" max="1439" value="720"><span class="val" id="todV"></span></div>
+      <div class="row"><label>Speed</label>
+        <button class="spd on" data-s="1">1x</button><button class="spd" data-s="10">10x</button><button class="spd" data-s="60">60x</button><button class="spd" data-s="600">600x</button></div>
+      <div class="note">Night mode (dim red) runs 23:00–06:30. Try 22:59 at 60x.</div>
+    </section>
+
+    <section class="card">
+      <h2>Mode (like the web control page)</h2>
+      <div class="row" id="forceRow">
+        <button data-f="0" class="on">Auto</button><button data-f="1">Active</button><button data-f="2">Movie</button><button data-f="3">Night</button><button data-f="4">Off</button></div>
+      <div class="row"><label class="switch"><input type="checkbox" id="anims" checked> Event animations</label>
+        <label class="switch"><input type="checkbox" id="hu"> Hungarian text</label></div>
+      <div class="row" id="animRow"><span style="color:var(--dim);font-size:14px">Play:</span></div>
+      <div class="row"><label>Timer</label><button data-t="60">1 min</button><button data-t="300">5 min</button><button data-t="0">Stop</button></div>
+    </section>
+
+    <section class="card">
+      <h2>Send a message</h2>
+      <div class="row"><input type="text" id="msg" value="WASHER DONE" maxlength="40">
+        <input type="color" id="msgCol" value="#40ff80" style="width:42px;height:34px;border:none;background:none"></div>
+      <div class="row"><button id="msgSend">Send</button><label class="switch"><input type="checkbox" id="msgSticky"> Stays until dismissed</label></div>
+      <div class="note">Press the right knob to dismiss. In movie and night mode a message is only a pulsing dot.</div>
+    </section>
+
+    <section class="card">
+      <h2>Display</h2>
+      <div class="row"><label class="switch"><input type="checkbox" id="realBri"> Show true brightness</label></div>
+      <div class="row"><label class="switch"><input type="checkbox" id="diffuser" checked> Square pixels (printed grid)</label></div>
+      <div class="note">Off: everything is shown bright enough to see on a screen. On: dimmed the way the clock dims it (movie and night mode get very dark).</div>
+    </section>
+  </div>
+</main>
+
+<script src="firmware.js"></script>
+<script>
+(async () => {
+  const W = 48, H = 16;
+  const status = document.getElementById('status');
+  let M;
+  try { M = await FirmwareModule(); }
+  catch (e) { const er = document.getElementById('err'); er.style.display = 'block'; er.textContent = 'Could not load the firmware: ' + e; return; }
+  const str = p => M.UTF8ToString(p);
+  const f = {
+    init: M.cwrap('sim_init', null, ['number']), tick: M.cwrap('sim_tick', null, ['number']),
+    frame: M.cwrap('sim_frame', 'number', []), bri: M.cwrap('sim_brightness', 'number', []),
+    knob: M.cwrap('sim_knob', null, ['number', 'number']), presence: M.cwrap('sim_presence', null, ['number']),
+    lux: M.cwrap('sim_lux', null, ['number']), climate: M.cwrap('sim_climate', null, ['number', 'number']),
+    mic: M.cwrap('sim_mic', null, ['number', 'number']), weather: M.cwrap('sim_weather', null, ['number', 'number']),
+    setClock: M.cwrap('sim_set_clock', null, ['number', 'number']), clock: M.cwrap('sim_clock', 'number', []),
+    force: M.cwrap('sim_force', null, ['number']), forceGet: M.cwrap('sim_force_get', 'number', []),
+    notify: M.cwrap('sim_notify', null, ['string', 'number', 'number']), anim: M.cwrap('sim_anim', null, ['number']),
+    timer: M.cwrap('sim_timer', null, ['number']), lang: M.cwrap('sim_lang', null, ['number']),
+    animations: M.cwrap('sim_animations', null, ['number']),
+    appName: M.cwrap('sim_app_name', 'number', []), detail: M.cwrap('sim_detail', 'number', []),
+    modeName: M.cwrap('sim_mode_name', 'number', []), version: M.cwrap('sim_version', 'number', []),
+  };
+  // "local wall clock" as seconds, treated as UTC inside the sim
+  const localEpoch = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), d.getMinutes(), d.getSeconds()) / 1000;
+  f.init(localEpoch(new Date()));
+  document.getElementById('ver').textContent = 'v' + str(f.version());
+
+  // ---------- drawing
+  const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  const S = cv.width / W;
+  const realBri = document.getElementById('realBri'), diffuser = document.getElementById('diffuser');
+  function draw() {
+    const p = f.frame(), px = M.HEAPU8;
+    let k = 1;
+    const b = f.bri();
+    if (realBri.checked) k = Math.max(0.04, Math.pow(b / 255, 1 / 2.2));   // perceived, roughly
+    else k = b === 0 ? 0 : Math.min(1, 0.55 + 0.45 * Math.sqrt(b / 120));
+    ctx.fillStyle = '#050505'; ctx.fillRect(0, 0, cv.width, cv.height);
+    const sq = diffuser.checked;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = p + (y * W + x) * 3;
+      let r = px[i], g = px[i + 1], bl = px[i + 2];
+      // LED values are linear-ish; lift them a little for a screen
+      r = Math.min(255, Math.pow(r / 255, 0.7) * 255 * k); g = Math.min(255, Math.pow(g / 255, 0.7) * 255 * k); bl = Math.min(255, Math.pow(bl / 255, 0.7) * 255 * k);
+      if (r + g + bl < 6) { ctx.fillStyle = '#121212'; } else ctx.fillStyle = `rgb(${r|0},${g|0},${bl|0})`;
+      if (sq) ctx.fillRect(x * S + 1, y * S + 1, S - 2, S - 2);
+      else { ctx.beginPath(); ctx.arc(x * S + S / 2, y * S + S / 2, S * 0.36, 0, 6.2832); ctx.fill(); }
+    }
+    // thin seams between the three 16x16 panels
+    ctx.fillStyle = '#000'; ctx.fillRect(16 * S - 1, 0, 2, cv.height); ctx.fillRect(32 * S - 1, 0, 2, cv.height);
+  }
+
+  // ---------- main loop
+  let last = performance.now();
+  function loop(t) {
+    let dt = Math.min(100, t - last); last = t;
+    f.tick(Math.round(dt));
+    draw();
+    const c = new Date(f.clock() * 1000);
+    const hh = String(c.getUTCHours()).padStart(2, '0'), mm = String(c.getUTCMinutes()).padStart(2, '0');
+    status.innerHTML = `Mode <b>${str(f.modeName())}</b> · App <b>${str(f.appName())}</b>` +
+      (str(f.detail()) ? ` · <b>${str(f.detail())}</b>` : '') + ` · Clock time <b>${hh}:${mm}</b> · LED brightness <b>${f.bri()}</b>/255`;
+    if (!manualTime) tod.value = c.getUTCHours() * 60 + c.getUTCMinutes(), todLabel();
+    syncForce();
+    requestAnimationFrame(loop);
+  }
+
+  // ---------- knobs (event codes from knobs.h)
+  const EV = { LTURN: 1, RTURN: 2, LPRESS: 3, LLONG: 4, RPRESS: 5, RLONG: 6 };
+  function setupKnob(el, turnEv, pressEv, longEv, keys) {
+    let angle = 0, dragging = false, moved = false, lastA = 0, acc = 0, downT = 0, longTimer = null, longFired = false;
+    const mark = () => el.style.transform = `rotate(${angle}deg)`;
+    const step = n => { f.knob(turnEv, n); angle += n * 18; mark(); };     // EC11: 20 detents per turn
+    const center = e => { const r = el.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; };
+    const pressStart = () => { downT = performance.now(); longFired = false; el.classList.add('pressed');
+      longTimer = setTimeout(() => { if (!moved) { longFired = true; f.knob(longEv, 0); } }, 700); };
+    const pressEnd = cancel => { clearTimeout(longTimer); el.classList.remove('pressed');
+      if (!cancel && !moved && !longFired) f.knob(pressEv, 0); };
+    el.addEventListener('pointerdown', e => { el.setPointerCapture(e.pointerId); dragging = true; moved = false; acc = 0; lastA = center(e); pressStart(); e.preventDefault(); });
+    el.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      let a = center(e), d = a - lastA; if (d > 180) d -= 360; if (d < -180) d += 360; lastA = a; acc += d;
+      while (Math.abs(acc) >= 18) { const s = Math.sign(acc); acc -= s * 18; moved = true; clearTimeout(longTimer); el.classList.remove('pressed'); step(s); }
+    });
+    const up = () => { if (!dragging) return; dragging = false; pressEnd(false); };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', () => { dragging = false; pressEnd(true); });
+    el.addEventListener('wheel', e => { e.preventDefault(); step(e.deltaY > 0 ? 1 : -1); }, { passive: false });
+    let keyDown = false;
+    window.addEventListener('keydown', e => {
+      if (e.target.tagName === 'INPUT' && e.target.type === 'text') return;
+      const k = e.key.toLowerCase();
+      if (k === keys[0]) step(-1); else if (k === keys[1]) step(1);
+      else if (k === keys[2] && !keyDown) { keyDown = true; moved = false; pressStart(); }
+    });
+    window.addEventListener('keyup', e => { if (e.key.toLowerCase() === keys[2] && keyDown) { keyDown = false; pressEnd(false); } });
+  }
+  setupKnob(document.getElementById('k1'), EV.LTURN, EV.LPRESS, EV.LLONG, ['a', 'd', 's']);
+  setupKnob(document.getElementById('k2'), EV.RTURN, EV.RPRESS, EV.RLONG, ['j', 'l', 'k']);
+
+  // ---------- room
+  const $ = id => document.getElementById(id);
+  const luxEl = $('lux');
+  const luxFromSlider = v => v <= 0 ? 0 : Math.round(Math.pow(10, v / 1000 * 3.3) - 1);   // 0..~2000 lx, log scale
+  const sliderFromLux = l => Math.round(Math.log10(l + 1) / 3.3 * 1000);
+  function luxSet() { const l = luxFromSlider(+luxEl.value); $('luxV').textContent = l + ' lx'; f.lux(l); }
+  luxEl.oninput = luxSet; luxSet();
+  $('lightsOn').onclick = () => { luxEl.value = sliderFromLux(300); luxSet(); };
+  $('lightsOff').onclick = () => { luxEl.value = sliderFromLux(1); luxSet(); };
+  $('presOn').onclick = () => { f.presence(1); $('presOn').classList.add('on'); $('presOff').classList.remove('on'); };
+  $('presOff').onclick = () => { f.presence(0); $('presOff').classList.add('on'); $('presOn').classList.remove('on'); };
+  function climate() { const t = $('temp').value / 10, h = +$('hum').value; $('tempV').textContent = t.toFixed(1) + ' °C'; $('humV').textContent = h + ' %'; f.climate(t, h); }
+  $('temp').oninput = $('hum').oninput = climate; climate();
+
+  // ---------- sound
+  let musicOn = false;
+  function mic() { $('volV').textContent = $('vol').value + ' %'; f.mic(musicOn ? 1 : 0, $('vol').value / 100); }
+  $('vol').oninput = mic; mic();
+  $('musicBtn').onclick = () => { musicOn = !musicOn; $('musicBtn').classList.toggle('on', musicOn); $('musicBtn').textContent = musicOn ? 'Stop music' : 'Play music'; mic(); };
+
+  // ---------- weather
+  function weather() { const t = $('otemp').value / 10; $('otempV').textContent = t.toFixed(1) + ' °C'; f.weather(+$('wcode').value, t); }
+  $('wcode').onchange = $('otemp').oninput = weather; weather();
+
+  // ---------- time
+  let manualTime = false, speed = 1;
+  const tod = $('tod');
+  const todLabel = () => $('todV').textContent = String(Math.floor(tod.value / 60)).padStart(2, '0') + ':' + String(tod.value % 60).padStart(2, '0');
+  function setTod() {
+    const c = new Date(f.clock() * 1000);
+    const base = Date.UTC(c.getUTCFullYear(), c.getUTCMonth(), c.getUTCDate()) / 1000;
+    f.setClock(base + tod.value * 60, speed); todLabel();
+  }
+  tod.oninput = () => { manualTime = true; $('tSet').classList.add('on'); $('tReal').classList.remove('on'); setTod(); };
+  $('tSet').onclick = () => { manualTime = true; $('tSet').classList.add('on'); $('tReal').classList.remove('on'); setTod(); };
+  $('tReal').onclick = () => { manualTime = false; speed = 1; document.querySelectorAll('.spd').forEach(b => b.classList.toggle('on', b.dataset.s === '1'));
+    $('tReal').classList.add('on'); $('tSet').classList.remove('on'); f.setClock(localEpoch(new Date()), 1); };
+  document.querySelectorAll('.spd').forEach(b => b.onclick = () => {
+    speed = +b.dataset.s; document.querySelectorAll('.spd').forEach(x => x.classList.toggle('on', x === b));
+    if (speed !== 1) { manualTime = true; $('tSet').classList.add('on'); $('tReal').classList.remove('on'); }
+    f.setClock(0, speed);
+  });
+
+  // ---------- modes, animations, timer, language
+  const forceBtns = [...document.querySelectorAll('#forceRow button')];
+  forceBtns.forEach(b => b.onclick = () => f.force(+b.dataset.f));
+  function syncForce() { const v = f.forceGet(); forceBtns.forEach(b => b.classList.toggle('on', +b.dataset.f === v)); }
+  ['Rain', 'Sparkle', 'Ripple', 'Wipe', 'Sunrise', 'TV off', 'Sleepy'].forEach((n, i) => {
+    const b = document.createElement('button'); b.textContent = n; b.onclick = () => f.anim(i); $('animRow').appendChild(b);
+  });
+  $('anims').onchange = () => f.animations($('anims').checked ? 1 : 0);
+  $('hu').onchange = () => f.lang($('hu').checked ? 1 : 0);
+  document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => f.timer(+b.dataset.t));
+
+  // ---------- message
+  $('msgSend').onclick = () => f.notify($('msg').value.toUpperCase(), parseInt($('msgCol').value.slice(1), 16), $('msgSticky').checked ? 1 : 0);
+
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

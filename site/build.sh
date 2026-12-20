@@ -14,5 +14,7 @@ cp hardware/schematic/*.png hardware/schematic/*.pdf hardware/schematic/schemati
 cp hardware/BOM.md hardware/BOM.xlsx "$F/bom/"
 cp firmware/README.md "$F/firmware/" && cp -r firmware/images "$F/firmware/"
 cp docs/datasheets/README.md "$F/datasheets/"
+mkdir -p "$OUT/simulator" && cp firmware/web_simulator/site/* "$OUT/simulator/"
+cp firmware/web_simulator/simulator_screenshot.png "$F/firmware/"
 touch "$OUT/.nojekyll"
 echo "site built in $OUT"

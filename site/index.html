@@ -19,6 +19,7 @@
     <a href="#bom">BOM</a>
     <a href="#drawings">Drawings</a>
     <a href="#firmware">Firmware</a>
+    <a href="simulator/" class="ext">Simulator ↗</a>
     <a href="#datasheets">Datasheets</a>
     <a href="https://github.com/JutasiT/Matrix-clock" class="ext">GitHub ↗</a>
   </nav>
@@ -35,6 +36,7 @@
         <a class="btn" href="#model">View in 3D</a>
         <a class="btn ghost" href="#bom">Parts list</a>
         <a class="btn ghost" href="#schematic">Schematic</a>
+        <a class="btn ghost" href="simulator/">Try the firmware</a>
       </div>
     </div>
     <img src="files/cad/renders/render_front.jpg" alt="Render of the clock on a shelf under a TV">
@@ -46,6 +48,7 @@
     <a class="card" href="#bom"><h3>Bill of materials</h3><p>Every part with shop codes and Hungarian prices, plus the spreadsheet.</p></a>
     <a class="card" href="#drawings"><h3>Assembly drawings</h3><p>6 pages showing where each part mounts.</p></a>
     <a class="card" href="#firmware"><h3>Firmware</h3><p>Apps, knobs, modes, web control panel, OTA updates.</p></a>
+    <a class="card sim" href="simulator/"><img src="files/firmware/simulator_screenshot.png" alt="Firmware simulator in the browser"><h3>Firmware simulator</h3><p>Run the real clock firmware in your browser: turn the knobs, change the room light, play music.</p></a>
     <a class="card" href="#datasheets"><h3>Datasheets</h3><p>Links to the documentation of every component.</p></a>
   </div>
 
@@ -105,6 +108,7 @@
 </section>
 
 <section id="firmware" class="page">
+  <div class="buttons"><a class="btn" href="simulator/">Open the firmware simulator</a><span class="hint">The real firmware code compiled to WebAssembly, running in your browser.</span></div>
   <div class="gallery">
     <figure><img src="files/firmware/images/screens_preview_v0.2.png" alt="Clock screens rendered from the firmware code"><figcaption>Screens rendered from the real drawing code</figcaption></figure>
     <figure><img src="files/firmware/images/screen_detail_face.png" alt="Detail clock face"><figcaption>Detail face</figcaption></figure>

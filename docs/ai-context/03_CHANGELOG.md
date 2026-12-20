@@ -1,5 +1,8 @@
 # 03 Changelog
 
+## 2026-12-20 (18)
+- GitHub PR 3: firmware/web_simulator (source + built site), published at https://jutasit.github.io/Matrix-clock/simulator/ and linked from the project site; firmware sensors.cpp radar presence fix synced.
+
 ## 2026-12-20 (17)
 - GitHub PR 2 also adds: hardware/BOM.xlsx (+ generator), docs/datasheets/README.md (links only), GitHub Pages project site (site/, .github/workflows/pages.yml) at https://jutasit.github.io/Matrix-clock/ with 3D viewer (model-viewer 4.4.0, vendored), schematic, BOM, drawings, firmware, datasheets.
 
@@ -148,3 +151,7 @@
 
 ## 2026-12-20 (12) - radar parsing check
 - LD2410C parsing checked against protocol V1.07, matches; presence limited to target states 1-3. T05.
+- Status page: 3D viewer, drawing/schematic viewers, file Save buttons, datasheets list, GitHub Pages banner (status.json site_url).
+
+## 2026-12-20 (13) - browser simulator
+- Real firmware compiled to WebAssembly; web page with virtual knobs and sensor controls (firmware/web_simulator). D32, T05. Site files handed to the GitHub thread.

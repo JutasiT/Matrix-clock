@@ -2,7 +2,7 @@
 
 A home clock built from three 16x16 WS2812B LED matrices (48x16 pixels) and an ESP32-S3, inside a 3D printed housing. It shows the time, weather, indoor climate and more, with crisp square pixels behind a printed grid and diffuser. It stands under the TV and knows when to stay calm (movie mode) and when to be noticed.
 
-**Project site:** https://jutasit.github.io/Matrix-clock/ (3D model viewer, schematic, BOM, drawings, firmware, datasheets).
+**Project site:** https://jutasit.github.io/Matrix-clock/ (3D model viewer, schematic, BOM, drawings, firmware, datasheets) and a **[firmware simulator](https://jutasit.github.io/Matrix-clock/simulator/)** that runs the real firmware in your browser.
 
 ![Render of the clock under a TV](cad/renders/render_front.jpg)
 

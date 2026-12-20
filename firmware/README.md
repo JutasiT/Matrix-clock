@@ -87,7 +87,7 @@ open-meteo.com, no API key (non-commercial use), every 15 min. "Rain soon" alert
 
 ## Files
 `config.h` pins and hardware switches · `settings.*` stored settings · `display.*` panel mapping, brightness, current cap · `gfx.*` fonts, icons, colour helpers · `faces.*` every screen (clock faces, weather, indoor, timer, music) · `audio.*` FFT spectrum · `sensors.*` radar, BH1750, SHT40, mic · `knobs.*` encoders · `weather.*` open-meteo task · `anim.*` event animations · `app.*` modes, apps, knobs, alerts, timer · `web.*` control panel + API · `main.cpp` Wi-Fi, NTP, OTA.
-`../preview_sim/` renders the screens on a PC (g++) for checking layouts without hardware.
+`../preview_sim/` renders the screens on a PC (g++) for checking layouts without hardware. `web_simulator/` runs the firmware in a browser (WebAssembly): live at https://jutasit.github.io/Matrix-clock/simulator/
 
 ## Assumptions to check on hardware
 - Panel colour order GRB and pixel order (test pattern).
